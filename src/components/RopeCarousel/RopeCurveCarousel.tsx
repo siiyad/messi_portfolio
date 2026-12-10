@@ -212,7 +212,10 @@ export const RopeCurveCarousel: React.FC<RopeCurveCarouselProps> = ({
     lastPointerXRef.current = e.clientX;
     lastPointerTimeRef.current = performance.now();
     dragVelocityRef.current = 0;
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    // Use currentTarget for pointer capture; wrap in try/catch for synthetic events
+    try {
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    } catch {}
   }, []);
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
@@ -234,7 +237,9 @@ export const RopeCurveCarousel: React.FC<RopeCurveCarouselProps> = ({
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
-    (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
+    try {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    } catch {}
   }, []);
 
   // Wheel horizontal scroll support
