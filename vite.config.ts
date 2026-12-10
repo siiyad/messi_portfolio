@@ -5,7 +5,8 @@ import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
 // Custom plugin to rewrite dynamic imports to use absolute /assets/ paths
-function absoluteAssetsPlugin(): Plugin {
+function absoluteAssetsPlugin(base: string): Plugin {
+  const assetBase = `${base.replace(/\/+$/, '')}/assets/`.replace(/\/{2,}/g, '/');
   return {
     name: 'absolute-assets',
     enforce: 'post',
@@ -20,7 +21,7 @@ function absoluteAssetsPlugin(): Plugin {
               // Extract the filename from the relative import
               const fileName = importPath.split('/').pop();
               // Replace the relative path with absolute path
-              return match.replace(`./${fileName}`, `/assets/${fileName}`);
+              return match.replace(`./${fileName}`, `${assetBase}${fileName}`);
             }
           );
         }
@@ -30,10 +31,14 @@ function absoluteAssetsPlugin(): Plugin {
 }
 
 export default defineConfig(() => {
+  // The deployment base. "/" for Vercel / Netlify at a domain root and
+  // "/messi_portfolio/" for GitHub Pages, which serves the project from a
+  // sub-path. Set BASE_PATH in the Pages workflow.
+  const base = process.env.BASE_PATH || '/';
   return {
     // Absolute base for Vercel domain root deployment.
-    base: '/',
-    plugins: [react(), tailwindcss(), absoluteAssetsPlugin()],
+    base,
+    plugins: [react(), tailwindcss(), absoluteAssetsPlugin(base)],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./', import.meta.url)),

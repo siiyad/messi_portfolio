@@ -27,7 +27,11 @@ jobs:
 
       # Ubuntu installs the Linux native binaries, never the Windows ones.
       - run: npm ci
+      # GitHub Pages serves the project from https://<user>.github.io/<repo>/,
+      # so the build has to emit asset URLs under that sub-path.
       - run: npm run build
+        env:
+          BASE_PATH: /messi_portfolio/
 
       # GitHub Pages has no SPA router; serve index.html for unknown paths.
       - name: Add 404 fallback
