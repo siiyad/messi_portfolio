@@ -1,13 +1,16 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import {defineConfig} from 'vite';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative base: works at a domain root (Vercel) and at /repo-name/ (GitHub Pages).
+    base: './',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
-        '@': new URL('./', import.meta.url).pathname,
+        '@': fileURLToPath(new URL('./', import.meta.url)),
       },
     },
     server: {
