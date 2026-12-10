@@ -29,12 +29,34 @@ export const Navbar: React.FC = () => {
   const currentClub = CLUB_ROUTES.find(r => location.pathname === `/${r.id}` || (r.id === 'argentina' && location.pathname === '/'))?.id || 'argentina';
   const clubIdentity = CLUB_IDENTITIES[currentClub as keyof typeof CLUB_IDENTITIES];
 
+  // Close the mobile drawer on Escape and lock the page behind it.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [isMobileMenuOpen]);
+
+  // Reset the drawer whenever the route changes.
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
   return (
-    <header
-      className={`relative z-40 w-full max-w-7xl mx-auto px-6 sm:px-8 pt-6 pb-2 flex items-center justify-between transition-all duration-500 ${
-        isScrolled ? 'bg-white/90 backdrop-blur-md shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]' : 'bg-transparent'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+          isScrolled ? 'bg-white/90 backdrop-blur-md shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]' : 'bg-transparent'
+        }`}
+      >
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 pt-6 pb-2 flex items-center justify-between">
       {/* Zone 1: Logo / Home Link */}
       <NavLink
         to="/"
@@ -74,14 +96,20 @@ export const Navbar: React.FC = () => {
         {/* Text wordmark with 3 World Cup stars */}
         <div className="flex flex-col hidden sm:block">
           <div className="flex items-center gap-1.5">
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-white font-display leading-none drop-shadow-sm">
+            <span
+              className={`text-xl sm:text-2xl font-black tracking-tight font-display leading-none drop-shadow-sm transition-colors duration-500 ${
+                isScrolled ? 'text-slate-900 drop-shadow-none' : 'text-white'
+              }`}
+            >
               MESSI
             </span>
-            <span className="text-[10px] text-amber-300 tracking-widest font-black">
-              ★★★
-            </span>
+            <span className="text-[10px] text-amber-300 tracking-widest font-black">★★★</span>
           </div>
-          <span className="text-[10px] font-semibold text-white/80 tracking-widest uppercase">
+          <span
+            className={`text-[10px] font-semibold tracking-widest uppercase transition-colors duration-500 ${
+              isScrolled ? 'text-slate-500' : 'text-white/80'
+            }`}
+          >
             Argentina #10
           </span>
         </div>
@@ -105,7 +133,9 @@ export const Navbar: React.FC = () => {
                 className={`relative flex items-center gap-2 px-4 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 ${
                   isActive
                     ? 'bg-white text-slate-900 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.2)]'
-                    : 'text-white/90 hover:text-white hover:bg-white/10'
+                    : isScrolled
+                      ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      : 'text-white/90 hover:text-white hover:bg-white/10'
                 }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
@@ -169,9 +199,14 @@ export const Navbar: React.FC = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition-colors"
+          className={`md:hidden p-2 rounded-full transition-colors ${
+            isScrolled
+              ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+              : 'text-white/90 hover:text-white hover:bg-white/10'
+          }`}
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-club-menu"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -228,9 +263,9 @@ export const Navbar: React.FC = () => {
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <>
-          <div className="md:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
+          <div className="md:hidden fixed inset-0 z-[45] bg-black/50 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
 
-          <div className="md:hidden fixed inset-y-0 right-0 z-50 w-[85vw] max-w-sm bg-white shadow-[0_0_40px_rgba(0,0,0,0.3)] animate-slide-in-right">
+          <div id="mobile-club-menu" className="md:hidden fixed inset-y-0 right-0 z-[46] w-[85vw] max-w-sm bg-white shadow-[0_0_40px_rgba(0,0,0,0.3)] animate-slide-in-right overflow-y-auto">
           <div className="p-6">
             <div className="flex items-center justify-between mb-8">
               <span className="font-black text-xl text-slate-900">Choose Chapter</span>
@@ -297,6 +332,8 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       </>)}
-    </header>
+        </div>
+      </header>
+    </>
   );
 };

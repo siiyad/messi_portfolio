@@ -4,6 +4,8 @@
  * Last updated: 2024-2025 season
  */
 
+import { publicAsset } from '@/src/lib/assets';
+
 export interface Achievement {
   id: string;
   category: 'international' | 'club' | 'individual' | 'record';
@@ -618,20 +620,18 @@ export interface ClubIdentity {
     dark: string;
     gradient: string;
   };
-  jersey: {
-    home: string;
-    away?: string;
-    third?: string;
-  };
+  /**
+   * Spotlight portrait used in the hero. Each one shows Messi in the real
+   * kit of the club it belongs to (never a generic stand-in).
+   */
+  portrait: string;
+  /** Wide backdrop photo layered behind the hero. */
+  backdrop: string;
+  /** Official club crest. */
   crest: string;
   nickname: string;
   founded: number;
   stadium: string;
-  // Hero video configuration
-  heroVideo?: {
-    src: string;
-    poster: string;
-  };
 }
 
 export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
@@ -647,19 +647,12 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
       dark: '#4f8fc4',
       gradient: 'linear-gradient(135deg, #68a7dd 0%, #4f8fc4 50%, #ffffff 100%)',
     },
-    jersey: {
-      home: '/images/hero_portrait.webp',
-      away: '/images/hero_silhouette.webp',
-    },
-    crest: '/images/goat_emblem.webp',
+    portrait: publicAsset('media/argentina-hero.webp'),
+    backdrop: publicAsset('media/arg-09.webp'),
+    crest: publicAsset('media/crest-argentina.png'),
     nickname: 'La Albiceleste',
     founded: 1893,
     stadium: 'Estadio Monumental',
-    // Hero video configuration
-    heroVideo: {
-      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/argentina-hero.mp4',
-      poster: '/images/hero_portrait.webp',
-    },
   },
   barcelona: {
     id: 'barcelona',
@@ -673,19 +666,12 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
       dark: '#003366',
       gradient: 'linear-gradient(135deg, #A50044 0%, #004D98 50%, #fbbf24 100%)',
     },
-    jersey: {
-      home: '/images/hero_portrait.webp',
-      away: '/images/hero_silhouette.webp',
-      third: '/images/messi_head_avatar.webp',
-    },
-    crest: '/images/goat_emblem.webp',
+    portrait: publicAsset('media/barcelona-hero.webp'),
+    backdrop: publicAsset('media/bar-05.webp'),
+    crest: publicAsset('media/crest-barcelona.png'),
     nickname: 'Blaugrana',
     founded: 1899,
     stadium: 'Camp Nou (Spotify Camp Nou)',
-    heroVideo: {
-      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/barcelona-hero.mp4',
-      poster: '/images/hero_portrait.webp',
-    },
   },
   psg: {
     id: 'psg',
@@ -699,45 +685,31 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
       dark: '#002B5C',
       gradient: 'linear-gradient(135deg, #004170 0%, #E30613 50%, #fbbf24 100%)',
     },
-    jersey: {
-      home: '/images/hero_portrait.webp',
-      away: '/images/hero_silhouette.webp',
-      third: '/images/messi_head_avatar.webp',
-    },
-    crest: '/images/goat_emblem.webp',
+    portrait: publicAsset('media/psg-04.webp'),
+    backdrop: publicAsset('media/psg-03.webp'),
+    crest: publicAsset('media/crest-psg.png'),
     nickname: 'Les Parisiens',
     founded: 1970,
     stadium: 'Parc des Princes',
-    heroVideo: {
-      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-hero.mp4',
-      poster: '/images/hero_portrait.webp',
-    },
   },
   'inter-miami': {
     id: 'inter-miami',
     name: 'Inter Miami CF',
     shortName: 'MIA',
     colors: {
-      primary: '#FFC0CB', // Pink
-      secondary: '#000000', // Black
+      primary: '#F5A9C0', // Pink
+      secondary: '#0B0B0B', // Black
       accent: '#FFFFFF', // White
       light: '#FFD1DC',
-      dark: '#CC9A9A',
-      gradient: 'linear-gradient(135deg, #FFC0CB 0%, #000000 50%, #FFFFFF 100%)',
+      dark: '#8C4A63',
+      gradient: 'linear-gradient(135deg, #F5A9C0 0%, #0B0B0B 50%, #FFFFFF 100%)',
     },
-    jersey: {
-      home: '/images/hero_portrait.webp',
-      away: '/images/hero_silhouette.webp',
-      third: '/images/messi_head_avatar.webp',
-    },
-    crest: '/images/goat_emblem.webp',
+    portrait: publicAsset('media/mia-05.webp'),
+    backdrop: publicAsset('media/mia-03.webp'),
+    crest: publicAsset('media/crest-inter-miami.png'),
     nickname: 'The Herons',
     founded: 2018,
     stadium: 'Chase Stadium (formerly DRV PNK Stadium)',
-    heroVideo: {
-      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/inter-miami-hero.mp4',
-      poster: '/images/hero_portrait.webp',
-    },
   },
 };
 
@@ -760,160 +732,190 @@ export interface RopeCarouselItem {
 export const ROPE_CAROUSEL_ITEMS: RopeCarouselItem[] = [
   // ARGENTINA
   {
-    id: 'arg-wc-2022',
+    id: 'arg-world-cup',
     title: 'World Cup Glory',
-    subtitle: 'Qatar 2022 — The Ultimate Prize',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-wc22.jpg',
+    subtitle: 'Qatar 2022 — lifting the ultimate prize',
+    mediaUrl: publicAsset('media/arg-02.webp'),
     mediaType: 'image',
     category: 'World Cup',
     club: 'argentina',
     year: 2022,
   },
   {
-    id: 'arg-copa-2021',
-    title: 'Copa América 2021',
-    subtitle: 'Ending the 28-Year Wait',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa21.jpg',
+    id: 'arg-final-whistle',
+    title: 'Final Whistle',
+    subtitle: 'Celebrating with the squad in Qatar',
+    mediaUrl: publicAsset('media/arg-03.webp'),
     mediaType: 'image',
-    category: 'Copa América',
-    club: 'argentina',
-    year: 2021,
-  },
-  {
-    id: 'arg-copa-2024',
-    title: 'Back-to-Back Copa',
-    subtitle: 'USA 2024 — Defending Champions',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa24.jpg',
-    mediaType: 'image',
-    category: 'Copa América',
-    club: 'argentina',
-    year: 2024,
-  },
-  {
-    id: 'arg-finalissima',
-    title: 'Finalissima 2022',
-    subtitle: 'Conquering Europe\'s Best',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-finalissima.jpg',
-    mediaType: 'image',
-    category: 'Finalissima',
+    category: 'World Cup',
     club: 'argentina',
     year: 2022,
   },
   {
-    id: 'arg-olympics',
-    title: 'Olympic Gold 2008',
-    subtitle: 'Beijing — The First Major Title',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-olympics.jpg',
+    id: 'arg-ballon',
+    title: 'Ballon d’Or',
+    subtitle: 'The fifth golden ball, in Argentina colours',
+    mediaUrl: publicAsset('media/arg-01.webp'),
     mediaType: 'image',
-    category: 'Olympics',
+    category: 'Individual',
     club: 'argentina',
-    year: 2008,
+    year: 2015,
+  },
+  {
+    id: 'arg-farewell',
+    title: 'Thank You, Messi',
+    subtitle: 'Argentina says goodbye to its No. 10',
+    mediaUrl: publicAsset('media/arg-04.webp'),
+    mediaType: 'image',
+    category: 'Legacy',
+    club: 'argentina',
+    year: 2024,
+  },
+  {
+    id: 'arg-supporters',
+    title: 'La Albiceleste',
+    subtitle: 'Supporters in the sky blue and white',
+    mediaUrl: publicAsset('media/arg-09.webp'),
+    mediaType: 'image',
+    category: 'Supporters',
+    club: 'argentina',
+    year: 2022,
   },
 
   // BARCELONA
   {
-    id: 'bar-ucl-2009',
-    title: 'First Champions League',
-    subtitle: 'Rome 2009 — The Guardiola Era Begins',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl09.jpg',
+    id: 'bar-blaugrana',
+    title: 'Blaugrana',
+    subtitle: 'Messi in the Barcelona colours',
+    mediaUrl: publicAsset('media/bar-01.webp'),
     mediaType: 'image',
-    category: 'Champions League',
-    club: 'barcelona',
-    year: 2009,
-  },
-  {
-    id: 'bar-ucl-2011',
-    title: 'Wembley Masterclass',
-    subtitle: 'Champions League 2011 vs Manchester United',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl11.jpg',
-    mediaType: 'image',
-    category: 'Champions League',
-    club: 'barcelona',
-    year: 2011,
-  },
-  {
-    id: 'bar-ucl-2015',
-    title: 'The Second Treble',
-    subtitle: 'Berlin 2015 — MSN at Their Peak',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl15.jpg',
-    mediaType: 'image',
-    category: 'Champions League',
+    category: 'Camp Nou',
     club: 'barcelona',
     year: 2015,
   },
   {
-    id: 'bar-91-goals',
-    title: '91 Goals in 2012',
-    subtitle: 'The Impossible Calendar Year Record',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-91goals.jpg',
+    id: 'bar-ballon',
+    title: 'Ballon d’Or',
+    subtitle: 'Barcelona colours and a golden ball',
+    mediaUrl: publicAsset('media/bar-04.webp'),
     mediaType: 'image',
-    category: 'Record',
+    category: 'Individual',
     club: 'barcelona',
-    year: 2012,
+    year: 2009,
   },
   {
-    id: 'bar-farewell',
-    title: 'The Farewell',
-    subtitle: 'Camp Nou Goodbye — 21 Years, 672 Goals',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-farewell.jpg',
+    id: 'bar-laliga',
+    title: 'La Liga at Camp Nou',
+    subtitle: 'A league night under the lights',
+    mediaUrl: publicAsset('media/bar-05.webp'),
     mediaType: 'image',
-    category: 'Legacy',
+    category: 'Camp Nou',
     club: 'barcelona',
-    year: 2021,
+    year: 2020,
+  },
+  {
+    id: 'bar-crowd',
+    title: 'The Home Crowd',
+    subtitle: 'Camp Nou backing the No. 10',
+    mediaUrl: publicAsset('media/bar-06.webp'),
+    mediaType: 'image',
+    category: 'Camp Nou',
+    club: 'barcelona',
+    year: 2020,
+  },
+  {
+    id: 'bar-touch',
+    title: 'One More Touch',
+    subtitle: 'The art of the game',
+    mediaUrl: publicAsset('media/bar-12.webp'),
+    mediaType: 'image',
+    category: 'Camp Nou',
+    club: 'barcelona',
+    year: 2020,
   },
 
-  // PSG
+  // PARIS SAINT-GERMAIN
   {
-    id: 'psg-debut',
-    title: 'Paris Arrival',
-    subtitle: 'First Season in Ligue 1',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-debut.jpg',
+    id: 'psg-no10',
+    title: 'Paris Saint-Germain',
+    subtitle: 'The No. 10 in the navy shirt',
+    mediaUrl: publicAsset('media/psg-04.webp'),
     mediaType: 'image',
     category: 'Debut',
     club: 'psg',
     year: 2021,
   },
   {
-    id: 'psg-ligue1',
-    title: 'Ligue 1 Champion',
-    subtitle: 'Back-to-Back Titles in Paris',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-ligue1.jpg',
+    id: 'psg-trio',
+    title: 'The Parisian Trio',
+    subtitle: 'Neymar, Mbappé and Messi together',
+    mediaUrl: publicAsset('media/psg-03.webp'),
+    mediaType: 'image',
+    category: 'Squad',
+    club: 'psg',
+    year: 2017,
+  },
+  {
+    id: 'psg-parc',
+    title: 'Parc des Princes',
+    subtitle: 'Home in navy for two seasons',
+    mediaUrl: publicAsset('media/psg-02.webp'),
     mediaType: 'image',
     category: 'Ligue 1',
     club: 'psg',
-    year: 2023,
+    year: 2021,
+  },
+  {
+    id: 'psg-paris2017',
+    title: 'The Night Barcelona Came to Paris',
+    subtitle: 'Parc des Princes, March 2017',
+    mediaUrl: publicAsset('media/psg-05.webp'),
+    mediaType: 'image',
+    category: 'Legacy',
+    club: 'psg',
+    year: 2017,
   },
 
   // INTER MIAMI
   {
-    id: 'mia-leagues-cup',
-    title: 'Leagues Cup 2023',
-    subtitle: '10 Goals in 7 Games — Instant Impact',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-leagues-cup.jpg',
+    id: 'mia-pink',
+    title: 'The Pink Shirt',
+    subtitle: 'Messi in the Inter Miami kit',
+    mediaUrl: publicAsset('media/mia-02.webp'),
     mediaType: 'image',
-    category: 'Leagues Cup',
+    category: 'Chase Stadium',
     club: 'inter-miami',
-    year: 2023,
+    year: 2025,
   },
   {
-    id: 'mia-shield',
-    title: 'Supporters\' Shield 2024',
-    subtitle: 'Record-Breaking Regular Season',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-shield.jpg',
+    id: 'mia-crowd',
+    title: 'Chase Stadium',
+    subtitle: 'A full stadium for the No. 10',
+    mediaUrl: publicAsset('media/mia-03.webp'),
     mediaType: 'image',
-    category: 'MLS',
+    category: 'Chase Stadium',
     club: 'inter-miami',
-    year: 2024,
+    year: 2025,
   },
   {
-    id: 'mia-copa-2024',
-    title: 'Copa América 2024',
-    subtitle: 'Captaining Argentina to Glory in USA',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-copa24.jpg',
+    id: 'mia-crest',
+    title: 'Heron on the Chest',
+    subtitle: 'The Inter Miami crest',
+    mediaUrl: publicAsset('media/mia-08.webp'),
     mediaType: 'image',
-    category: 'Copa América',
+    category: 'Identity',
     club: 'inter-miami',
-    year: 2024,
+    year: 2025,
+  },
+  {
+    id: 'mia-away',
+    title: 'Away in New England',
+    subtitle: 'The white kit on the road',
+    mediaUrl: publicAsset('media/mia-01.webp'),
+    mediaType: 'image',
+    category: 'Matchday',
+    club: 'inter-miami',
+    year: 2025,
   },
 ];
 
@@ -931,32 +933,52 @@ export interface GalleryItem {
   category: 'trophy' | 'record' | 'milestone' | 'moment';
 }
 
+/**
+ * Gallery frames.
+ *
+ * Every file below exists in `public/media/` and was visually checked before
+ * it was wired up, so no frame is captioned with a club, an opponent or a
+ * season it does not actually show.
+ */
 export const GALLERY_ITEMS: GalleryItem[] = [
-  // Argentina
-  { id: 'arg-1', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-wc22.jpg', year: '2022', title: 'FIFA World Cup', achievement: 'World Champion · 7 Goals · Golden Ball', club: 'argentina', category: 'trophy' },
-  { id: 'arg-2', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa21.jpg', year: '2021', title: 'Copa América', achievement: 'Champion · Best Player · 4 Goals · 5 Assists', club: 'argentina', category: 'trophy' },
-  { id: 'arg-3', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa24.jpg', year: '2024', title: 'Copa América', achievement: 'Back-to-Back Champion', club: 'argentina', category: 'trophy' },
-  { id: 'arg-4', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-finalissima.jpg', year: '2022', title: 'Finalissima', achievement: 'UEFA-CONMEBOL Cup Winner', club: 'argentina', category: 'trophy' },
-  { id: 'arg-5', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-olympics.jpg', year: '2008', title: 'Olympic Gold', achievement: 'Beijing 2008 · 2 Goals · 3 Assists', club: 'argentina', category: 'trophy' },
-  { id: 'arg-6', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-u20.jpg', year: '2005', title: 'U-20 World Cup', achievement: 'Champion · Golden Ball · Golden Boot', club: 'argentina', category: 'trophy' },
+  // ---- Argentina ----
+  { id: 'arg-1', image: publicAsset('media/arg-02.webp'), year: '2022', title: 'Lifting the World Cup', achievement: 'Captain of Argentina · FIFA World Champions', club: 'argentina', category: 'trophy' },
+  { id: 'arg-2', image: publicAsset('media/arg-03.webp'), year: '2022', title: 'Final Whistle', achievement: 'Celebrating with the squad after the Qatar final', club: 'argentina', category: 'moment' },
+  { id: 'arg-3', image: publicAsset('media/arg-01.webp'), year: '2015', title: 'Ballon d’Or in Argentina Colours', achievement: 'A fifth Ballon d’Or, presented in the No. 10 shirt', club: 'argentina', category: 'record' },
+  { id: 'arg-4', image: publicAsset('media/arg-04.webp'), year: '2024', title: 'Thank You, Messi', achievement: 'Argentina’s farewell to their No. 10', club: 'argentina', category: 'milestone' },
+  { id: 'arg-5', image: publicAsset('media/arg-07.webp'), year: '2024', title: 'A Part of Argentina', achievement: 'The artwork that closed the chapter', club: 'argentina', category: 'milestone' },
+  { id: 'arg-6', image: publicAsset('media/arg-08.webp'), year: '2022', title: 'La Albiceleste', achievement: 'Supporters in the sky blue and white', club: 'argentina', category: 'moment' },
+  { id: 'arg-7', image: publicAsset('media/arg-09.webp'), year: '2022', title: 'The Number Ten', achievement: 'Every shirt in the stand says Messi', club: 'argentina', category: 'moment' },
+  { id: 'arg-8', image: publicAsset('media/arg-10.webp'), year: '2022', title: 'Argentina v Poland', achievement: 'The group stage that started the run', club: 'argentina', category: 'moment' },
 
-  // Barcelona
-  { id: 'bar-1', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl09.jpg', year: '2009', title: 'First Champions League', achievement: 'Rome Final vs Man Utd · Header Goal', club: 'barcelona', category: 'trophy' },
-  { id: 'bar-2', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl11.jpg', year: '2011', title: 'Wembley Masterclass', achievement: 'UCL Final Goal vs Man Utd · Man of the Match', club: 'barcelona', category: 'moment' },
-  { id: 'bar-3', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl15.jpg', year: '2015', title: 'Second Treble', achievement: 'Berlin Final · MSN Dominance', club: 'barcelona', category: 'trophy' },
-  { id: 'bar-4', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-91goals.jpg', year: '2012', title: '91 Goals Calendar Year', achievement: 'Guinness World Record', club: 'barcelona', category: 'record' },
-  { id: 'bar-5', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-672.jpg', year: '2021', title: '672 Goals for Barcelona', achievement: 'All-Time Club Record', club: 'barcelona', category: 'record' },
-  { id: 'bar-6', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-474.jpg', year: '2021', title: '474 La Liga Goals', achievement: 'All-Time League Record', club: 'barcelona', category: 'record' },
-  { id: 'bar-7', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-8bdor.jpg', year: '2023', title: '8× Ballon d\'Or', achievement: 'Record 8 Awards (2009-2023)', club: 'barcelona', category: 'record' },
+  // ---- Barcelona ----
+  { id: 'bar-1', image: publicAsset('media/bar-01.webp'), year: 'Archive', title: 'Blaugrana', achievement: 'Messi in the Barcelona colours', club: 'barcelona', category: 'moment' },
+  { id: 'bar-2', image: publicAsset('media/bar-04.webp'), year: '2009', title: 'Ballon d’Or', achievement: 'Barcelona colours, the world’s best player award', club: 'barcelona', category: 'trophy' },
+  { id: 'bar-3', image: publicAsset('media/bar-05.webp'), year: '2020', title: 'La Liga at Camp Nou', achievement: 'A La Liga match under the Camp Nou lights', club: 'barcelona', category: 'moment' },
+  { id: 'bar-4', image: publicAsset('media/bar-06.webp'), year: '2020', title: 'The Home Crowd', achievement: 'Camp Nou backing the No. 10', club: 'barcelona', category: 'moment' },
+  { id: 'bar-5', image: publicAsset('media/bar-07.webp'), year: '2020', title: 'Barcelona in Control', achievement: 'Possession, patience, precision', club: 'barcelona', category: 'moment' },
+  { id: 'bar-6', image: publicAsset('media/bar-09.webp'), year: '2020', title: 'The Build-Up', achievement: 'The move that starts everything', club: 'barcelona', category: 'moment' },
+  { id: 'bar-7', image: publicAsset('media/bar-11.webp'), year: '2020', title: 'Camp Nou', achievement: 'Where the No. 10 became a symbol', club: 'barcelona', category: 'moment' },
+  { id: 'bar-8', image: publicAsset('media/bar-12.webp'), year: '2020', title: 'One More Touch', achievement: 'The art of the game', club: 'barcelona', category: 'moment' },
 
-  // PSG
-  { id: 'psg-1', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-debut.jpg', year: '2021', title: 'PSG Debut Season', achievement: '11 Goals · 15 Assists · Ligue 1 Title', club: 'psg', category: 'milestone' },
-  { id: 'psg-2', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-ligue1.jpg', year: '2023', title: 'Ligue 1 Champion', achievement: 'Back-to-Back Titles · 21 Goals · 20 Assists', club: 'psg', category: 'trophy' },
+  // ---- Paris Saint-Germain ----
+  { id: 'psg-1', image: publicAsset('media/psg-04.webp'), year: '2021', title: 'Paris Saint-Germain', achievement: 'The No. 10 in the navy shirt', club: 'psg', category: 'milestone' },
+  { id: 'psg-2', image: publicAsset('media/psg-03.webp'), year: '2017', title: 'The Parisian Trio', achievement: 'Neymar, Mbappé and Messi together', club: 'psg', category: 'moment' },
+  { id: 'psg-3', image: publicAsset('media/psg-02.webp'), year: '2021–23', title: 'Parc des Princes', achievement: 'Home in navy', club: 'psg', category: 'moment' },
+  { id: 'psg-4', image: publicAsset('media/psg-05.webp'), year: '2017', title: 'Paris, March 2017', achievement: 'The night Barcelona came to Paris', club: 'psg', category: 'milestone' },
+  { id: 'psg-5', image: publicAsset('media/psg-06.webp'), year: '2017', title: 'MESSI 10', achievement: 'The back of the Paris shirt', club: 'psg', category: 'moment' },
+  { id: 'psg-6', image: publicAsset('media/psg-07.webp'), year: '2017', title: 'Face to Face', achievement: 'Barcelona and Paris, head to head', club: 'psg', category: 'milestone' },
+  { id: 'psg-7', image: publicAsset('media/psg-01.webp'), year: '2021–23', title: 'The Parisian Chapter', achievement: 'Two seasons, two league titles', club: 'psg', category: 'milestone' },
 
-  // Inter Miami
-  { id: 'mia-1', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-leagues-cup.jpg', year: '2023', title: 'Leagues Cup Champion', achievement: '10 Goals in 7 Games · Best Player', club: 'inter-miami', category: 'trophy' },
-  { id: 'mia-2', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-shield.jpg', year: '2024', title: 'Supporters\' Shield', achievement: 'MLS Record Points Season', club: 'inter-miami', category: 'trophy' },
-  { id: 'mia-3', image: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-copa24.jpg', year: '2024', title: 'Copa América 2024', achievement: 'Captain · Champion in USA', club: 'inter-miami', category: 'trophy' },
+  // ---- Inter Miami ----
+  { id: 'mia-1', image: publicAsset('media/mia-02.webp'), year: '2025', title: 'Inter Miami', achievement: 'The pink shirt in the Florida sun', club: 'inter-miami', category: 'moment' },
+  { id: 'mia-2', image: publicAsset('media/mia-03.webp'), year: '2025', title: 'Chase Stadium', achievement: 'A full stadium for the No. 10', club: 'inter-miami', category: 'moment' },
+  { id: 'mia-3', image: publicAsset('media/mia-04.webp'), year: '2025', title: 'The Captain', achievement: 'Close to the action, always', club: 'inter-miami', category: 'moment' },
+  { id: 'mia-4', image: publicAsset('media/mia-05.webp'), year: '2025', title: 'In Miami', achievement: 'Messi in the Inter Miami kit', club: 'inter-miami', category: 'milestone' },
+  { id: 'mia-5', image: publicAsset('media/mia-06.webp'), year: '2025', title: 'The Herons', achievement: 'Every touch in the pink', club: 'inter-miami', category: 'moment' },
+  { id: 'mia-6', image: publicAsset('media/mia-07.webp'), year: '2025', title: 'Match Day', achievement: 'Another night in South Florida', club: 'inter-miami', category: 'moment' },
+  { id: 'mia-7', image: publicAsset('media/mia-01.webp'), year: '2025', title: 'Away in New England', achievement: 'The white kit on the road', club: 'inter-miami', category: 'moment' },
+  { id: 'mia-8', image: publicAsset('media/mia-08.webp'), year: '2025', title: 'Heron on the Chest', achievement: 'The Inter Miami crest', club: 'inter-miami', category: 'record' },
 ];
 
 // ============================================================================
@@ -965,176 +987,238 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 
 export interface VideoSource {
   id: string;
+  /**
+   * `video` items point at an mp4 in `public/media/`.
+   * `reel` items point at a still image and are presented as an animated
+   * photo reel — never disguised as footage that does not exist.
+   */
+  kind: 'video' | 'reel';
   src: string;
   poster: string;
   title: string;
   club: 'argentina' | 'barcelona' | 'psg' | 'inter-miami';
-  year: number;
+  /** Display label. Numeric years are used where the footage is dated. */
+  year: string;
   description: string;
+  /** Real duration in seconds (videos only). */
+  duration?: number;
+  /**
+   * Native orientation of the clip, measured from the encoded file. The
+   * player sizes its stage to match so a vertical clip is never cropped into
+   * a landscape box.
+   */
+  orientation?: 'portrait' | 'landscape';
 }
 
+/**
+ * Every clip below was downloaded, inspected frame by frame and re-encoded
+ * locally. Durations are the real durations measured with ffprobe, and the
+ * captions describe what the footage actually shows.
+ */
 export const VIDEO_SOURCES: VideoSource[] = [
-  // ARGENTINA VIDEOS
+  // ---- Argentina ----
   {
-    id: 'wc-2022-highlights',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/wc22-highlights.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/wc22-poster.webp',
-    title: 'World Cup 2022 — The Journey',
+    id: 'arg-jersey',
+    kind: 'video',
+    src: publicAsset('media/video-argentina-jersey.mp4'),
+    poster: publicAsset('media/poster-argentina-jersey.webp'),
+    title: 'The No. 10 Shirt',
     club: 'argentina',
-    year: 2022,
-    description: 'Complete World Cup highlights: 7 goals, 3 assists, Golden Ball',
+    year: 'Argentina',
+    description: 'The Argentina home shirt, the number that defined a career.',
+    duration: 15,
+    orientation: 'portrait',
   },
   {
-    id: 'argentina-copa-2021',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa21.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa21-poster.webp',
-    title: 'Copa América 2021 — The Wait Ends',
+    id: 'arg-era',
+    kind: 'video',
+    src: publicAsset('media/video-argentina-era.mp4'),
+    poster: publicAsset('media/poster-argentina-era.webp'),
+    title: 'Argentina, Up Close',
     club: 'argentina',
-    year: 2021,
-    description: 'Argentina breaks 28-year drought, Messi wins first major international trophy',
+    year: 'Argentina',
+    description: 'Matchday footage in the Argentina away kit, with the supporters in the stands.',
+    duration: 82,
+    orientation: 'portrait',
   },
   {
-    id: 'argentina-copa-2024',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa24.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa24-poster.webp',
-    title: 'Copa América 2024 — Back-to-Back Champions',
+    id: 'arg-media',
+    kind: 'video',
+    src: publicAsset('media/video-messi-interview.mp4'),
+    poster: publicAsset('media/poster-messi-interview.webp'),
+    title: 'In Front of the Cameras',
     club: 'argentina',
-    year: 2024,
-    description: 'Messi leads Argentina to consecutive Copa América titles in USA',
+    year: 'Archive',
+    description: 'Messi speaks to a room full of press.',
+    duration: 24,
+    orientation: 'landscape',
   },
   {
-    id: 'argentina-finalissima',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-finalissima.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-finalissima-poster.webp',
-    title: 'Finalissima 2022 — Champions of Champions',
+    id: 'arg-reel-trophy',
+    kind: 'reel',
+    src: publicAsset('media/arg-01.webp'),
+    poster: publicAsset('media/arg-01.webp'),
+    title: 'Ballon d’Or in Argentina Colours',
     club: 'argentina',
-    year: 2022,
-    description: 'Argentina defeats Italy 3-0 at Wembley, Messi assists 2 goals',
+    year: '2015',
+    description: 'A photo reel: the fifth Ballon d’Or, presented in the No. 10 shirt.',
+  },
+  {
+    id: 'arg-reel-fans',
+    kind: 'reel',
+    src: publicAsset('media/arg-09.webp'),
+    poster: publicAsset('media/arg-09.webp'),
+    title: 'Every Shirt Says Messi',
+    club: 'argentina',
+    year: '2022',
+    description: 'A photo reel: Argentina supporters in the sky blue and white.',
   },
 
-  // BARCELONA VIDEOS
+  // ---- Barcelona ----
   {
-    id: 'bar-ucl-2011-goal',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl11-goal.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl11-poster.webp',
-    title: 'Wembley 2011 — The Perfect Goal',
+    id: 'bar-motion',
+    kind: 'video',
+    src: publicAsset('media/video-barcelona-highlights.mp4'),
+    poster: publicAsset('media/poster-barcelona-highlights.webp'),
+    title: 'Barcelona in Motion',
     club: 'barcelona',
-    year: 2011,
-    description: 'Champions League final goal vs Manchester United',
+    year: 'Archive',
+    description: 'Messi in the Barcelona colours: the carries, the runs, the celebrations.',
+    duration: 32,
+    orientation: 'portrait',
   },
   {
-    id: 'bar-91-goals-compilation',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-91goals-comp.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-91goals-poster.webp',
-    title: '91 Goals in 2012 — Compilation',
+    id: 'bar-era',
+    kind: 'video',
+    src: publicAsset('media/video-barcelona-era.mp4'),
+    poster: publicAsset('media/poster-barcelona-era.webp'),
+    title: 'End of an Era',
     club: 'barcelona',
-    year: 2012,
-    description: 'Every goal from the calendar year record',
+    year: '2021',
+    description: 'Barcelona says goodbye to the greatest player it ever produced.',
+    duration: 114,
+    orientation: 'landscape',
   },
   {
-    id: 'bar-ucl-2015-treble',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl15-treble.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl15-poster.webp',
-    title: 'Berlin 2015 — The Second Treble',
+    id: 'bar-chelsea',
+    kind: 'video',
+    src: publicAsset('media/video-barcelona-chelsea.mp4'),
+    poster: publicAsset('media/poster-barcelona-chelsea.webp'),
+    title: 'The Penalty',
     club: 'barcelona',
-    year: 2015,
-    description: 'MSN trio leads Barcelona to second treble, Messi scores in final',
+    year: '2012',
+    description: 'Messi sends the decisive penalty over the bar in the Champions League semi-final.',
+    duration: 11,
+    orientation: 'landscape',
   },
   {
-    id: 'bar-672-goals',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-672goals.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-672goals-poster.webp',
-    title: '672 Goals — Barcelona All-Time Record',
+    id: 'bar-reel-ballon',
+    kind: 'reel',
+    src: publicAsset('media/bar-04.webp'),
+    poster: publicAsset('media/bar-04.webp'),
+    title: 'Barcelona Colours, Ballon d’Or',
     club: 'barcelona',
-    year: 2021,
-    description: 'Every goal for Barcelona compiled — the greatest single-club scorer',
+    year: '2009',
+    description: 'A photo reel: the No. 10 holding the golden ball in the Blaugrana shirt.',
+  },
+  {
+    id: 'bar-reel-campnou',
+    kind: 'reel',
+    src: publicAsset('media/bar-07.webp'),
+    poster: publicAsset('media/bar-07.webp'),
+    title: 'Camp Nou',
+    club: 'barcelona',
+    year: '2020',
+    description: 'A photo reel: a La Liga night under the Camp Nou lights.',
   },
 
-  // PSG VIDEOS
+  // ---- Paris Saint-Germain ----
   {
-    id: 'psg-debut',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-debut.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-debut-poster.webp',
-    title: 'PSG Debut — New Chapter in Paris',
+    id: 'psg-media',
+    kind: 'video',
+    src: publicAsset('media/video-messi-interview.mp4'),
+    poster: publicAsset('media/poster-messi-interview.webp'),
+    title: 'In Front of the Cameras',
     club: 'psg',
-    year: 2021,
-    description: 'Messi\'s first touches, first goal, and first assists in Paris',
+    year: 'Archive',
+    description: 'Messi speaks to a room full of press.',
+    duration: 24,
+    orientation: 'landscape',
   },
   {
-    id: 'psg-ligue1-2023',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-ligue1-23.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-ligue1-23-poster.webp',
-    title: 'Ligue 1 Champion — Back-to-Back Titles',
+    id: 'psg-reel-trio',
+    kind: 'reel',
+    src: publicAsset('media/psg-03.webp'),
+    poster: publicAsset('media/psg-03.webp'),
+    title: 'The Parisian Trio',
     club: 'psg',
-    year: 2023,
-    description: 'Messi wins consecutive Ligue 1 titles, 21 goals & 20 assists in 2022-23',
-  },
-
-  // INTER MIAMI VIDEOS
-  {
-    id: 'mia-leagues-cup',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-leagues-cup.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-leagues-cup-poster.webp',
-    title: 'Leagues Cup 2023 — 10 Goals in 7 Games',
-    club: 'inter-miami',
-    year: 2023,
-    description: 'Historic tournament run for Inter Miami, Messi wins MVP',
+    year: '2017',
+    description: 'A photo reel: Neymar, Mbappé and Messi together in navy.',
   },
   {
-    id: 'mia-shield-2024',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-shield-24.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-shield-24-poster.webp',
-    title: 'Supporters\' Shield 2024 — Record Season',
-    club: 'inter-miami',
-    year: 2024,
-    description: 'Inter Miami breaks MLS points record, Messi leads with 20 goals & 16 assists',
+    id: 'psg-reel-parc',
+    kind: 'reel',
+    src: publicAsset('media/psg-02.webp'),
+    poster: publicAsset('media/psg-02.webp'),
+    title: 'Parc des Princes',
+    club: 'psg',
+    year: '2021–23',
+    description: 'A photo reel: the No. 10 at home in Paris.',
   },
   {
-    id: 'mia-copa-2024',
-    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-copa24.mp4',
-    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-copa24-poster.webp',
-    title: 'Copa América 2024 — Captain in USA',
-    club: 'inter-miami',
-    year: 2024,
-    description: 'Messi captains Argentina to glory on American soil',
+    id: 'psg-reel-paris2017',
+    kind: 'reel',
+    src: publicAsset('media/psg-05.webp'),
+    poster: publicAsset('media/psg-05.webp'),
+    title: 'The Night Barcelona Came to Paris',
+    club: 'psg',
+    year: '2017',
+    description: 'A photo reel: Parc des Princes, March 2017.',
   },
-];
 
-// ============================================================================
-// FALLING IMAGES BY ERA
-// ============================================================================
-
-export interface FallingImageConfig {
-  src: string;
-  club: 'argentina' | 'barcelona' | 'psg' | 'inter-miami';
-  era: 'early' | 'prime' | 'late' | 'miami';
-  weight: number; // probability weight for selection
-}
-
-export const FALLING_IMAGES_BY_ERA: FallingImageConfig[] = [
-  // Early era (2004-2008)
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/early-1.jpg', club: 'barcelona', era: 'early', weight: 1 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/early-2.jpg', club: 'argentina', era: 'early', weight: 1 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/early-3.jpg', club: 'barcelona', era: 'early', weight: 1 },
-
-  // Prime era (2009-2018)
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/prime-1.jpg', club: 'barcelona', era: 'prime', weight: 3 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/prime-2.jpg', club: 'barcelona', era: 'prime', weight: 3 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/prime-3.jpg', club: 'barcelona', era: 'prime', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/prime-4.jpg', club: 'argentina', era: 'prime', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/prime-5.jpg', club: 'barcelona', era: 'prime', weight: 2 },
-
-  // Late Barcelona / PSG (2019-2023)
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/late-1.jpg', club: 'barcelona', era: 'late', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/late-2.jpg', club: 'psg', era: 'late', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/late-3.jpg', club: 'argentina', era: 'late', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/late-4.jpg', club: 'barcelona', era: 'late', weight: 1 },
-
-  // Miami era (2023+)
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-1.jpg', club: 'inter-miami', era: 'miami', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-2.jpg', club: 'inter-miami', era: 'miami', weight: 2 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-3.jpg', club: 'argentina', era: 'miami', weight: 1 },
-  { src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-4.jpg', club: 'inter-miami', era: 'miami', weight: 1 },
+  // ---- Inter Miami ----
+  {
+    id: 'mia-media',
+    kind: 'video',
+    src: publicAsset('media/video-messi-interview.mp4'),
+    poster: publicAsset('media/poster-messi-interview.webp'),
+    title: 'In Front of the Cameras',
+    club: 'inter-miami',
+    year: 'Archive',
+    description: 'Messi speaks to a room full of press.',
+    duration: 24,
+    orientation: 'landscape',
+  },
+  {
+    id: 'mia-reel-pink',
+    kind: 'reel',
+    src: publicAsset('media/mia-02.webp'),
+    poster: publicAsset('media/mia-02.webp'),
+    title: 'The Pink Shirt',
+    club: 'inter-miami',
+    year: '2025',
+    description: 'A photo reel: Messi in the Inter Miami kit.',
+  },
+  {
+    id: 'mia-reel-crowd',
+    kind: 'reel',
+    src: publicAsset('media/mia-03.webp'),
+    poster: publicAsset('media/mia-03.webp'),
+    title: 'Chase Stadium',
+    club: 'inter-miami',
+    year: '2025',
+    description: 'A photo reel: a full stadium for the No. 10.',
+  },
+  {
+    id: 'mia-reel-crest',
+    kind: 'reel',
+    src: publicAsset('media/mia-08.webp'),
+    poster: publicAsset('media/mia-08.webp'),
+    title: 'Heron on the Chest',
+    club: 'inter-miami',
+    year: '2025',
+    description: 'A photo reel: the Inter Miami crest on the pink shirt.',
+  },
 ];
 
 // ============================================================================

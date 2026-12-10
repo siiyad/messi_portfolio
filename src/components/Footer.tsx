@@ -326,6 +326,12 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // The footer background is a darkened club gradient, so its copy uses a
+  // light ink. The club's dark tone was used here before and blended into
+  // the background, making the text unreadable on every chapter.
+  const ink = '#F8FAFC';
+  const inkSoft = 'rgba(248, 250, 252, 0.78)';
+
   return (
     <footer
       ref={footerRef}
@@ -335,13 +341,19 @@ export const Footer: React.FC = () => {
       {/* ===== Ambient background ===== */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${clubIdentity.colors.light}, ${clubIdentity.colors.primary}, ${clubIdentity.colors.dark})` }} />
+        {/*
+          The club gradients range from a pale pink to a deep navy, so the
+          footer is darkened to one consistent tone. Without this, the club
+          "dark" ink used for the body copy disappeared into the background.
+        */}
+        <div className="absolute inset-0 bg-slate-950/60" />
         <div
           className="absolute -top-[20%] left-1/2 -translate-x-1/2 w-[90vw] h-[50vw] max-w-[1400px] rounded-full blur-[130px]"
-          style={{ animation: 'footerGlowPulse 8s ease-in-out infinite', background: `radial-gradient(circle, rgba(255,255,255,0.28) 0%, transparent 65%)` }}
+          style={{ animation: 'footerGlowPulse 8s ease-in-out infinite', background: `radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 65%)` }}
         />
         <div
           className="absolute top-[30%] left-1/2 -translate-x-1/2 w-[60vw] h-[40vw] max-w-[900px] rounded-full blur-[110px]"
-          style={{ animation: 'footerGoldPulse 6s ease-in-out infinite', background: `radial-gradient(circle, ${clubIdentity.colors.accent}35 0%, transparent 60%)` }}
+          style={{ animation: 'footerGoldPulse 6s ease-in-out infinite', background: `radial-gradient(circle, ${clubIdentity.colors.accent}30 0%, transparent 60%)` }}
         />
         <div className="absolute inset-0 bg-grain opacity-[0.05] mix-blend-overlay" />
       </div>
@@ -444,7 +456,7 @@ export const Footer: React.FC = () => {
               </span>
             ))}
           </div>
-          <p className="text-[10px] tracking-[0.5em] uppercase font-bold" style={{ color: clubIdentity.colors.dark }}>
+          <p className="text-[10px] tracking-[0.5em] uppercase font-bold" style={{ color: ink }}>
             Est. Rosario · 1987
           </p>
         </div>
@@ -453,7 +465,7 @@ export const Footer: React.FC = () => {
         <p
           ref={taglineRef}
           className="max-w-2xl mx-auto text-center text-base sm:text-lg leading-relaxed font-light mb-20"
-          style={{ color: clubIdentity.colors.dark }}
+          style={{ color: ink }}
         >
           Two decades. One legend. A story that will never be repeated.
         </p>
@@ -490,7 +502,7 @@ export const Footer: React.FC = () => {
                       onMouseLeave={() => setHoveredCity(null)}
                     >
                       <span
-                        className="absolute -top-7 text-[9px] tracking-[0.3em] uppercase font-bold text-amber-900 transition-all duration-300 whitespace-nowrap"
+                        className="absolute -top-7 text-[9px] tracking-[0.3em] uppercase font-bold text-white/80 transition-all duration-300 whitespace-nowrap"
                         style={{
                           opacity: isActive ? 1 : 0.55,
                           transform: isActive ? 'translateY(-3px)' : 'translateY(0)',
@@ -523,7 +535,7 @@ export const Footer: React.FC = () => {
                           isLast ? 'font-black' : ''
                         }`}
                         style={{
-                          color: isLast ? clubIdentity.colors.dark : clubIdentity.colors.dark + 'CC',
+                          color: isLast ? ink : inkSoft,
                           transform: isActive ? 'translateY(4px)' : 'translateY(0)',
                           letterSpacing: isActive ? '0.5em' : '0.4em',
                         }}
@@ -549,10 +561,10 @@ export const Footer: React.FC = () => {
                 <span className="text-[9px] tracking-[0.3em] uppercase font-bold" style={{ color: clubIdentity.colors.accent }}>
                   {city.year}
                 </span>
-                <span className="text-[10px] tracking-[0.4em] uppercase font-black" style={{ color: clubIdentity.colors.dark }}>
+                <span className="text-[10px] tracking-[0.4em] uppercase font-black" style={{ color: ink }}>
                   {city.name}
                 </span>
-                <span className="text-[9px] tracking-[0.3em] uppercase font-bold mt-1" style={{ color: clubIdentity.colors.dark + '99' }}>
+                <span className="text-[9px] tracking-[0.3em] uppercase font-bold mt-1" style={{ color: inkSoft }}>
                   {city.note}
                 </span>
               </div>
@@ -567,7 +579,7 @@ export const Footer: React.FC = () => {
           onMouseEnter={() => setHoveredReturn(true)}
           onMouseLeave={() => setHoveredReturn(false)}
           aria-label="Return to top"
-          className="group relative w-full flex items-center justify-between px-6 sm:px-10 py-6 sm:py-8 mb-10 rounded-2xl border border-slate-900/20 bg-white/30 backdrop-blur-md hover:bg-white/50 transition-colors duration-500 cursor-pointer overflow-hidden"
+          className="group relative w-full flex items-center justify-between px-6 sm:px-10 py-6 sm:py-8 mb-10 rounded-2xl border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-colors duration-500 cursor-pointer overflow-hidden"
         >
           <span
             className="pointer-events-none absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -582,13 +594,13 @@ export const Footer: React.FC = () => {
               <span className="absolute w-2 h-2 rounded-full animate-ping opacity-75" style={{ background: clubIdentity.colors.accent }} />
               <span className="w-2 h-2 rounded-full" style={{ background: clubIdentity.colors.accent }} />
             </span>
-            <span className="text-[11px] tracking-[0.4em] uppercase font-black transition-all duration-500 group-hover:tracking-[0.5em]" style={{ color: clubIdentity.colors.dark }}>
+            <span className="text-[11px] tracking-[0.4em] uppercase font-black transition-all duration-500 group-hover:tracking-[0.5em]" style={{ color: ink }}>
               Return to the beginning
             </span>
           </div>
 
           <div className="relative z-10 flex items-center gap-3">
-            <span className="hidden sm:inline text-[10px] tracking-[0.4em] uppercase font-bold" style={{ color: clubIdentity.colors.dark }}>
+            <span className="hidden sm:inline text-[10px] tracking-[0.4em] uppercase font-bold" style={{ color: inkSoft }}>
               Top
             </span>
             <span
@@ -606,26 +618,36 @@ export const Footer: React.FC = () => {
           className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8"
           style={{ borderTopColor: `${clubIdentity.colors.accent}33` }}
         >
-          <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-center sm:text-left transition-all duration-300 hover:tracking-[0.4em] cursor-default" style={{ color: clubIdentity.colors.dark }}>
+          <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-center sm:text-left transition-all duration-300 hover:tracking-[0.4em] cursor-default" style={{ color: inkSoft }}>
             © {new Date().getFullYear()} The Messi Exhibit
           </p>
 
-          <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-center sm:text-right transition-all duration-300 hover:tracking-[0.4em] cursor-default" style={{ color: clubIdentity.colors.dark }}>
+          <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-center sm:text-right transition-all duration-300 hover:tracking-[0.4em] cursor-default" style={{ color: inkSoft }}>
             Made with respect · A tribute
           </p>
 
+          <a
+            href="/CREDITS.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] tracking-[0.3em] uppercase font-bold text-center sm:text-right transition-all duration-300 hover:tracking-[0.4em] underline decoration-dotted underline-offset-4"
+            style={{ color: inkSoft }}
+          >
+            Media credits
+          </a>
+
           {/* Siyad Watermark */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/50 backdrop-blur-md border transition-all duration-300 hover:bg-white hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.1)]" style={{ borderColor: `${clubIdentity.colors.accent}33`, boxShadow: `0 0 0 1px ${clubIdentity.colors.accent}1A` }}>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border transition-all duration-300 hover:bg-white/20 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.35)]" style={{ borderColor: `${clubIdentity.colors.accent}55`, boxShadow: `0 0 0 1px ${clubIdentity.colors.accent}33` }}>
             <a
               href="https://siiyad.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase font-bold transition-colors"
-              style={{ color: clubIdentity.colors.dark }}
+              style={{ color: ink }}
               aria-label="Created by Siyad - Visit siiyad.vercel.app"
             >
               <span className="w-1.5 h-1.5 rounded-full" style={{ background: `linear-gradient(to right, ${clubIdentity.colors.accent}, ${clubIdentity.colors.accent}CC)` }} />
-              <span style={{ color: clubIdentity.colors.dark }}>Created by Siyad</span>
+              <span style={{ color: ink }}>Created by Siyad</span>
               <svg className="w-3 h-3 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ stroke: clubIdentity.colors.accent }}>
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                 <polyline points="15 3 21 3 21 9" />

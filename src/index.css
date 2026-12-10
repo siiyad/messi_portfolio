@@ -510,3 +510,97 @@
 .animate-slide-in-right {
   animation: slide-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* ============================================================ */
+/* Horizontal rails (video archive, chapter strips)             */
+/* ============================================================ */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ============================================================ */
+/* Hero backdrop drift — a very slow push-in on the club photo  */
+/* ============================================================ */
+@keyframes hero-drift {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-drift {
+  animation: hero-drift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ============================================================ */
+/* Photo reel — Ken Burns style push-in on a still frame       */
+/* ============================================================ */
+@keyframes reel-zoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.2%, -1.2%, 0);
+  }
+}
+
+.animate-reel-zoom {
+  animation: reel-zoom 18s ease-out forwards;
+  will-change: transform;
+}
+
+/* ============================================================ */
+/* Reduced motion                                            */
+/*                                                          */
+/* Everything that moves endlessly stops, every reveal is     */
+/* shown immediately, and nothing that carries content is     */
+/* left hidden.                                              */
+/* ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-scale,
+  .reveal-left,
+  .reveal-line,
+  .reveal-zoom {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-line {
+    transform: scaleX(1) !important;
+  }
+
+  .animate-hero-drift,
+  .animate-reel-zoom,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-orb-1,
+  .animate-orb-2,
+  .animate-sun-radiance,
+  .animate-goat-glow,
+  .animate-goat-gleam,
+  .animate-head-moving {
+    animation: none !important;
+  }
+}

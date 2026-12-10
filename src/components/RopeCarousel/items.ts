@@ -1,4 +1,5 @@
 import { CarouselItem } from './types';
+import { publicAsset } from '@/src/lib/assets';
 
 export const CAROUSEL_ITEMS: CarouselItem[] = [
   // ---- IMAGES ----
@@ -6,7 +7,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     id: 'de1',
     title: 'Moment I',
     subtitle: 'A frame worth holding',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/de1.jpeg',
+    mediaUrl: publicAsset('media/bar-01.webp'),
     mediaType: 'image',
     category: 'Portrait',
   },
@@ -14,7 +15,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     id: 'de2',
     title: 'Moment II',
     subtitle: 'Frozen in time',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/de2.jpeg',
+    mediaUrl: publicAsset('media/bar-04.webp'),
     mediaType: 'image',
     category: 'Moment',
   },
@@ -22,7 +23,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     id: 'de3',
     title: 'Moment III',
     subtitle: 'The beautiful game',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/de3.jpeg',
+    mediaUrl: publicAsset('media/bar-07.webp'),
     mediaType: 'image',
     category: 'Editorial',
   },
@@ -32,7 +33,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     id: 'vid1',
     title: 'In Motion I',
     subtitle: 'A moment in play',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/vid1.mp4',
+    mediaUrl: publicAsset('media/video-argentina-jersey.mp4'),
     mediaType: 'video',
     category: 'Footage',
   },
@@ -40,7 +41,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     id: 'vid2',
     title: 'In Motion II',
     subtitle: 'Every step matters',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/vid2.mp4',
+    mediaUrl: publicAsset('media/video-barcelona-highlights.mp4'),
     mediaType: 'video',
     category: 'Footage',
   },
@@ -48,7 +49,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     id: 'vid3',
     title: 'In Motion III',
     subtitle: 'The art of the game',
-    mediaUrl: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/vid3.mp4',
+    mediaUrl: publicAsset('media/video-argentina-era.mp4'),
     mediaType: 'video',
     category: 'Footage',
   },
