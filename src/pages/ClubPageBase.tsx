@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Crown, ArrowDown, Star, Trophy, Medal, Zap, Globe, MapPin, Calendar, Target, Video, Image, Music } from 'lucide-react';
+import { Crown, ArrowDown, Star, Trophy, Medal, Zap, Globe, MapPin, Calendar, Target, Video, Image, Music, ChevronLeft, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRevealOnScroll } from '@/src/lib/useReveal';
 import { publicAsset } from '@/src/lib/assets';
+import { VideoPlayer } from '@/src/components/VideoPlayer';
+import { VideoArchive } from '@/src/components/VideoArchive';
 import {
   CLUB_IDENTITIES,
   getAchievementsByClub,
@@ -296,39 +298,41 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
   }, []);
 
   // Render Hero Section
-  const renderHero = () => (
-    <section
-      ref={heroRef}
-      className="relative w-full h-screen overflow-hidden"
-      aria-label={`${identity.name} Hero`}
-      style={{ background: `linear-gradient(180deg, ${primaryColor} 0%, ${secondaryColor} 100%)` }}
-    >
-      {/* Hero Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-[25%] -left-[15%] w-[75vw] h-[75vw] rounded-full bg-gradient-to-br from-white/15 via-transparent to-transparent blur-[100px] animate-orb-1" style={{ background: `radial-gradient(circle, ${primaryColor}40 0%, transparent 70%)` }} />
-        <div className="absolute -bottom-[20%] -right-[15%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-tl from-transparent via-transparent to-transparent blur-[110px] animate-orb-2" style={{ background: `radial-gradient(circle, ${accentColor}30 0%, transparent 70%)` }} />
-        <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full blur-[70px] animate-sun-radiance" style={{ background: `radial-gradient(circle, ${accentColor}35 0%, ${primaryColor}15 50%, transparent 75%)` }} />
-        <div className="absolute inset-0 bg-grain opacity-25 mix-blend-overlay" />
-      </div>
-
-      {/* Falling Crowns */}
-      <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
-        {crowns.map((c) => (
-          <div
-            key={c.id}
-            className="absolute top-0"
-            style={{
-              left: `${c.left}%`,
-              opacity: c.opacity,
-              animation: `crown-fall ${c.duration}s linear ${c.delay}s infinite`,
-              ['--crown-drift' as any]: `${c.drift}px`,
-              ['--crown-rotate' as any]: `${c.rotate}deg`,
-            }}
-          >
-            <Crown className="fill-amber-300 text-amber-400 drop-shadow-[0_0_4px_rgba(251,191,36,0.9)]" style={{ width: `${c.size}px`, height: `${c.size}px` }} strokeWidth={1.5} />
+  const renderHero = () => {
+    const heroVideo = identity.heroVideo;
+    return (
+      <section
+        ref={heroRef}
+        className="relative w-full h-screen overflow-hidden"
+        aria-label={`${identity.name} Hero`}
+        style={{ background: `linear-gradient(180deg, ${primaryColor} 0%, ${secondaryColor} 100%)` }}
+      >
+        {/* Hero Video Background */}
+        {heroVideo && (
+          <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+            <video
+              src={heroVideo.src}
+              poster={heroVideo.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="absolute inset-0 w-full h-full object-cover opacity-30"
+              aria-hidden="true"
+            />
+            {/* Dark overlay for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
           </div>
-        ))}
-      </div>
+        )}
+
+        {/* Hero Atmosphere */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div className="absolute -top-[25%] -left-[15%] w-[75vw] h-[75vw] rounded-full bg-gradient-to-br from-white/15 via-transparent to-transparent blur-[100px] animate-orb-1" style={{ background: `radial-gradient(circle, ${primaryColor}40 0%, transparent 70%)` }} />
+          <div className="absolute -bottom-[20%] -right-[15%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-tl from-transparent via-transparent to-transparent blur-[110px] animate-orb-2" style={{ background: `radial-gradient(circle, ${accentColor}30 0%, transparent 70%)` }} />
+          <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full blur-[70px] animate-sun-radiance" style={{ background: `radial-gradient(circle, ${accentColor}35 0%, ${primaryColor}15 50%, transparent 75%)` }} />
+          <div className="absolute inset-0 bg-grain opacity-25 mix-blend-overlay" />
+        </div>
 
       {/* Animated Marquee */}
       <div className="absolute inset-x-0 top-[42%] sm:top-[45%] md:top-[48%] -translate-y-1/2 z-10 pointer-events-none flex flex-col gap-2 overflow-hidden select-none">
@@ -496,6 +500,7 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
       </div>
     </section>
   );
+  }
 
   // Render Achievements Section
   const renderAchievements = () => (
@@ -776,12 +781,12 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
     </section>
   );
 
-  // Render Video Section
+  // Render Video Section - Featured Video
   const renderVideo = () => (
     <section
       ref={videoRef}
       className="relative w-full bg-white pb-24 sm:pb-32"
-      aria-label={`${identity.name} Video`}
+      aria-label={`${identity.name} Featured Video`}
     >
       <div className="relative w-screen h-screen overflow-hidden flex items-center justify-center">
         <div className="pointer-events-none absolute inset-0 z-0">
@@ -797,30 +802,26 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
 
         <div className="relative w-[90vw] max-w-[1400px] aspect-video rounded-[24px] overflow-hidden border border-slate-200 shadow-[0_60px_140px_-40px_rgba(15,23,42,0.35)]" style={{ background: '#0b1220', willChange: 'transform, opacity' }}>
           {videos.length > 0 && videos[0] && (
-            <>
-              <video src={videos[0].src} poster={videos[0].poster} muted loop playsInline preload="metadata" autoPlay className="absolute inset-0 w-full h-full object-cover" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-              <div className="pointer-events-none absolute inset-[2px] rounded-[22px] ring-1 ring-inset ring-amber-200/25" />
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 z-20">
-                <div className="relative h-1 bg-white/20 rounded-full overflow-hidden cursor-pointer mb-4">
-                  <div className="h-full bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 shadow-[0_0_8px_rgba(251,191,36,0.6)] transition-all duration-100" style={{ width: '0%' }} />
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer" aria-label="Play"><svg className="w-4 h-4 text-white fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-                    <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer" aria-label="Mute"><svg className="w-4 h-4 text-white" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/></svg></button>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="hidden sm:inline text-[10px] tracking-[0.3em] uppercase font-bold text-white/70 tabular-nums">0%</span>
-                    <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer" aria-label="Fullscreen"><svg className="w-4 h-4 text-white" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
-                  </div>
-                </div>
-              </div>
-            </>
+            <VideoPlayer
+              src={videos[0].src}
+              poster={videos[0].poster}
+              title={videos[0].title}
+              className="w-full h-full"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
           )}
         </div>
       </div>
     </section>
+  );
+
+  // Render Video Archive Section
+  const renderVideoArchive = () => (
+    <VideoArchive clubId={clubId} />
   );
 
   return (
@@ -831,6 +832,7 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
       {renderTimeline()}
       {renderGallery()}
       {renderVideo()}
+      {renderVideoArchive()}
       {children}
     </>
   );

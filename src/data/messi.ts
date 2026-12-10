@@ -627,6 +627,11 @@ export interface ClubIdentity {
   nickname: string;
   founded: number;
   stadium: string;
+  // Hero video configuration
+  heroVideo?: {
+    src: string;
+    poster: string;
+  };
 }
 
 export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
@@ -650,6 +655,11 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
     nickname: 'La Albiceleste',
     founded: 1893,
     stadium: 'Estadio Monumental',
+    // Hero video configuration
+    heroVideo: {
+      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/argentina-hero.mp4',
+      poster: '/images/hero_portrait.webp',
+    },
   },
   barcelona: {
     id: 'barcelona',
@@ -672,6 +682,10 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
     nickname: 'Blaugrana',
     founded: 1899,
     stadium: 'Camp Nou (Spotify Camp Nou)',
+    heroVideo: {
+      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/barcelona-hero.mp4',
+      poster: '/images/hero_portrait.webp',
+    },
   },
   psg: {
     id: 'psg',
@@ -694,6 +708,10 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
     nickname: 'Les Parisiens',
     founded: 1970,
     stadium: 'Parc des Princes',
+    heroVideo: {
+      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-hero.mp4',
+      poster: '/images/hero_portrait.webp',
+    },
   },
   'inter-miami': {
     id: 'inter-miami',
@@ -716,6 +734,10 @@ export const CLUB_IDENTITIES: Record<ClubIdentity['id'], ClubIdentity> = {
     nickname: 'The Herons',
     founded: 2018,
     stadium: 'Chase Stadium (formerly DRV PNK Stadium)',
+    heroVideo: {
+      src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/inter-miami-hero.mp4',
+      poster: '/images/hero_portrait.webp',
+    },
   },
 };
 
@@ -952,6 +974,7 @@ export interface VideoSource {
 }
 
 export const VIDEO_SOURCES: VideoSource[] = [
+  // ARGENTINA VIDEOS
   {
     id: 'wc-2022-highlights',
     src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/wc22-highlights.mp4',
@@ -961,6 +984,35 @@ export const VIDEO_SOURCES: VideoSource[] = [
     year: 2022,
     description: 'Complete World Cup highlights: 7 goals, 3 assists, Golden Ball',
   },
+  {
+    id: 'argentina-copa-2021',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa21.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa21-poster.webp',
+    title: 'Copa América 2021 — The Wait Ends',
+    club: 'argentina',
+    year: 2021,
+    description: 'Argentina breaks 28-year drought, Messi wins first major international trophy',
+  },
+  {
+    id: 'argentina-copa-2024',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa24.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-copa24-poster.webp',
+    title: 'Copa América 2024 — Back-to-Back Champions',
+    club: 'argentina',
+    year: 2024,
+    description: 'Messi leads Argentina to consecutive Copa América titles in USA',
+  },
+  {
+    id: 'argentina-finalissima',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-finalissima.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/arg-finalissima-poster.webp',
+    title: 'Finalissima 2022 — Champions of Champions',
+    club: 'argentina',
+    year: 2022,
+    description: 'Argentina defeats Italy 3-0 at Wembley, Messi assists 2 goals',
+  },
+
+  // BARCELONA VIDEOS
   {
     id: 'bar-ucl-2011-goal',
     src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl11-goal.mp4',
@@ -980,13 +1032,71 @@ export const VIDEO_SOURCES: VideoSource[] = [
     description: 'Every goal from the calendar year record',
   },
   {
+    id: 'bar-ucl-2015-treble',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl15-treble.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-ucl15-poster.webp',
+    title: 'Berlin 2015 — The Second Treble',
+    club: 'barcelona',
+    year: 2015,
+    description: 'MSN trio leads Barcelona to second treble, Messi scores in final',
+  },
+  {
+    id: 'bar-672-goals',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-672goals.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/bar-672goals-poster.webp',
+    title: '672 Goals — Barcelona All-Time Record',
+    club: 'barcelona',
+    year: 2021,
+    description: 'Every goal for Barcelona compiled — the greatest single-club scorer',
+  },
+
+  // PSG VIDEOS
+  {
+    id: 'psg-debut',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-debut.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-debut-poster.webp',
+    title: 'PSG Debut — New Chapter in Paris',
+    club: 'psg',
+    year: 2021,
+    description: 'Messi\'s first touches, first goal, and first assists in Paris',
+  },
+  {
+    id: 'psg-ligue1-2023',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-ligue1-23.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/psg-ligue1-23-poster.webp',
+    title: 'Ligue 1 Champion — Back-to-Back Titles',
+    club: 'psg',
+    year: 2023,
+    description: 'Messi wins consecutive Ligue 1 titles, 21 goals & 20 assists in 2022-23',
+  },
+
+  // INTER MIAMI VIDEOS
+  {
     id: 'mia-leagues-cup',
     src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-leagues-cup.mp4',
     poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-leagues-cup-poster.webp',
     title: 'Leagues Cup 2023 — 10 Goals in 7 Games',
     club: 'inter-miami',
     year: 2023,
-    description: 'Historic tournament run for Inter Miami',
+    description: 'Historic tournament run for Inter Miami, Messi wins MVP',
+  },
+  {
+    id: 'mia-shield-2024',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-shield-24.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-shield-24-poster.webp',
+    title: 'Supporters\' Shield 2024 — Record Season',
+    club: 'inter-miami',
+    year: 2024,
+    description: 'Inter Miami breaks MLS points record, Messi leads with 20 goals & 16 assists',
+  },
+  {
+    id: 'mia-copa-2024',
+    src: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-copa24.mp4',
+    poster: 'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/mia-copa24-poster.webp',
+    title: 'Copa América 2024 — Captain in USA',
+    club: 'inter-miami',
+    year: 2024,
+    description: 'Messi captains Argentina to glory on American soil',
   },
 ];
 
