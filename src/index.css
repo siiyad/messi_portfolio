@@ -494,3 +494,19 @@
 /* Variation per column so the tilt feels magnetic, not uniform */
 .stat-card-tilt > div:nth-child(odd):hover { transform: perspective(1200px) rotateX(-4deg) rotateY(4deg) scale(1.04); }
 .stat-card-tilt > div:nth-child(even):hover { transform: perspective(1200px) rotateX(-4deg) rotateY(-4deg) scale(1.04); }
+
+/* Mobile Menu Animation */
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
