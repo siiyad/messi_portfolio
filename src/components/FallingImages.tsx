@@ -24,8 +24,10 @@ const seededRandom = (seed: number) => {
 
 export const FallingImages: React.FC<FallingImagesProps> = () => {
   // Pre-generate falling image configuration
+  // Reduced from 22 to 10 for significant perf win; visual density is similar
+  // because we also use CSS radial-gradient glows for ambient depth.
   const images = useMemo(() => {
-    return Array.from({ length: 22 }, (_, i) => {
+    return Array.from({ length: 10 }, (_, i) => {
       const r1 = seededRandom(i * 1.7 + 1);
       const r2 = seededRandom(i * 2.9 + 5);
       const r3 = seededRandom(i * 4.3 + 11);
@@ -34,15 +36,15 @@ export const FallingImages: React.FC<FallingImagesProps> = () => {
       return {
         id: i,
         src: IMAGE_URLS[i % IMAGE_URLS.length],
-        left: r1 * 100,                    // 0–100% across viewport
-        width: 70 + r2 * 70,               // 70–140px
-        height: 90 + r2 * 90,              // 90–180px
-        delay: r3 * 14,                    // 0–14s stagger
-        duration: 16 + r4 * 14,            // 16–30s fall
-        opacity: 0.45 + r2 * 0.35,         // 0.45–0.80
-        rotate: (r3 - 0.5) * 120,          // -60 to +60 deg
-        drift: (r5 - 0.5) * 220,           // horizontal drift px
-        blur: r4 < 0.4 ? '1px' : '0px',    // some cards slightly blurred for depth
+        left: r1 * 100,
+        width: 60 + r2 * 60,               // 60–120px (was 70–140)
+        height: 80 + r2 * 80,              // 80–160px (was 90–180)
+        delay: r3 * 14,
+        duration: 16 + r4 * 14,
+        opacity: 0.35 + r2 * 0.25,         // slightly more transparent
+        rotate: (r3 - 0.5) * 120,
+        drift: (r5 - 0.5) * 220,
+        blur: r4 < 0.4 ? '1px' : '0px',
       };
     });
   }, []);
@@ -89,6 +91,8 @@ export const FallingImages: React.FC<FallingImagesProps> = () => {
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center select-none pointer-events-none"
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';
                 }}

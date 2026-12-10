@@ -1,17 +1,18 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { CarouselItem, RopeConfig } from './types';
 import { Clothespin } from './Clothespin';
 
 interface CarouselCardProps {
   item: CarouselItem;
-  x: number; // Center X in viewport
-  y: number; // Rope suspension point Y
-  baseRotation: number; // Natural rope tilt in degrees
+  x: number;
+  y: number;
+  baseRotation: number;
   width: number;
   height: number;
   shakeIntensity: RopeConfig['shakeIntensity'];
   onClick: (item: CarouselItem) => void;
   onHoverChange: (isHovered: boolean) => void;
+  nodeRef?: (el: HTMLDivElement | null) => void;
 }
 
 export const CarouselCard: React.FC<CarouselCardProps> = ({
@@ -24,10 +25,32 @@ export const CarouselCard: React.FC<CarouselCardProps> = ({
   shakeIntensity,
   onClick,
   onHoverChange,
+  nodeRef,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [shakeCount, setShakeCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    nodeRef?.(cardRef.current);
+  }, [nodeRef]);
+
+  // Lazy-load media when the card enters the viewport vicinity
+  useEffect(() => {
+    if (isVisible || !cardRef.current) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' } // start loading 300px before visible
+    );
+    io.observe(cardRef.current);
+    return () => io.disconnect();
+  }, []);
 
   // Map shake intensity to rotation degree amplitude
   const shakeAmp = shakeIntensity === 'subtle' ? 2.5 : shakeIntensity === 'energetic' ? 6.5 : 4.5;
@@ -48,15 +71,10 @@ export const CarouselCard: React.FC<CarouselCardProps> = ({
       ref={cardRef}
       className="absolute select-none cursor-pointer"
       style={{
-        left: x - width / 2,
-        top: y - 18, // Anchor aligns with clothespin jaw clamping rope
         width,
         height,
         // The rotation pivot is pinned exactly at the clothespin jaw
         transformOrigin: '50% 18px',
-        transform: `rotate(${baseRotation}deg)`,
-        transition: 'transform 0.15s ease-out',
-        willChange: 'transform',
         zIndex: isHovered ? 40 : 20,
       }}
       onMouseEnter={handleMouseEnter}
@@ -90,29 +108,29 @@ export const CarouselCard: React.FC<CarouselCardProps> = ({
           ['--shake-amp' as string]: `${shakeAmp}deg`,
         }}
       >
-               {/* Card Media — image or video */}
+               {/* Card Media — image or video (lazy loaded) */}
         {item.mediaType === 'video' ? (
-          <video
-            src={item.mediaUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-              isHovered ? 'scale-105' : 'scale-100'
-            }`}
-          />
+          isVisible && (
+            <video
+              src={item.mediaUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className={`w-full h-full object-cover transition-transform duration-700 ease-out ${isHovered ? 'scale-105' : 'scale-100'}`}
+/>
+          )
         ) : (
-          <img
-            src={item.mediaUrl}
-            alt={item.title}
-            draggable={false}
-            className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-              isHovered ? 'scale-105' : 'scale-100'
-            }`}
-            loading="eager"
-          />
+          isVisible && (
+            <img
+              src={item.mediaUrl}
+              alt={item.title}
+              draggable={false}
+              loading="lazy"
+              className={`w-full h-full object-cover transition-transform duration-700 ease-out ${isHovered ? 'scale-105' : 'scale-100'}`}
+            />
+          )
         )}
 
         {/* Paper texture/gloss sheen overlay */}

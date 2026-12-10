@@ -164,30 +164,8 @@ export const MessiStats: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // ---- Magnetic hover + 3D tilt ----
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>, index: number) => {
-      const el = statRefs.current[index];
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / rect.width;
-      const dy = (e.clientY - cy) / rect.height;
-
-      gsap.to(el, {
-        rotateY: dx * 10,
-        rotateX: -dy * 10,
-        x: dx * 8,
-        y: dy * 8,
-        duration: 0.4,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-    },
-    []
-  );
-
+  // Magnetic hover + 3D tilt — CSS-only to avoid getBoundingClientRect on every mousemove
+  // (that was forcing synchronous layout thrashing).
   const handleMouseEnter = useCallback((index: number) => {
     setHoveredIndex(index);
     const el = statRefs.current[index];
@@ -224,7 +202,7 @@ const trophies = useMemo(() => {
     'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/tro1.png',
     'https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/tro2.png',
   ];
-  return Array.from({ length: 14 }, (_, i) => {
+  return Array.from({ length: 8 }, (_, i) => {
     const r1 = seededRandom(i * 1.3 + 1);
     const r2 = seededRandom(i * 2.7 + 5);
     const r3 = seededRandom(i * 3.9 + 11);
@@ -257,7 +235,7 @@ const trophies = useMemo(() => {
   {trophies.map((t) => (
     <div
       key={t.id}
-      className="absolute top-0 will-change-transform"
+      className="absolute top-0"
       style={{
         left: `${t.left}%`,
         opacity: t.opacity,
@@ -277,6 +255,8 @@ const trophies = useMemo(() => {
           filter: 'drop-shadow(0 0 8px rgba(251,191,36,0.4))',
         }}
         draggable={false}
+        loading="lazy"
+        decoding="async"
         onError={(e) => {
           (e.target as HTMLImageElement).style.display = 'none';
         }}
@@ -342,7 +322,7 @@ const trophies = useMemo(() => {
           className="relative z-10 w-full max-w-7xl mx-auto px-6"
           style={{ perspective: '1200px' }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-6 stat-card-tilt">
             {STATS.map((stat, i) => {
               const isHovered = hoveredIndex === i;
               return (
@@ -353,11 +333,11 @@ const trophies = useMemo(() => {
                   }}
                   onMouseEnter={() => handleMouseEnter(i)}
                   onMouseLeave={() => handleMouseLeave(i)}
-                  onMouseMove={(e) => handleMouseMove(e, i)}
-                  className="relative flex flex-col items-center text-center rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur-md px-5 py-8 will-change-transform"
+                  className="relative flex flex-col items-center text-center rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur-md px-5 py-8 transition-transform duration-500 ease-out"
                   style={{
                     transformStyle: 'preserve-3d',
-                    transition: 'box-shadow 400ms ease, border-color 400ms ease',
+                    transition: 'transform 0.4s ease-out, box-shadow 400ms ease, border-color 400ms ease',
+                    // CSS 3D tilt handled via :hover pseudo-class in index.css (.stat-card-tilt)
                     boxShadow: isHovered
                       ? '0 30px 60px -20px rgba(15,23,42,0.25), 0 0 0 1px rgba(251,191,36,0.35)'
                       : '0 10px 30px -15px rgba(15,23,42,0.12)',

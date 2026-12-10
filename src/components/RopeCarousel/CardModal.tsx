@@ -61,7 +61,7 @@ export const CardModal: React.FC<CardModalProps> = ({
         {/* Image Showcase */}
         <div className="relative md:w-3/5 bg-neutral-950 flex items-center justify-center overflow-hidden min-h-[360px] md:min-h-[500px]">
           <img
-            src={item.imageUrl}
+            src={item.mediaUrl}
             alt={item.title}
             className="w-full h-full object-cover max-h-[80vh]"
           />
@@ -130,7 +130,7 @@ export const CardModal: React.FC<CardModalProps> = ({
 
           <div className="pt-8 flex items-center gap-3">
             <a
-              href={item.imageUrl}
+              href={item.mediaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold hover:opacity-90 transition-opacity"

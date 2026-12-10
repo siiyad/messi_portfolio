@@ -191,14 +191,14 @@ export const VideoSection: React.FC = () => {
           className="relative w-[90vw] max-w-[1400px] aspect-video rounded-[24px] overflow-hidden border border-slate-200 shadow-[0_60px_140px_-40px_rgba(15,23,42,0.35)]"
           style={{ background: '#0b1220', willChange: 'transform, opacity' }}
         >
-          {/* Video */}
+          {/* Video — metadata only until scrolled near; autoplay when visible */}
           <video
             ref={videoRef}
             src={VIDEO_SRC}
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             autoPlay
             className="absolute inset-0 w-full h-full object-cover"
             onClick={togglePlay}

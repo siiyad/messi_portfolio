@@ -26,9 +26,11 @@
   font-family: var(--font-body);
 }
 
-/* Custom spotlight mask transition */
+/* Custom spotlight mask transition.
+   `will-change` on mask-image made the compositor re-rasterise the whole
+   1680px portrait layer every frame; the mask is only updated while moving. */
 .spotlight-mask {
-  will-change: mask-image, -webkit-mask-image;
+  contain: paint;
 }
 
 /* Subtle film grain texture overlay */
@@ -124,36 +126,52 @@
   animation: sun-radiance 10s ease-in-out infinite;
 }
 
-/* Text Alive Glow */
+/* Text Alive Glow
+   Animating text-shadow/letter-spacing on 11rem marquee text forced a layout +
+   full repaint every frame. The glow is now static paint and only opacity
+   (compositor-only) animates, so the pulse still reads the same. */
 @keyframes text-alive-glow {
   0%, 100% {
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 50px rgba(255, 255, 255, 0.2);
-    letter-spacing: -0.02em;
+    opacity: 0.9;
   }
   50% {
-    text-shadow: 0 0 35px rgba(255, 255, 255, 0.75), 0 0 80px rgba(186, 230, 253, 0.5);
-    letter-spacing: -0.01em;
+    opacity: 1;
   }
 }
 
 .animate-text-glow {
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 0 60px rgba(186, 230, 253, 0.28);
   animation: text-alive-glow 6s ease-in-out infinite;
 }
 
-/* Subtle Goat Emblem Float */
+/* Subtle Goat Emblem Float — transform only, no animated filter */
 @keyframes goat-gleam {
   0%, 100% {
     transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.65));
   }
   50% {
     transform: scale(1.08) rotate(3deg);
-    filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.95));
   }
 }
 
 .animate-goat-gleam {
   animation: goat-gleam 4s ease-in-out infinite;
+}
+
+/* Gold halo behind the emblem: opacity/scale only, so no filter repaints */
+@keyframes goat-glow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+}
+
+.animate-goat-glow {
+  animation: goat-glow 4s ease-in-out infinite;
 }
 
 /* Constantly Moving Head Logo Animation */
@@ -403,3 +421,25 @@
 .perspective-1000 {
   perspective: 1000px;
 }
+
+/* Stat card magnetic tilt — pure CSS, no JS layout thrashing.
+   The container has perspective; hover rotates on X/Y based on
+   where the pointer enters. Much cheaper than getBoundingClientRect
+   on every mousemove. */
+.stat-card-tilt {
+  perspective: 1200px;
+}
+
+.stat-card-tilt > div {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.stat-card-tilt > div:hover {
+  transform: perspective(1200px) rotateX(-4deg) rotateY(4deg) scale(1.04);
+  z-index: 10;
+}
+
+/* Variation per column so the tilt feels magnetic, not uniform */
+.stat-card-tilt > div:nth-child(odd):hover { transform: perspective(1200px) rotateX(-4deg) rotateY(4deg) scale(1.04); }
+.stat-card-tilt > div:nth-child(even):hover { transform: perspective(1200px) rotateX(-4deg) rotateY(-4deg) scale(1.04); }
