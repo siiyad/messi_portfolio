@@ -422,6 +422,53 @@
   perspective: 1000px;
 }
 
+/* ============================================================ */
+/* Reveal on scroll — IntersectionObserver driven               */
+/* Reveals once and stays revealed. Never reverses, never gets  */
+/* stuck invisible, and always uses live geometry.               */
+/* ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scale + rise variant used by the archive cards */
+.reveal-scale {
+  transform: translate3d(0, 46px, 0) scale(0.94);
+}
+
+/* Horizontal variant */
+.reveal-left {
+  transform: translate3d(-46px, 0, 0);
+}
+
+/* Hairline that draws in from the left */
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-line.is-revealed {
+  transform: scaleX(1);
+}
+
+/* Soft zoom used by the stat cards */
+.reveal-zoom {
+  transform: scale(0.92);
+}
+
 /* Stat card magnetic tilt — pure CSS, no JS layout thrashing.
    The container has perspective; hover rotates on X/Y based on
    where the pointer enters. Much cheaper than getBoundingClientRect
@@ -432,7 +479,11 @@
 
 .stat-card-tilt > div {
   transform-style: preserve-3d;
-  transition: transform 0.4s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+  transition:
+    transform 0.4s ease-out,
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
 }
 
 .stat-card-tilt > div:hover {

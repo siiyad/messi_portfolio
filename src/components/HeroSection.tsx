@@ -178,18 +178,10 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
               ['--crown-rotate' as any]: `${c.rotate}deg`,
             }}
           >
-            {/* Glow as a painted gradient instead of a per-frame drop-shadow filter */}
-            <div
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-              style={{
-                width: c.size * 3,
-                height: c.size * 3,
-                background:
-                  'radial-gradient(circle, rgba(251,191,36,0.55) 0%, rgba(251,191,36,0.18) 45%, transparent 72%)',
-              }}
-            />
+            {/* Static SVG drop-shadow keeps the crown crisp; animating a
+                drop-shadow filter would repaint every frame. */}
             <Crown
-              className="relative fill-amber-300 text-amber-400"
+              className="fill-amber-300 text-amber-400 drop-shadow-[0_0_4px_rgba(251,191,36,0.9)]"
               style={{ width: `${c.size}px`, height: `${c.size}px` }}
               strokeWidth={1.5}
             />
@@ -237,10 +229,10 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
 
                 <div className="relative inline-flex items-center justify-center mx-6 sm:mx-10 md:mx-12 shrink-0">
                   <div
-                    className="absolute inset-0 -m-6 rounded-full pointer-events-none animate-goat-glow"
+                    className="absolute inset-0 -m-4 rounded-full pointer-events-none animate-goat-glow mix-blend-screen"
                     style={{
                       background:
-                        'radial-gradient(circle, rgba(245,158,11,0.55) 0%, rgba(245,158,11,0.14) 45%, transparent 70%)',
+                        'radial-gradient(circle, rgba(245,158,11,0.35) 0%, rgba(245,158,11,0.08) 45%, transparent 70%)',
                     }}
                   />
                   <img
@@ -249,7 +241,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                     width={1024}
                     height={1024}
                     decoding="async"
-                    className="relative w-16 h-16 sm:w-22 sm:h-22 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain animate-goat-gleam select-none pointer-events-none"
+                    className="relative w-16 h-16 sm:w-22 sm:h-22 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain animate-goat-gleam select-none pointer-events-none drop-shadow-[0_0_18px_rgba(245,158,11,0.55)]"
                   />
                 </div>
               </div>

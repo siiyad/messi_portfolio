@@ -103,8 +103,8 @@ export const VideoSection: React.FC = () => {
 
     const ctx = gsap.context(() => {
       gsap.set(frameRef.current, {
-        scale: 0.55,
-        y: 30,
+        scale: 0.92,
+        y: 40,
         opacity: 0,
         borderRadius: '32px',
       });
@@ -128,13 +128,16 @@ export const VideoSection: React.FC = () => {
         },
       });
 
-      // Phase 1: scale up
+      // Phase 1: scale up.
+      // Opacity is deliberately NOT part of the scrubbed timeline: if the
+      // user lands directly on this section (deep link, restored scroll,
+      // fast scroll) the scrub progress can be 0, which left the frame
+      // fully transparent and the section looked blank.
       tl.to(
         frameRef.current,
         {
           scale: 1,
           y: 0,
-          opacity: 1,
           borderRadius: '24px',
           duration: 0.6,
           ease: 'power2.out',
@@ -146,7 +149,6 @@ export const VideoSection: React.FC = () => {
       tl.to(
         controlsRef.current,
         {
-          opacity: 1,
           y: 0,
           duration: 0.3,
           ease: 'power2.out',
@@ -155,7 +157,33 @@ export const VideoSection: React.FC = () => {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // The frame and its controls fade in once, the moment the section comes
+    // into view. Independent of the scrub timeline, so they can never be
+    // stuck invisible when the user lands directly on this section (deep
+    // link, restored scroll position, fast scroll).
+    const reveal = gsap.timeline({ paused: true });
+    reveal
+      .to(frameRef.current, { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0)
+      .to(controlsRef.current, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.25);
+
+    if (typeof IntersectionObserver === 'undefined') {
+      reveal.progress(1);
+    } else {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          reveal.play();
+          io.disconnect();
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -5% 0px' }
+      );
+      io.observe(sectionRef.current);
+    }
+
+    return () => {
+      reveal.kill();
+      ctx.revert();
+    };
   }, []);
 
   return (

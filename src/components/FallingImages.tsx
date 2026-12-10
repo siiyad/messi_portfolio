@@ -103,8 +103,27 @@ export const FallingImages: React.FC<FallingImagesProps> = () => {
       </div>
 
       {/* ===== Center content (z-20) ===== */}
-      <div className="relative z-20 h-full flex items-center justify-center px-6">
+      <div className="relative z-20 h-full flex items-center justify-center px-6 pointer-events-none">
         <div className="relative max-w-4xl text-center">
+          {/* Legibility scrim: the falling photos are translucent and drift
+              across the headline, which made the copy unreadable. This soft
+              radial panel keeps the text legible without hiding the photos. */}
+          <div
+            className="pointer-events-none absolute -inset-x-10 -inset-y-16 -z-10"
+            style={{
+              background:
+                'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.72) 45%, rgba(255,255,255,0.35) 70%, transparent 100%)',
+              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)',
+              // Mask the backdrop-filter too, otherwise the blur shows a hard
+              // rectangular edge where the element box ends.
+              maskImage:
+                'radial-gradient(ellipse 60% 55% at 50% 50%, black 0%, black 45%, transparent 100%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 60% 55% at 50% 50%, black 0%, black 45%, transparent 100%)',
+            }}
+          />
+
           {/* Decorative corner accents */}
           <div className="pointer-events-none absolute -top-8 -left-8 w-12 h-12 border-t border-l border-slate-900/30" />
           <div className="pointer-events-none absolute -top-8 -right-8 w-12 h-12 border-t border-r border-slate-900/30" />

@@ -1,8 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import React, { useRef } from 'react';
+import { useRevealOnScroll } from '@/src/lib/useReveal';
 
 interface GalleryItem {
   id: string;
@@ -86,62 +83,13 @@ export const MessiCarousel: React.FC = () => {
   const captionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // GSAP: entrance + scroll reveals
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      // Title reveal
-      if (titleRef.current) {
-        gsap.from(titleRef.current, {
-          y: 30,
-          opacity: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-      }
-
-      // Each image reveals as it enters the viewport
-      itemRefs.current.forEach((el, i) => {
-        if (!el) return;
-        gsap.from(el, {
-          y: 80,
-          opacity: 0,
-          scale: 0.92,
-          duration: 1.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-          delay: (i % 3) * 0.08,
-        });
-      });
-
-      // Caption lines draw in after their image
-      captionRefs.current.forEach((el) => {
-        if (!el) return;
-        gsap.from(el, {
-          scaleX: 0,
-          transformOrigin: 'left center',
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  // Replaced by an IntersectionObserver-driven reveal (see useReveal.ts).
+  // The old ScrollTrigger `from()` tweens faded content back out on scroll-up
+  // and could leave cards stuck at opacity 0.
+  useRevealOnScroll(sectionRef, {
+    selector: '[data-reveal]',
+    stagger: 0.07,
+  });
 
   return (
     <section
@@ -166,6 +114,7 @@ export const MessiCarousel: React.FC = () => {
 
         <h2
   ref={titleRef}
+  data-reveal="title"
   className="font-display font-black text-5xl sm:text-7xl md:text-8xl text-slate-900 tracking-tight leading-[0.9] mb-8"
 >
   <span className="block overflow-hidden">
@@ -205,7 +154,8 @@ export const MessiCarousel: React.FC = () => {
                   ref={(el) => {
                     itemRefs.current[i] = el;
                   }}
-                  className={`relative ${layout.aspect} overflow-hidden rounded-xl border border-slate-200 bg-slate-100 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[0_40px_80px_-30px_rgba(15,23,42,0.35)]`}
+                  data-reveal="card"
+                  className={`relative ${layout.aspect} overflow-hidden rounded-xl border border-slate-200 bg-slate-100 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:shadow-[0_40px_80px_-30px_rgba(15,23,42,0.35)] reveal reveal-scale`}
                 >
                   <img
                     src={item.image}
@@ -249,7 +199,8 @@ export const MessiCarousel: React.FC = () => {
                     ref={(el) => {
                       captionRefs.current[i] = el;
                     }}
-                    className="h-[1px] flex-1 bg-gradient-to-r from-slate-900 via-slate-400 to-transparent"
+                    data-reveal="caption"
+                    className="h-[1px] flex-1 bg-gradient-to-r from-slate-900 via-slate-400 to-transparent reveal reveal-line"
                   />
                   <span className="text-[10px] tracking-[0.4em] uppercase font-bold text-slate-400">
                     {String(i + 1).padStart(2, '0')}

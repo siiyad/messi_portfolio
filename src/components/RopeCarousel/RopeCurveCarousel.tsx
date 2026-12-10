@@ -77,7 +77,7 @@ export const RopeCurveCarousel: React.FC<RopeCurveCarouselProps> = ({
   const { cardWidth, cardHeight, cardGap } = useMemo(() => {
     const w = dimensions.width;
     if (w < 640) {
-      return { cardWidth: 230, cardHeight: 330, cardGap: 280 };
+      return { cardWidth: 250, cardHeight: 350, cardGap: 300 };
     } else if (w < 1024) {
       return { cardWidth: 270, cardHeight: 380, cardGap: 330 };
     } else {
@@ -85,15 +85,26 @@ export const RopeCurveCarousel: React.FC<RopeCurveCarouselProps> = ({
     }
   }, [dimensions.width, config.cardWidth, config.cardHeight, config.cardGap]);
 
+  // Responsive rope height.
+  // On a tall phone screen the rope sat so close to the top that the cards
+  // hung in the upper third and left a large empty band underneath. Lowering
+  // the rope on small screens keeps the hanging cards visually centred.
+  const ropeY = useMemo(() => {
+    const w = dimensions.width;
+    if (w < 640) return config.ropeY + 110;
+    if (w < 1024) return config.ropeY + 50;
+    return config.ropeY;
+  }, [dimensions.width, config.ropeY]);
+
   // Latest values without re-creating the loop on every render
-  const geoRef = useRef({ cardWidth, cardHeight, cardGap, width: dimensions.width, sag: config.sag, ropeY: config.ropeY, speed: config.speed, pauseOnHover: config.pauseOnHover });
+  const geoRef = useRef({ cardWidth, cardHeight, cardGap, width: dimensions.width, sag: config.sag, ropeY, speed: config.speed, pauseOnHover: config.pauseOnHover });
   geoRef.current = {
     cardWidth,
     cardHeight,
     cardGap,
     width: dimensions.width,
     sag: config.sag,
-    ropeY: config.ropeY,
+    ropeY,
     speed: config.speed,
     pauseOnHover: config.pauseOnHover,
   };
@@ -201,7 +212,7 @@ export const RopeCurveCarousel: React.FC<RopeCurveCarouselProps> = ({
   // Reposition immediately whenever size/config changes
   useEffect(() => {
     positionCards();
-  }, [positionCards, cardWidth, cardGap, dimensions.width, config.sag, config.ropeY, slotRange]);
+  }, [positionCards, cardWidth, cardGap, dimensions.width, config.sag, ropeY, slotRange]);
 
   // Pointer drag event handlers for mouse and touch
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
@@ -280,14 +291,14 @@ export const RopeCurveCarousel: React.FC<RopeCurveCarouselProps> = ({
         width={dimensions.width}
         height={dimensions.height}
         sag={config.sag}
-        ropeBaseY={config.ropeY}
+        ropeBaseY={ropeY}
       />
 
       {/* Hanging Carousel Cards */}
       <div className="absolute inset-0 pointer-events-auto">
         {visibleCards.map(({ slot, item }) => {
           const x = slot * cardGap + scrollOffsetRef.current;
-          const { y, angleDeg } = getRopePoint(x, dimensions.width, config.sag, config.ropeY);
+          const { y, angleDeg } = getRopePoint(x, dimensions.width, config.sag, ropeY);
 
           return (
             <CarouselCard

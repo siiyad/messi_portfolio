@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRevealOnScroll } from '@/src/lib/useReveal';
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,72 +35,32 @@ export const MessiStats: React.FC = () => {
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
+  // Cards reveal once when they come into view. The scroll-scrubbed timeline
+  // below only drives the number count-up, so a card can never sit in the
+  // viewport while still invisible.
+  useRevealOnScroll(sectionRef, {
+    selector: '[data-reveal="stat"]',
+    stagger: 0.09,
+  });
+
   // ---- ScrollTrigger setup ----
   useEffect(() => {
     if (!sectionRef.current || !pinRef.current) return;
 
-    const ctx = gsap.context(() => {
-      // Set initial state for all stat elements
-      statRefs.current.forEach((el, i) => {
-        if (!el) return;
-        gsap.set(el, { opacity: 0, y: 60, scale: 0.92 });
-      });
-      valueRefs.current.forEach((el) => {
-        if (!el) return;
-        gsap.set(el, { filter: 'blur(8px)' });
-      });
-      underlineRefs.current.forEach((el) => {
-        if (!el) return;
-        gsap.set(el, { scaleX: 0, transformOrigin: 'center' });
-      });
-      captionRefs.current.forEach((el) => {
-        if (!el) return;
-        gsap.set(el, { opacity: 0, y: 12 });
-      });
+    // Underlines start collapsed and are drawn by the timeline.
+    underlineRefs.current.forEach((el) => {
+      if (!el) return;
+      gsap.set(el, { scaleX: 0, transformOrigin: 'center' });
+    });
 
-      // Master timeline that will be scrubbed by scroll
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: () => `+=${window.innerHeight * 3}`, // 3 screens of scroll = pin duration
-          pin: pinRef.current,
-          pinSpacing: true,
-          scrub: 0.8, // smooth scrubbing
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            // Progress bar fill
-            if (progressRef.current) {
-              progressRef.current.style.transform = `scaleX(${self.progress})`;
-            }
-            // Rotate background grid subtly
-            if (gridRef.current) {
-              gridRef.current.style.transform = `rotate(${self.progress * 8}deg) scale(${1 + self.progress * 0.1})`;
-            }
-          },
-        },
-      });
-
-      // Stagger: reveal each stat one at a time as scroll progresses
+    // Shared count-up + underline tweens. On desktop they are scrubbed by the
+    // pinned scroll timeline; on mobile they play once when the section comes
+    // into view (there is no room to pin a 5-card stack on a phone).
+    const addStatTweens = (tl: gsap.core.Timeline) => {
       STATS.forEach((stat, i) => {
-        const statEl = statRefs.current[i];
         const valueEl = valueRefs.current[i];
         const underlineEl = underlineRefs.current[i];
-        const captionEl = captionRefs.current[i];
-        if (!statEl || !valueEl) return;
-
-        // --- Card reveal ---
-        tl.to(
-          statEl,
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.6,
-            ease: 'power3.out',
-          },
-          i * 0.5 // each stat starts staggered by 0.5 timeline units
-        );
+        if (!valueEl) return;
 
         // --- Number count-up (driven by timeline, using an object we mutate) ---
         const counter = { val: 0 };
@@ -110,21 +71,8 @@ export const MessiStats: React.FC = () => {
             duration: 0.9,
             ease: 'power2.out',
             onUpdate: () => {
-              if (valueEl) {
-                valueEl.textContent = `${Math.round(counter.val)}${stat.suffix}`;
-              }
+              valueEl.textContent = `${Math.round(counter.val)}${stat.suffix}`;
             },
-          },
-          i * 0.5 + 0.15
-        );
-
-        // --- Un-blur number ---
-        tl.to(
-          valueEl,
-          {
-            filter: 'blur(0px)',
-            duration: 0.6,
-            ease: 'power2.out',
           },
           i * 0.5 + 0.15
         );
@@ -141,53 +89,124 @@ export const MessiStats: React.FC = () => {
             i * 0.5 + 0.7
           );
         }
+      });
+    };
 
-        // --- Caption reveal ---
-        if (captionEl) {
-          tl.to(
-            captionEl,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              ease: 'power2.out',
+    const mm = gsap.matchMedia();
+
+    // ---------- Desktop: pinned + scroll-scrubbed ----------
+    mm.add('(min-width: 1024px)', () => {
+      const ctx = gsap.context(() => {
+        // Master timeline that will be scrubbed by scroll
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: () => `+=${window.innerHeight * 3}`, // 3 screens of scroll = pin duration
+            pin: pinRef.current,
+            pinSpacing: true,
+            scrub: 0.8, // smooth scrubbing
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              // Progress bar fill
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${self.progress})`;
+              }
+              // Rotate background grid subtly
+              if (gridRef.current) {
+                gridRef.current.style.transform = `rotate(${self.progress * 8}deg) scale(${1 + self.progress * 0.1})`;
+              }
             },
-            i * 0.5 + 0.8
-          );
-        }
+          },
+        });
+
+        addStatTweens(tl);
+
+        // Small trailing hold so the last stat settles before unpinning
+        tl.to({}, { duration: 0.5 });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    // ---------- Mobile / tablet: no pin, play once ----------
+    mm.add('(max-width: 1023.98px)', () => {
+      const tl = gsap.timeline({ paused: true });
+      addStatTweens(tl);
+
+      const trigger = ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top 75%',
+        once: true,
+        onEnter: () => {
+          tl.play();
+          // Keep the top progress bar in sync with the section progress.
+          if (progressRef.current) {
+            progressRef.current.style.transform = 'scaleX(1)';
+          }
+        },
       });
 
-      // Small trailing hold so the last stat settles before unpinning
-      tl.to({}, { duration: 0.5 });
-    }, sectionRef);
+      return () => {
+        trigger.kill();
+        tl.kill();
+      };
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
-  // Magnetic hover + 3D tilt — CSS-only to avoid getBoundingClientRect on every mousemove
-  // (that was forcing synchronous layout thrashing).
+  // ---- One-shot focus pull on the numbers ----
+  // The blur used to be the first frame of the scrubbed timeline, which meant
+  // the numbers stayed blurred until the user scrolled. It now runs once, when
+  // the stats section first comes into view.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const run = () => {
+      valueRefs.current.forEach((el, i) => {
+        if (!el) return;
+        // Set the blurred state explicitly first, then tween it away. Using
+        // `fromTo` with `immediateRender: false` avoided the initial blur but
+        // made the number flash blurred at the moment the tween started.
+        gsap.set(el, { filter: 'blur(8px)' });
+        gsap.to(el, {
+          filter: 'blur(0px)',
+          duration: 0.7,
+          delay: i * 0.12,
+          ease: 'power2.out',
+        });
+      });
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      run();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        run();
+        io.disconnect();
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -5% 0px' }
+    );
+    io.observe(section);
+
+    return () => io.disconnect();
+  }, []);
+
+  // Magnetic hover + 3D tilt — handled purely in CSS (.stat-card-tilt).
+  // GSAP used to write an inline transform here as well, which fought the CSS
+  // :hover transform and made the cards jitter on hover.
   const handleMouseEnter = useCallback((index: number) => {
     setHoveredIndex(index);
-    const el = statRefs.current[index];
-    if (el) {
-      gsap.to(el, { scale: 1.04, duration: 0.4, ease: 'power2.out' });
-    }
   }, []);
 
-  const handleMouseLeave = useCallback((index: number) => {
+  const handleMouseLeave = useCallback(() => {
     setHoveredIndex(null);
-    const el = statRefs.current[index];
-    if (el) {
-      gsap.to(el, {
-        rotateX: 0,
-        rotateY: 0,
-        x: 0,
-        y: 0,
-        scale: 1,
-        duration: 0.6,
-        ease: 'power3.out',
-      });
-    }
   }, []);
 
   // Deterministic pseudo-random for stable trophy layout across renders
@@ -224,10 +243,13 @@ const trophies = useMemo(() => {
 
   return (
     <section ref={sectionRef} className="relative w-full bg-white">
-      {/* Pinned container — this is what stays frozen while scrolling */}
+      {/* Pinned container — this is what stays frozen while scrolling.
+          On mobile the pin is disabled (see the matchMedia setup above), so
+          the container grows to fit all five stacked cards instead of
+          clipping them inside a fixed viewport height. */}
       <div
         ref={pinRef}
-        className="relative w-screen h-screen flex flex-col items-center justify-center overflow-hidden"
+        className="relative w-full min-h-screen lg:h-screen flex flex-col items-center justify-center overflow-hidden py-20 lg:py-0"
       >
 
         {/* ===== Falling Trophies — ambient atmosphere (z-0) ===== */}
@@ -322,7 +344,7 @@ const trophies = useMemo(() => {
           className="relative z-10 w-full max-w-7xl mx-auto px-6"
           style={{ perspective: '1200px' }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-6 stat-card-tilt">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6 stat-card-tilt">
             {STATS.map((stat, i) => {
               const isHovered = hoveredIndex === i;
               return (
@@ -332,11 +354,11 @@ const trophies = useMemo(() => {
                     statRefs.current[i] = el;
                   }}
                   onMouseEnter={() => handleMouseEnter(i)}
-                  onMouseLeave={() => handleMouseLeave(i)}
-                  className="relative flex flex-col items-center text-center rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur-md px-5 py-8 transition-transform duration-500 ease-out"
+                  onMouseLeave={() => handleMouseLeave()}
+                  data-reveal="stat"
+                  className="relative flex flex-col items-center text-center rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur-md px-3 sm:px-5 py-6 sm:py-8 reveal reveal-scale"
                   style={{
                     transformStyle: 'preserve-3d',
-                    transition: 'transform 0.4s ease-out, box-shadow 400ms ease, border-color 400ms ease',
                     // CSS 3D tilt handled via :hover pseudo-class in index.css (.stat-card-tilt)
                     boxShadow: isHovered
                       ? '0 30px 60px -20px rgba(15,23,42,0.25), 0 0 0 1px rgba(251,191,36,0.35)'
@@ -357,7 +379,7 @@ const trophies = useMemo(() => {
                   />
 
                   {/* Label */}
-                  <div className="relative text-[10px] tracking-[0.4em] uppercase font-bold text-slate-500 mb-4">
+                  <div className="relative text-[9px] sm:text-[10px] tracking-[0.3em] sm:tracking-[0.4em] uppercase font-bold text-slate-500 mb-3 sm:mb-4">
                     {stat.label}
                   </div>
 
@@ -367,7 +389,7 @@ const trophies = useMemo(() => {
                       ref={(el) => {
                         valueRefs.current[i] = el;
                       }}
-                      className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-none tabular-nums inline-block will-change-[filter]"
+                      className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-slate-900 leading-none tabular-nums inline-block will-change-[filter]"
                     >
                       0{stat.suffix}
                     </span>
@@ -399,18 +421,17 @@ const trophies = useMemo(() => {
                     ref={(el) => {
                       captionRefs.current[i] = el;
                     }}
-                    className="mt-6 text-xs sm:text-sm text-slate-500 max-w-[180px] leading-snug"
+                    className="mt-4 sm:mt-6 text-[11px] sm:text-sm text-slate-500 max-w-[180px] leading-snug"
                   >
                     {stat.caption}
-                  </div>
-                </div>
+                  </div>                </div>
               );
             })}
           </div>
         </div>
 
         {/* ===== Footer hint ===== */}
-        <div className="absolute bottom-8 left-0 right-0 flex items-center justify-center gap-4 z-10 pointer-events-none">
+        <div className="absolute bottom-8 left-0 right-0 hidden lg:flex items-center justify-center gap-4 z-10 pointer-events-none">
           <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-slate-300" />
           <span className="text-[10px] tracking-[0.4em] uppercase font-bold text-slate-400">
             Keep Scrolling

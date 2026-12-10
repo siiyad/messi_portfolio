@@ -73,6 +73,11 @@ export const CarouselCard: React.FC<CarouselCardProps> = ({
       style={{
         width,
         height,
+        // Initial transform so the card is correctly positioned on its very
+        // first paint. The parent carousel then overwrites this every frame
+        // with the live scroll offset. Without it, cards briefly rendered at
+        // the top-left corner before the rAF loop ran.
+        transform: `translate3d(${x - width / 2}px, ${y - 18}px, 0) rotate(${baseRotation}deg)`,
         // The rotation pivot is pinned exactly at the clothespin jaw
         transformOrigin: '50% 18px',
         zIndex: isHovered ? 40 : 20,
@@ -108,9 +113,12 @@ export const CarouselCard: React.FC<CarouselCardProps> = ({
           ['--shake-amp' as string]: `${shakeAmp}deg`,
         }}
       >
-               {/* Card Media — image or video (lazy loaded) */}
+               {/* Card Media
+            Images use native lazy loading (no flash, browser-managed).
+            Videos are gated behind an IntersectionObserver because a video
+            element starts downloading and decoding as soon as it is mounted. */}
         {item.mediaType === 'video' ? (
-          isVisible && (
+          isVisible ? (
             <video
               src={item.mediaUrl}
               autoPlay
@@ -118,19 +126,29 @@ export const CarouselCard: React.FC<CarouselCardProps> = ({
               loop
               playsInline
               preload="metadata"
-              className={`w-full h-full object-cover transition-transform duration-700 ease-out ${isHovered ? 'scale-105' : 'scale-100'}`}
-/>
+              className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                isHovered ? 'scale-105' : 'scale-100'
+              }`}
+            />
+          ) : (
+            /* Placeholder so a not-yet-loaded card never shows as a black hole */
+            <div className="w-full h-full bg-gradient-to-br from-neutral-800 via-neutral-900 to-black flex items-center justify-center">
+              <span className="text-[10px] tracking-[0.3em] uppercase text-white/30 font-bold">
+                {item.title}
+              </span>
+            </div>
           )
         ) : (
-          isVisible && (
-            <img
-              src={item.mediaUrl}
-              alt={item.title}
-              draggable={false}
-              loading="lazy"
-              className={`w-full h-full object-cover transition-transform duration-700 ease-out ${isHovered ? 'scale-105' : 'scale-100'}`}
-            />
-          )
+          <img
+            src={item.mediaUrl}
+            alt={item.title}
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+            className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+              isHovered ? 'scale-105' : 'scale-100'
+            }`}
+          />
         )}
 
         {/* Paper texture/gloss sheen overlay */}

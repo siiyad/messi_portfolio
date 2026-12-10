@@ -1,8 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CITIES = [
   { name: 'Rosario', year: '1987', note: 'Born' },
@@ -29,20 +26,35 @@ export const Footer: React.FC = () => {
   const [hoveredCity, setHoveredCity] = useState<number | null>(null);
   const [hoveredWordmark, setHoveredWordmark] = useState(false);
 
-  // ---- GSAP entrance animations ----
+  // ---- Footer entrance animations ----
+  // One-shot: the timeline is built paused and played the first time the
+  // footer scrolls into view. The old version used ScrollTrigger with
+  // 'play none none reverse', which made the whole footer fade back out
+  // every time the user scrolled up.
   useEffect(() => {
-    if (!footerRef.current) return;
+    const footer = footerRef.current;
+    if (!footer) return;
 
-    const ctx = gsap.context(() => {
+    let observer: IntersectionObserver | null = null;
+    let ctx: gsap.Context | null = null;
+
+    ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true });
+
       // 1. "MESSI" character reveal
       if (messiLayerRef.current) {
         const el = messiLayerRef.current;
         const text = el.textContent ?? '';
+        // Each character carries its own copy of the vertical amber gradient.
+        // (The gradient is vertical, so per-character gradients line up into a
+        // continuous wash across the word.) The original markup wrapped the
+        // whole word in one gradient span; splitting the text replaced that
+        // span and left the wordmark flat black.
         el.innerHTML = text
           .split('')
           .map(
             (ch) =>
-              `<span class="footer-char inline-block will-change-transform">${
+              `<span class="footer-char inline-block will-change-transform bg-gradient-to-b from-amber-400 via-amber-600 to-amber-800 bg-clip-text text-transparent">${
                 ch === ' ' ? '&nbsp;' : ch
               }</span>`
           )
@@ -52,37 +64,36 @@ export const Footer: React.FC = () => {
         gsap.set(chars, { yPercent: 110, opacity: 0, rotateX: -75 });
         gsap.set(el, { overflow: 'hidden', perspective: 800 });
 
-        gsap.to(chars, {
-          yPercent: 0,
-          opacity: 1,
-          rotateX: 0,
-          duration: 1.4,
-          stagger: 0.09,
-          ease: 'power4.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          chars,
+          { yPercent: 110, opacity: 0, rotateX: -75 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 1.4,
+            stagger: 0.09,
+            ease: 'power4.out',
           },
-        });
+          0
+        );
       }
 
       // 2. Stars pop in
       if (starsRef.current) {
-        gsap.from(starsRef.current.children, {
-          scale: 0,
-          opacity: 0,
-          rotation: -180,
-          duration: 0.9,
-          stagger: 0.14,
-          delay: 0.9,
-          ease: 'back.out(2.4)',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          starsRef.current.children,
+          { scale: 0, opacity: 0, rotation: -180 },
+          {
+            scale: 1,
+            opacity: 1,
+            rotation: 0,
+            duration: 0.9,
+            stagger: 0.14,
+            ease: 'back.out(2.4)',
           },
-        });
+          0.9
+        );
       }
 
       // 3. Tagline word reveal
@@ -100,89 +111,104 @@ export const Footer: React.FC = () => {
         const words = tagEl.querySelectorAll('.footer-tag-word');
         gsap.set(words, { yPercent: 120, opacity: 0 });
 
-        gsap.to(words, {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.06,
-          delay: 1.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          words,
+          { yPercent: 120, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.06,
+            ease: 'power3.out',
           },
-        });
+          1.1
+        );
       }
 
       // 4. Path rail draws + stops fade in
       if (pathLineRef.current) {
-        gsap.from(pathLineRef.current, {
-          scaleX: 0,
-          transformOrigin: 'left center',
-          duration: 1.4,
-          delay: 1.3,
-          ease: 'power3.inOut',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          pathLineRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            transformOrigin: 'left center',
+            duration: 1.4,
+            ease: 'power3.inOut',
           },
-        });
+          1.3
+        );
       }
 
       if (pathRef.current) {
-        gsap.from(pathRef.current.querySelectorAll('.path-stop'), {
-          y: 30,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          delay: 1.5,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          pathRef.current.querySelectorAll('.path-stop'),
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'power3.out',
           },
-        });
+          1.5
+        );
       }
 
       // 5. Return strip
       if (returnStripRef.current) {
-        gsap.from(returnStripRef.current, {
-          y: 40,
-          scale: 0.96,
-          opacity: 0,
-          duration: 1.1,
-          delay: 1.7,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          returnStripRef.current,
+          { y: 40, scale: 0.96, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 1.1,
+            ease: 'power3.out',
           },
-        });
+          1.7
+        );
       }
 
       // 6. Bottom bar
       if (bottomBarRef.current) {
-        gsap.from(bottomBarRef.current.children, {
-          y: 20,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.12,
-          delay: 1.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+        tl.fromTo(
+          bottomBarRef.current.children,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: 'power3.out',
           },
-        });
+          1.9
+        );
       }
+
+      // Play once, the first time the footer is visible.
+      if (typeof IntersectionObserver === 'undefined') {
+        tl.play();
+        return;
+      }
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          tl.play();
+          observer?.disconnect();
+          observer = null;
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -8% 0px' }
+      );
+      observer.observe(footer);
     }, footerRef);
 
-    return () => ctx.revert();
+    return () => {
+      observer?.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   // ---- Crossfade between MESSI and THE GOAT on hover ----
