@@ -105,25 +105,25 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
   {
     id: 'copa-2021',
     category: 'international',
-    competition: 'Copa América',
+    competition: 'Copa Am├®rica',
     year: 2021,
     club: 'argentina',
     count: 1,
-    description: 'Copa América Champion - Brazil 2021 (4 goals, 5 assists, Best Player)',
+    description: 'Copa Am├®rica Champion - Brazil 2021 (4 goals, 5 assists, Best Player)',
   },
   {
     id: 'copa-2024',
     category: 'international',
-    competition: 'Copa América',
+    competition: 'Copa Am├®rica',
     year: 2024,
     club: 'argentina',
     count: 1,
-    description: 'Copa América Champion - USA 2024 (1 goal, 1 assist)',
+    description: 'Copa Am├®rica Champion - USA 2024 (1 goal, 1 assist)',
   },
   {
     id: 'copa-2007',
     category: 'international',
-    competition: 'Copa América',
+    competition: 'Copa Am├®rica',
     year: 2007,
     club: 'argentina',
     description: 'Runner-up - Venezuela 2007',
@@ -131,7 +131,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
   {
     id: 'copa-2015',
     category: 'international',
-    competition: 'Copa América',
+    competition: 'Copa Am├®rica',
     year: 2015,
     club: 'argentina',
     description: 'Runner-up - Chile 2015',
@@ -139,7 +139,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
   {
     id: 'copa-2016',
     category: 'international',
-    competition: 'Copa América Centenario',
+    competition: 'Copa Am├®rica Centenario',
     year: 2016,
     club: 'argentina',
     description: 'Runner-up - USA 2016',
@@ -180,7 +180,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 10,
-    description: '10× La Liga Champion (2004–05, 2005–06, 2008–09, 2009–10, 2010–11, 2012–13, 2014–15, 2015–16, 2017–18, 2018–19)',
+    description: '10├ù La Liga Champion (2004ÔÇô05, 2005ÔÇô06, 2008ÔÇô09, 2009ÔÇô10, 2010ÔÇô11, 2012ÔÇô13, 2014ÔÇô15, 2015ÔÇô16, 2017ÔÇô18, 2018ÔÇô19)',
   },
   {
     id: 'ucl-4',
@@ -189,7 +189,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2015,
     club: 'barcelona',
     count: 4,
-    description: '4× UEFA Champions League Winner (2005–06, 2008–09, 2010–11, 2014–15)',
+    description: '4├ù UEFA Champions League Winner (2005ÔÇô06, 2008ÔÇô09, 2010ÔÇô11, 2014ÔÇô15)',
   },
   {
     id: 'cdr-7',
@@ -198,16 +198,16 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 7,
-    description: '7× Copa del Rey Winner (2008–09, 2011–12, 2014–15, 2015–16, 2016–17, 2017–18, 2020–21)',
+    description: '7├ù Copa del Rey Winner (2008ÔÇô09, 2011ÔÇô12, 2014ÔÇô15, 2015ÔÇô16, 2016ÔÇô17, 2017ÔÇô18, 2020ÔÇô21)',
   },
   {
     id: 'supercup-8',
     category: 'club',
-    competition: 'Supercopa de España',
+    competition: 'Supercopa de Espa├▒a',
     year: 2021,
     club: 'barcelona',
     count: 8,
-    description: '8× Supercopa de España Winner (2005, 2006, 2009, 2010, 2011, 2013, 2016, 2018)',
+    description: '8├ù Supercopa de Espa├▒a Winner (2005, 2006, 2009, 2010, 2011, 2013, 2016, 2018)',
   },
   {
     id: 'uefa-supercup-3',
@@ -216,7 +216,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2015,
     club: 'barcelona',
     count: 3,
-    description: '3× UEFA Super Cup Winner (2009, 2011, 2015)',
+    description: '3├ù UEFA Super Cup Winner (2009, 2011, 2015)',
   },
   {
     id: 'cwc-3',
@@ -225,7 +225,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2015,
     club: 'barcelona',
     count: 3,
-    description: '3× FIFA Club World Cup Winner (2009, 2011, 2015)',
+    description: '3├ù FIFA Club World Cup Winner (2009, 2011, 2015)',
   },
 
   // PSG CLUB
@@ -236,16 +236,16 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2023,
     club: 'psg',
     count: 2,
-    description: '2× Ligue 1 Champion (2021–22, 2022–23)',
+    description: '2├ù Ligue 1 Champion (2021ÔÇô22, 2022ÔÇô23)',
   },
   {
     id: 'trophee-1',
     category: 'club',
-    competition: 'Trophée des Champions',
+    competition: 'Troph├®e des Champions',
     year: 2022,
     club: 'psg',
     count: 1,
-    description: '1× Trophée des Champions Winner (2022)',
+    description: '1├ù Troph├®e des Champions Winner (2022)',
   },
 
   // INTER MIAMI CLUB
@@ -276,7 +276,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2023,
     club: 'inter-miami',
     count: 8,
-    description: '8× Ballon d\'Or Winner (2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023) — Record',
+    description: '8├ù Ballon d\'Or Winner (2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023) ÔÇö Record',
   },
   {
     id: 'fifa-best-3',
@@ -285,7 +285,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2023,
     club: 'inter-miami',
     count: 3,
-    description: '3× The Best FIFA Men\'s Player (2019, 2022, 2023)',
+    description: '3├ù The Best FIFA Men\'s Player (2019, 2022, 2023)',
   },
   {
     id: 'golden-shoe-6',
@@ -294,7 +294,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2019,
     club: 'barcelona',
     count: 6,
-    description: '6× European Golden Shoe (2010, 2012, 2013, 2017, 2018, 2019) — Record',
+    description: '6├ù European Golden Shoe (2010, 2012, 2013, 2017, 2018, 2019) ÔÇö Record',
   },
   {
     id: 'wc-golden-ball-2',
@@ -302,15 +302,15 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     competition: 'World Cup Golden Ball',
     year: 2022,
     count: 2,
-    description: '2× World Cup Golden Ball (2014, 2022) — Only player to win twice',
+    description: '2├ù World Cup Golden Ball (2014, 2022) ÔÇö Only player to win twice',
   },
   {
     id: 'copa-golden-ball-2',
     category: 'individual',
-    competition: 'Copa América Golden Ball',
+    competition: 'Copa Am├®rica Golden Ball',
     year: 2021,
     count: 2,
-    description: '2× Copa América Golden Ball (2015, 2021)',
+    description: '2├ù Copa Am├®rica Golden Ball (2015, 2021)',
   },
   {
     id: 'fifpro-15',
@@ -318,7 +318,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     competition: 'FIFPRO World 11',
     year: 2023,
     count: 15,
-    description: '15× FIFPRO World 11 Selection (2007–2023 consecutive) — Record',
+    description: '15├ù FIFPRO World 11 Selection (2007ÔÇô2023 consecutive) ÔÇö Record',
   },
   {
     id: 'uefa-best-3',
@@ -327,7 +327,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2015,
     club: 'barcelona',
     count: 3,
-    description: '3× UEFA Best Player in Europe Award (2011, 2015, 2019)',
+    description: '3├ù UEFA Best Player in Europe Award (2011, 2015, 2019)',
   },
   {
     id: 'pichichi-8',
@@ -336,7 +336,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 8,
-    description: '8× La Liga Pichichi (Top Scorer) — Record',
+    description: '8├ù La Liga Pichichi (Top Scorer) ÔÇö Record',
   },
   {
     id: 'la-liga-playmaker-5',
@@ -345,7 +345,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 5,
-    description: '5× La Liga Best Playmaker (Most Assists)',
+    description: '5├ù La Liga Best Playmaker (Most Assists)',
   },
   {
     id: 'wc-golden-boot-1',
@@ -353,7 +353,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     competition: 'World Cup Golden Boot',
     year: 2022,
     count: 1,
-    description: 'World Cup Golden Boot 2022 (7 goals, shared with Mbappé but fewer minutes)',
+    description: 'World Cup Golden Boot 2022 (7 goals, shared with Mbapp├® but fewer minutes)',
   },
 
   // RECORDS
@@ -364,7 +364,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2012,
     club: 'barcelona',
     count: 91,
-    description: '91 goals in 2012 (calendar year) — Guinness World Record',
+    description: '91 goals in 2012 (calendar year) ÔÇö Guinness World Record',
   },
   {
     id: 'record-barcelona-all-time-scorer',
@@ -373,7 +373,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 672,
-    description: '672 goals in 778 apps for Barcelona — Club Record',
+    description: '672 goals in 778 apps for Barcelona ÔÇö Club Record',
   },
   {
     id: 'record-la-liga-goals',
@@ -382,7 +382,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 474,
-    description: '474 La Liga goals — League Record',
+    description: '474 La Liga goals ÔÇö League Record',
   },
   {
     id: 'record-la-liga-assists',
@@ -391,7 +391,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 192,
-    description: '192 La Liga assists — League Record',
+    description: '192 La Liga assists ÔÇö League Record',
   },
   {
     id: 'record-argentina-goals',
@@ -400,7 +400,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2024,
     club: 'argentina',
     count: 109,
-    description: '109 international goals (as of 2024) — South American Record, 3rd All-Time',
+    description: '109 international goals (as of 2024) ÔÇö South American Record, 3rd All-Time',
   },
   {
     id: 'record-argentina-apps',
@@ -409,7 +409,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2024,
     club: 'argentina',
     count: 187,
-    description: '187 international appearances — Argentina Record',
+    description: '187 international appearances ÔÇö Argentina Record',
   },
   {
     id: 'record-world-cup-apps',
@@ -417,7 +417,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     competition: 'World Cup Most Appearances',
     year: 2022,
     count: 26,
-    description: '26 World Cup appearances — All-Time Record',
+    description: '26 World Cup appearances ÔÇö All-Time Record',
   },
   {
     id: 'record-world-cup-goals-argentina',
@@ -426,7 +426,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2022,
     club: 'argentina',
     count: 13,
-    description: '13 World Cup goals — Argentina Record',
+    description: '13 World Cup goals ÔÇö Argentina Record',
   },
   {
     id: 'record-most-assists-world-cup',
@@ -443,7 +443,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 8,
-    description: '8 Champions League hat-tricks — Shared Record',
+    description: '8 Champions League hat-tricks ÔÇö Shared Record',
   },
   {
     id: 'record-most-goals-single-club',
@@ -452,7 +452,7 @@ export const MESSI_ACHIEVEMENTS: Achievement[] = [
     year: 2021,
     club: 'barcelona',
     count: 672,
-    description: '672 goals for Barcelona — World Record for one club',
+    description: '672 goals for Barcelona ÔÇö World Record for one club',
   },
 ];
 
@@ -484,27 +484,27 @@ export const SEASON_STATS: SeasonStats[] = [
   { season: '2024', club: 'argentina', appearances: 8, goals: 6, assists: 3, competitions: { other: { apps: 8, goals: 6, assists: 3 } } },
 
   // BARCELONA SEASONS (2004-2021)
-  { season: '2004–05', club: 'barcelona', appearances: 7, goals: 1, assists: 0, competitions: { league: { apps: 7, goals: 1, assists: 0 } } },
-  { season: '2005–06', club: 'barcelona', appearances: 25, goals: 8, assists: 3, competitions: { league: { apps: 17, goals: 6, assists: 2 }, ucl: { apps: 6, goals: 1, assists: 1 }, cup: { apps: 2, goals: 1, assists: 0 } } },
-  { season: '2006–07', club: 'barcelona', appearances: 36, goals: 17, assists: 11, competitions: { league: { apps: 26, goals: 14, assists: 9 }, ucl: { apps: 7, goals: 2, assists: 1 }, cup: { apps: 3, goals: 1, assists: 1 } } },
-  { season: '2007–08', club: 'barcelona', appearances: 40, goals: 16, assists: 13, competitions: { league: { apps: 28, goals: 10, assists: 10 }, ucl: { apps: 9, goals: 6, assists: 2 }, cup: { apps: 3, goals: 0, assists: 1 } } },
-  { season: '2008–09', club: 'barcelona', appearances: 51, goals: 38, assists: 18, competitions: { league: { apps: 31, goals: 23, assists: 11 }, ucl: { apps: 12, goals: 9, assists: 5 }, cup: { apps: 8, goals: 6, assists: 2 } } },
-  { season: '2009–10', club: 'barcelona', appearances: 53, goals: 47, assists: 11, competitions: { league: { apps: 35, goals: 34, assists: 7 }, ucl: { apps: 11, goals: 8, assists: 3 }, cup: { apps: 2, goals: 1, assists: 0 }, other: { apps: 5, goals: 4, assists: 1 } } },
-  { season: '2010–11', club: 'barcelona', appearances: 55, goals: 53, assists: 24, competitions: { league: { apps: 33, goals: 31, assists: 18 }, ucl: { apps: 13, goals: 12, assists: 3 }, cup: { apps: 9, goals: 7, assists: 3 } } },
-  { season: '2011–12', club: 'barcelona', appearances: 60, goals: 73, assists: 29, competitions: { league: { apps: 37, goals: 50, assists: 16 }, ucl: { apps: 11, goals: 14, assists: 5 }, cup: { apps: 7, goals: 3, assists: 5 }, other: { apps: 5, goals: 6, assists: 3 } } },
-  { season: '2012–13', club: 'barcelona', appearances: 50, goals: 60, assists: 16, competitions: { league: { apps: 32, goals: 46, assists: 12 }, ucl: { apps: 11, goals: 8, assists: 3 }, cup: { apps: 5, goals: 4, assists: 1 }, other: { apps: 2, goals: 2, assists: 0 } } },
-  { season: '2013–14', club: 'barcelona', appearances: 46, goals: 41, assists: 15, competitions: { league: { apps: 31, goals: 28, assists: 11 }, ucl: { apps: 8, goals: 8, assists: 3 }, cup: { apps: 5, goals: 3, assists: 1 }, other: { apps: 2, goals: 2, assists: 0 } } },
-  { season: '2014–15', club: 'barcelona', appearances: 57, goals: 58, assists: 31, competitions: { league: { apps: 38, goals: 43, assists: 18 }, ucl: { apps: 13, goals: 10, assists: 6 }, cup: { apps: 6, goals: 5, assists: 7 } } },
-  { season: '2015–16', club: 'barcelona', appearances: 49, goals: 41, assists: 23, competitions: { league: { apps: 33, goals: 26, assists: 16 }, ucl: { apps: 9, goals: 6, assists: 4 }, cup: { apps: 5, goals: 5, assists: 3 }, other: { apps: 2, goals: 4, assists: 0 } } },
-  { season: '2016–17', club: 'barcelona', appearances: 52, goals: 54, assists: 16, competitions: { league: { apps: 34, goals: 37, assists: 9 }, ucl: { apps: 9, goals: 11, assists: 3 }, cup: { apps: 7, goals: 4, assists: 3 }, other: { apps: 2, goals: 2, assists: 1 } } },
-  { season: '2017–18', club: 'barcelona', appearances: 54, goals: 45, assists: 18, competitions: { league: { apps: 36, goals: 34, assists: 12 }, ucl: { apps: 10, goals: 6, assists: 3 }, cup: { apps: 6, goals: 4, assists: 3 }, other: { apps: 2, goals: 1, assists: 0 } } },
-  { season: '2018–19', club: 'barcelona', appearances: 50, goals: 51, assists: 22, competitions: { league: { apps: 34, goals: 36, assists: 13 }, ucl: { apps: 10, goals: 12, assists: 5 }, cup: { apps: 4, goals: 2, assists: 2 }, other: { apps: 2, goals: 1, assists: 2 } } },
-  { season: '2019–20', club: 'barcelona', appearances: 44, goals: 31, assists: 26, competitions: { league: { apps: 33, goals: 25, assists: 21 }, ucl: { apps: 8, goals: 3, assists: 3 }, cup: { apps: 2, goals: 2, assists: 2 }, other: { apps: 1, goals: 1, assists: 0 } } },
-  { season: '2020–21', club: 'barcelona', appearances: 47, goals: 38, assists: 14, competitions: { league: { apps: 35, goals: 30, assists: 9 }, ucl: { apps: 6, goals: 5, assists: 2 }, cup: { apps: 6, goals: 3, assists: 3 } } },
+  { season: '2004ÔÇô05', club: 'barcelona', appearances: 7, goals: 1, assists: 0, competitions: { league: { apps: 7, goals: 1, assists: 0 } } },
+  { season: '2005ÔÇô06', club: 'barcelona', appearances: 25, goals: 8, assists: 3, competitions: { league: { apps: 17, goals: 6, assists: 2 }, ucl: { apps: 6, goals: 1, assists: 1 }, cup: { apps: 2, goals: 1, assists: 0 } } },
+  { season: '2006ÔÇô07', club: 'barcelona', appearances: 36, goals: 17, assists: 11, competitions: { league: { apps: 26, goals: 14, assists: 9 }, ucl: { apps: 7, goals: 2, assists: 1 }, cup: { apps: 3, goals: 1, assists: 1 } } },
+  { season: '2007ÔÇô08', club: 'barcelona', appearances: 40, goals: 16, assists: 13, competitions: { league: { apps: 28, goals: 10, assists: 10 }, ucl: { apps: 9, goals: 6, assists: 2 }, cup: { apps: 3, goals: 0, assists: 1 } } },
+  { season: '2008ÔÇô09', club: 'barcelona', appearances: 51, goals: 38, assists: 18, competitions: { league: { apps: 31, goals: 23, assists: 11 }, ucl: { apps: 12, goals: 9, assists: 5 }, cup: { apps: 8, goals: 6, assists: 2 } } },
+  { season: '2009ÔÇô10', club: 'barcelona', appearances: 53, goals: 47, assists: 11, competitions: { league: { apps: 35, goals: 34, assists: 7 }, ucl: { apps: 11, goals: 8, assists: 3 }, cup: { apps: 2, goals: 1, assists: 0 }, other: { apps: 5, goals: 4, assists: 1 } } },
+  { season: '2010ÔÇô11', club: 'barcelona', appearances: 55, goals: 53, assists: 24, competitions: { league: { apps: 33, goals: 31, assists: 18 }, ucl: { apps: 13, goals: 12, assists: 3 }, cup: { apps: 9, goals: 7, assists: 3 } } },
+  { season: '2011ÔÇô12', club: 'barcelona', appearances: 60, goals: 73, assists: 29, competitions: { league: { apps: 37, goals: 50, assists: 16 }, ucl: { apps: 11, goals: 14, assists: 5 }, cup: { apps: 7, goals: 3, assists: 5 }, other: { apps: 5, goals: 6, assists: 3 } } },
+  { season: '2012ÔÇô13', club: 'barcelona', appearances: 50, goals: 60, assists: 16, competitions: { league: { apps: 32, goals: 46, assists: 12 }, ucl: { apps: 11, goals: 8, assists: 3 }, cup: { apps: 5, goals: 4, assists: 1 }, other: { apps: 2, goals: 2, assists: 0 } } },
+  { season: '2013ÔÇô14', club: 'barcelona', appearances: 46, goals: 41, assists: 15, competitions: { league: { apps: 31, goals: 28, assists: 11 }, ucl: { apps: 8, goals: 8, assists: 3 }, cup: { apps: 5, goals: 3, assists: 1 }, other: { apps: 2, goals: 2, assists: 0 } } },
+  { season: '2014ÔÇô15', club: 'barcelona', appearances: 57, goals: 58, assists: 31, competitions: { league: { apps: 38, goals: 43, assists: 18 }, ucl: { apps: 13, goals: 10, assists: 6 }, cup: { apps: 6, goals: 5, assists: 7 } } },
+  { season: '2015ÔÇô16', club: 'barcelona', appearances: 49, goals: 41, assists: 23, competitions: { league: { apps: 33, goals: 26, assists: 16 }, ucl: { apps: 9, goals: 6, assists: 4 }, cup: { apps: 5, goals: 5, assists: 3 }, other: { apps: 2, goals: 4, assists: 0 } } },
+  { season: '2016ÔÇô17', club: 'barcelona', appearances: 52, goals: 54, assists: 16, competitions: { league: { apps: 34, goals: 37, assists: 9 }, ucl: { apps: 9, goals: 11, assists: 3 }, cup: { apps: 7, goals: 4, assists: 3 }, other: { apps: 2, goals: 2, assists: 1 } } },
+  { season: '2017ÔÇô18', club: 'barcelona', appearances: 54, goals: 45, assists: 18, competitions: { league: { apps: 36, goals: 34, assists: 12 }, ucl: { apps: 10, goals: 6, assists: 3 }, cup: { apps: 6, goals: 4, assists: 3 }, other: { apps: 2, goals: 1, assists: 0 } } },
+  { season: '2018ÔÇô19', club: 'barcelona', appearances: 50, goals: 51, assists: 22, competitions: { league: { apps: 34, goals: 36, assists: 13 }, ucl: { apps: 10, goals: 12, assists: 5 }, cup: { apps: 4, goals: 2, assists: 2 }, other: { apps: 2, goals: 1, assists: 2 } } },
+  { season: '2019ÔÇô20', club: 'barcelona', appearances: 44, goals: 31, assists: 26, competitions: { league: { apps: 33, goals: 25, assists: 21 }, ucl: { apps: 8, goals: 3, assists: 3 }, cup: { apps: 2, goals: 2, assists: 2 }, other: { apps: 1, goals: 1, assists: 0 } } },
+  { season: '2020ÔÇô21', club: 'barcelona', appearances: 47, goals: 38, assists: 14, competitions: { league: { apps: 35, goals: 30, assists: 9 }, ucl: { apps: 6, goals: 5, assists: 2 }, cup: { apps: 6, goals: 3, assists: 3 } } },
 
   // PSG SEASONS (2021-2023)
-  { season: '2021–22', club: 'psg', appearances: 34, goals: 11, assists: 15, competitions: { league: { apps: 26, goals: 6, assists: 14 }, ucl: { apps: 7, goals: 5, assists: 1 } } },
-  { season: '2022–23', club: 'psg', appearances: 41, goals: 21, assists: 20, competitions: { league: { apps: 32, goals: 16, assists: 16 }, ucl: { apps: 7, goals: 4, assists: 4 }, cup: { apps: 2, goals: 1, assists: 0 } } },
+  { season: '2021ÔÇô22', club: 'psg', appearances: 34, goals: 11, assists: 15, competitions: { league: { apps: 26, goals: 6, assists: 14 }, ucl: { apps: 7, goals: 5, assists: 1 } } },
+  { season: '2022ÔÇô23', club: 'psg', appearances: 41, goals: 21, assists: 20, competitions: { league: { apps: 32, goals: 16, assists: 16 }, ucl: { apps: 7, goals: 4, assists: 4 }, cup: { apps: 2, goals: 1, assists: 0 } } },
 
   // INTER MIAMI SEASONS (2023-present)
   { season: '2023', club: 'inter-miami', appearances: 14, goals: 11, assists: 8, competitions: { league: { apps: 6, goals: 1, assists: 2 }, cup: { apps: 7, goals: 10, assists: 1 }, other: { apps: 1, goals: 0, assists: 5 } } },
@@ -518,24 +518,24 @@ export const SEASON_STATS: SeasonStats[] = [
 export const INTERNATIONAL_STATS: InternationalStats[] = [
   { year: 2005, apps: 3, goals: 0, assists: 0, competition: 'Friendlies' },
   { year: 2006, apps: 9, goals: 2, assists: 1, competition: 'World Cup + Friendlies' },
-  { year: 2007, apps: 13, goals: 6, assists: 4, competition: 'Copa América + Friendlies' },
+  { year: 2007, apps: 13, goals: 6, assists: 4, competition: 'Copa Am├®rica + Friendlies' },
   { year: 2008, apps: 9, goals: 4, assists: 3, competition: 'Olympics + Qualifiers + Friendlies' },
   { year: 2009, apps: 10, goals: 4, assists: 2, competition: 'World Cup Qualifiers + Friendlies' },
   { year: 2010, apps: 14, goals: 4, assists: 2, competition: 'World Cup + Friendlies' },
-  { year: 2011, apps: 12, goals: 5, assists: 6, competition: 'Copa América + Friendlies' },
+  { year: 2011, apps: 12, goals: 5, assists: 6, competition: 'Copa Am├®rica + Friendlies' },
   { year: 2012, apps: 9, goals: 12, assists: 3, competition: 'World Cup Qualifiers + Friendlies' },
   { year: 2013, apps: 8, goals: 5, assists: 3, competition: 'World Cup Qualifiers + Friendlies' },
   { year: 2014, apps: 14, goals: 8, assists: 3, competition: 'World Cup + Friendlies' },
-  { year: 2015, apps: 12, goals: 7, assists: 7, competition: 'Copa América + Qualifiers + Friendlies' },
-  { year: 2016, apps: 13, goals: 8, assists: 4, competition: 'Copa América Centenario + Qualifiers' },
+  { year: 2015, apps: 12, goals: 7, assists: 7, competition: 'Copa Am├®rica + Qualifiers + Friendlies' },
+  { year: 2016, apps: 13, goals: 8, assists: 4, competition: 'Copa Am├®rica Centenario + Qualifiers' },
   { year: 2017, apps: 7, goals: 5, assists: 3, competition: 'World Cup Qualifiers + Friendlies' },
   { year: 2018, apps: 10, goals: 4, assists: 3, competition: 'World Cup + Friendlies' },
-  { year: 2019, apps: 9, goals: 4, assists: 4, competition: 'Copa América + Friendlies' },
+  { year: 2019, apps: 9, goals: 4, assists: 4, competition: 'Copa Am├®rica + Friendlies' },
   { year: 2020, apps: 4, goals: 1, assists: 2, competition: 'World Cup Qualifiers' },
-  { year: 2021, apps: 16, goals: 9, assists: 7, competition: 'Copa América + World Cup Qualifiers + Friendlies' },
+  { year: 2021, apps: 16, goals: 9, assists: 7, competition: 'Copa Am├®rica + World Cup Qualifiers + Friendlies' },
   { year: 2022, apps: 13, goals: 18, assists: 7, competition: 'World Cup + Friendlies + Finalissima' },
   { year: 2023, apps: 7, goals: 5, assists: 2, competition: 'Friendlies + Qualifiers' },
-  { year: 2024, apps: 8, goals: 6, assists: 3, competition: 'Copa América + Qualifiers' },
+  { year: 2024, apps: 8, goals: 6, assists: 3, competition: 'Copa Am├®rica + Qualifiers' },
 ];
 
 // ============================================================================
@@ -543,39 +543,39 @@ export const INTERNATIONAL_STATS: InternationalStats[] = [
 // ============================================================================
 
 export const CAREER_TIMELINE: CareerTimelineEvent[] = [
-  { year: 1987, type: 'milestone', title: 'Born in Rosario', description: 'Lionel Andrés Messi born June 24, 1987 in Rosario, Argentina', importance: 'major' },
+  { year: 1987, type: 'milestone', title: 'Born in Rosario', description: 'Lionel Andr├®s Messi born June 24, 1987 in Rosario, Argentina', importance: 'major' },
   { year: 2000, type: 'milestone', title: 'Joins Newell\'s Old Boys', description: 'Enters youth academy at age 13', importance: 'minor' },
   { year: 2001, type: 'milestone', title: 'Moves to Barcelona', description: 'Family relocates to Spain; joins La Masia at age 13', importance: 'major' },
   { year: 2003, type: 'debut', title: 'Barcelona Debut (U16)', description: 'First official appearance for Barcelona youth teams', importance: 'minor' },
   { year: 2004, type: 'debut', title: 'First Team Debut', description: 'Senior debut vs Espanyol (La Liga) at age 17', club: 'barcelona', importance: 'major' },
-  { year: 2005, type: 'milestone', title: 'First Professional Contract', description: 'Signs first pro contract with €150M release clause', club: 'barcelona', importance: 'major' },
+  { year: 2005, type: 'milestone', title: 'First Professional Contract', description: 'Signs first pro contract with Ôé¼150M release clause', club: 'barcelona', importance: 'major' },
   { year: 2005, type: 'trophy', title: 'U-20 World Cup Winner', description: 'Golden Ball & Golden Boot at FIFA U-20 World Cup', club: 'argentina', importance: 'major' },
   { year: 2005, type: 'debut', title: 'Argentina Senior Debut', description: 'Debut vs Hungary (sent off after 47 seconds)', club: 'argentina', importance: 'minor' },
   { year: 2006, type: 'trophy', title: 'First La Liga Title', description: 'Youngest Argentine to win La Liga', club: 'barcelona', importance: 'major' },
   { year: 2006, type: 'trophy', title: 'World Cup Debut', description: 'Youngest Argentine at World Cup (18)', club: 'argentina', importance: 'major' },
-  { year: 2008, type: 'trophy', title: 'Olympic Gold Medal', description: 'Beijing 2008 — Argentina\'s 2nd football gold', club: 'argentina', importance: 'major' },
+  { year: 2008, type: 'trophy', title: 'Olympic Gold Medal', description: 'Beijing 2008 ÔÇö Argentina\'s 2nd football gold', club: 'argentina', importance: 'major' },
   { year: 2009, type: 'award', title: 'First Ballon d\'Or', description: 'Wins first Ballon d\'Or at age 22', club: 'barcelona', importance: 'major' },
   { year: 2009, type: 'trophy', title: 'First Treble', description: 'La Liga + Copa del Rey + Champions League', club: 'barcelona', importance: 'major' },
   { year: 2010, type: 'award', title: 'Second Ballon d\'Or', description: 'Back-to-back Ballon d\'Or wins', club: 'barcelona', importance: 'major' },
   { year: 2011, type: 'award', title: 'Third Ballon d\'Or', description: 'Three consecutive Ballon d\'Or awards', club: 'barcelona', importance: 'major' },
   { year: 2011, type: 'trophy', title: 'Second Treble', description: 'La Liga + Champions League + Club World Cup', club: 'barcelona', importance: 'major' },
-  { year: 2012, type: 'award', title: 'Fourth Ballon d\'Or', description: 'Four consecutive Ballon d\'Or — unprecedented', club: 'barcelona', importance: 'major' },
+  { year: 2012, type: 'award', title: 'Fourth Ballon d\'Or', description: 'Four consecutive Ballon d\'Or ÔÇö unprecedented', club: 'barcelona', importance: 'major' },
   { year: 2012, type: 'record', title: '91 Goals in Calendar Year', description: 'Guinness World Record for most goals in a year', club: 'barcelona', importance: 'major' },
   { year: 2014, type: 'award', title: 'World Cup Golden Ball', description: 'Best player at 2014 World Cup despite final loss', club: 'argentina', importance: 'major' },
   { year: 2015, type: 'award', title: 'Fifth Ballon d\'Or', description: 'Record 5th Ballon d\'Or after second treble', club: 'barcelona', importance: 'major' },
   { year: 2015, type: 'trophy', title: 'Third Treble', description: 'La Liga + Copa del Rey + Champions League', club: 'barcelona', importance: 'major' },
-  { year: 2016, type: 'milestone', title: 'Copa América Final Missed Penalty', description: 'Retires briefly from international football, then returns', club: 'argentina', importance: 'major' },
+  { year: 2016, type: 'milestone', title: 'Copa Am├®rica Final Missed Penalty', description: 'Retires briefly from international football, then returns', club: 'argentina', importance: 'major' },
   { year: 2019, type: 'award', title: 'Sixth Ballon d\'Or', description: 'Record 6th Ballon d\'Or after 3-year gap', club: 'barcelona', importance: 'major' },
-  { year: 2021, type: 'trophy', title: 'First Copa América', description: 'Ends 28-year trophy drought for Argentina', club: 'argentina', importance: 'major' },
+  { year: 2021, type: 'trophy', title: 'First Copa Am├®rica', description: 'Ends 28-year trophy drought for Argentina', club: 'argentina', importance: 'major' },
   { year: 2021, type: 'transfer', title: 'Leaves Barcelona for PSG', description: 'Emotional departure after 21 years at the club', club: 'barcelona', importance: 'major' },
-  { year: 2021, type: 'award', title: 'Seventh Ballon d\'Or', description: 'Wins 7th Ballon d\'Or after Copa América triumph', club: 'psg', importance: 'major' },
-  { year: 2022, type: 'trophy', title: 'FIFA World Cup Champion', description: 'Complete career — wins World Cup in Qatar', club: 'argentina', importance: 'major' },
+  { year: 2021, type: 'award', title: 'Seventh Ballon d\'Or', description: 'Wins 7th Ballon d\'Or after Copa Am├®rica triumph', club: 'psg', importance: 'major' },
+  { year: 2022, type: 'trophy', title: 'FIFA World Cup Champion', description: 'Complete career ÔÇö wins World Cup in Qatar', club: 'argentina', importance: 'major' },
   { year: 2022, type: 'award', title: 'Second World Cup Golden Ball', description: 'Only player to win Golden Ball twice (2014, 2022)', club: 'argentina', importance: 'major' },
   { year: 2022, type: 'trophy', title: 'Finalissima Champion', description: 'Argentina beats Italy at Wembley', club: 'argentina', importance: 'major' },
   { year: 2023, type: 'award', title: 'Eighth Ballon d\'Or', description: 'Record-extending 8th Ballon d\'Or after World Cup', club: 'inter-miami', importance: 'major' },
   { year: 2023, type: 'transfer', title: 'Joins Inter Miami', description: 'Moves to MLS, transforms the league', club: 'inter-miami', importance: 'major' },
   { year: 2023, type: 'trophy', title: 'Leagues Cup Winner', description: 'First trophy for Inter Miami (10 goals in 7 games)', club: 'inter-miami', importance: 'major' },
-  { year: 2024, type: 'trophy', title: 'Copa América Champion', description: 'Back-to-back Copa América titles', club: 'argentina', importance: 'major' },
+  { year: 2024, type: 'trophy', title: 'Copa Am├®rica Champion', description: 'Back-to-back Copa Am├®rica titles', club: 'argentina', importance: 'major' },
   { year: 2024, type: 'trophy', title: 'MLS Supporters\' Shield', description: 'Record-breaking regular season with Inter Miami', club: 'inter-miami', importance: 'major' },
 ];
 
@@ -734,7 +734,7 @@ export const ROPE_CAROUSEL_ITEMS: RopeCarouselItem[] = [
   {
     id: 'arg-world-cup',
     title: 'World Cup Glory',
-    subtitle: 'Qatar 2022 — lifting the ultimate prize',
+    subtitle: 'Qatar 2022 ÔÇö lifting the ultimate prize',
     mediaUrl: publicAsset('media/arg-02.webp'),
     mediaType: 'image',
     category: 'World Cup',
@@ -753,7 +753,7 @@ export const ROPE_CAROUSEL_ITEMS: RopeCarouselItem[] = [
   },
   {
     id: 'arg-ballon',
-    title: 'Ballon d’Or',
+    title: 'Ballon dÔÇÖOr',
     subtitle: 'The fifth golden ball, in Argentina colours',
     mediaUrl: publicAsset('media/arg-01.webp'),
     mediaType: 'image',
@@ -795,7 +795,7 @@ export const ROPE_CAROUSEL_ITEMS: RopeCarouselItem[] = [
   },
   {
     id: 'bar-ballon',
-    title: 'Ballon d’Or',
+    title: 'Ballon dÔÇÖOr',
     subtitle: 'Barcelona colours and a golden ball',
     mediaUrl: publicAsset('media/bar-04.webp'),
     mediaType: 'image',
@@ -848,7 +848,7 @@ export const ROPE_CAROUSEL_ITEMS: RopeCarouselItem[] = [
   {
     id: 'psg-trio',
     title: 'The Parisian Trio',
-    subtitle: 'Neymar, Mbappé and Messi together',
+    subtitle: 'Neymar, Mbapp├® and Messi together',
     mediaUrl: publicAsset('media/psg-03.webp'),
     mediaType: 'image',
     category: 'Squad',
@@ -942,10 +942,10 @@ export interface GalleryItem {
  */
 export const GALLERY_ITEMS: GalleryItem[] = [
   // ---- Argentina ----
-  { id: 'arg-1', image: publicAsset('media/arg-02.webp'), year: '2022', title: 'Lifting the World Cup', achievement: 'Captain of Argentina · FIFA World Champions', club: 'argentina', category: 'trophy' },
+  { id: 'arg-1', image: publicAsset('media/arg-02.webp'), year: '2022', title: 'Lifting the World Cup', achievement: 'Captain of Argentina ┬À FIFA World Champions', club: 'argentina', category: 'trophy' },
   { id: 'arg-2', image: publicAsset('media/arg-03.webp'), year: '2022', title: 'Final Whistle', achievement: 'Celebrating with the squad after the Qatar final', club: 'argentina', category: 'moment' },
-  { id: 'arg-3', image: publicAsset('media/arg-01.webp'), year: '2015', title: 'Ballon d’Or in Argentina Colours', achievement: 'A fifth Ballon d’Or, presented in the No. 10 shirt', club: 'argentina', category: 'record' },
-  { id: 'arg-4', image: publicAsset('media/arg-04.webp'), year: '2024', title: 'Thank You, Messi', achievement: 'Argentina’s farewell to their No. 10', club: 'argentina', category: 'milestone' },
+  { id: 'arg-3', image: publicAsset('media/arg-01.webp'), year: '2015', title: 'Ballon dÔÇÖOr in Argentina Colours', achievement: 'A fifth Ballon dÔÇÖOr, presented in the No. 10 shirt', club: 'argentina', category: 'record' },
+  { id: 'arg-4', image: publicAsset('media/arg-04.webp'), year: '2024', title: 'Thank You, Messi', achievement: 'ArgentinaÔÇÖs farewell to their No. 10', club: 'argentina', category: 'milestone' },
   { id: 'arg-5', image: publicAsset('media/arg-07.webp'), year: '2024', title: 'A Part of Argentina', achievement: 'The artwork that closed the chapter', club: 'argentina', category: 'milestone' },
   { id: 'arg-6', image: publicAsset('media/arg-08.webp'), year: '2022', title: 'La Albiceleste', achievement: 'Supporters in the sky blue and white', club: 'argentina', category: 'moment' },
   { id: 'arg-7', image: publicAsset('media/arg-09.webp'), year: '2022', title: 'The Number Ten', achievement: 'Every shirt in the stand says Messi', club: 'argentina', category: 'moment' },
@@ -953,7 +953,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 
   // ---- Barcelona ----
   { id: 'bar-1', image: publicAsset('media/bar-01.webp'), year: 'Archive', title: 'Blaugrana', achievement: 'Messi in the Barcelona colours', club: 'barcelona', category: 'moment' },
-  { id: 'bar-2', image: publicAsset('media/bar-04.webp'), year: '2009', title: 'Ballon d’Or', achievement: 'Barcelona colours, the world’s best player award', club: 'barcelona', category: 'trophy' },
+  { id: 'bar-2', image: publicAsset('media/bar-04.webp'), year: '2009', title: 'Ballon dÔÇÖOr', achievement: 'Barcelona colours, the worldÔÇÖs best player award', club: 'barcelona', category: 'trophy' },
   { id: 'bar-3', image: publicAsset('media/bar-05.webp'), year: '2020', title: 'La Liga at Camp Nou', achievement: 'A La Liga match under the Camp Nou lights', club: 'barcelona', category: 'moment' },
   { id: 'bar-4', image: publicAsset('media/bar-06.webp'), year: '2020', title: 'The Home Crowd', achievement: 'Camp Nou backing the No. 10', club: 'barcelona', category: 'moment' },
   { id: 'bar-5', image: publicAsset('media/bar-07.webp'), year: '2020', title: 'Barcelona in Control', achievement: 'Possession, patience, precision', club: 'barcelona', category: 'moment' },
@@ -963,12 +963,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 
   // ---- Paris Saint-Germain ----
   { id: 'psg-1', image: publicAsset('media/psg-04.webp'), year: '2021', title: 'Paris Saint-Germain', achievement: 'The No. 10 in the navy shirt', club: 'psg', category: 'milestone' },
-  { id: 'psg-2', image: publicAsset('media/psg-03.webp'), year: '2017', title: 'The Parisian Trio', achievement: 'Neymar, Mbappé and Messi together', club: 'psg', category: 'moment' },
-  { id: 'psg-3', image: publicAsset('media/psg-02.webp'), year: '2021–23', title: 'Parc des Princes', achievement: 'Home in navy', club: 'psg', category: 'moment' },
+  { id: 'psg-2', image: publicAsset('media/psg-03.webp'), year: '2017', title: 'The Parisian Trio', achievement: 'Neymar, Mbapp├® and Messi together', club: 'psg', category: 'moment' },
+  { id: 'psg-3', image: publicAsset('media/psg-02.webp'), year: '2021ÔÇô23', title: 'Parc des Princes', achievement: 'Home in navy', club: 'psg', category: 'moment' },
   { id: 'psg-4', image: publicAsset('media/psg-05.webp'), year: '2017', title: 'Paris, March 2017', achievement: 'The night Barcelona came to Paris', club: 'psg', category: 'milestone' },
   { id: 'psg-5', image: publicAsset('media/psg-06.webp'), year: '2017', title: 'MESSI 10', achievement: 'The back of the Paris shirt', club: 'psg', category: 'moment' },
   { id: 'psg-6', image: publicAsset('media/psg-07.webp'), year: '2017', title: 'Face to Face', achievement: 'Barcelona and Paris, head to head', club: 'psg', category: 'milestone' },
-  { id: 'psg-7', image: publicAsset('media/psg-01.webp'), year: '2021–23', title: 'The Parisian Chapter', achievement: 'Two seasons, two league titles', club: 'psg', category: 'milestone' },
+  { id: 'psg-7', image: publicAsset('media/psg-01.webp'), year: '2021ÔÇô23', title: 'The Parisian Chapter', achievement: 'Two seasons, two league titles', club: 'psg', category: 'milestone' },
 
   // ---- Inter Miami ----
   { id: 'mia-1', image: publicAsset('media/mia-02.webp'), year: '2025', title: 'Inter Miami', achievement: 'The pink shirt in the Florida sun', club: 'inter-miami', category: 'moment' },
@@ -990,7 +990,7 @@ export interface VideoSource {
   /**
    * `video` items point at an mp4 in `public/media/`.
    * `reel` items point at a still image and are presented as an animated
-   * photo reel — never disguised as footage that does not exist.
+   * photo reel ÔÇö never disguised as footage that does not exist.
    */
   kind: 'video' | 'reel';
   src: string;
@@ -1144,10 +1144,28 @@ export const VIDEO_SOURCES: VideoSource[] = [
     year: '2017',
     description: 'A photo reel: Neymar, Mbappé and Messi together in navy.',
   },
+  {
+    id: 'psg-reel-parc',
+    kind: 'reel',
+    src: publicAsset('media/psg-02.webp'),
+    poster: publicAsset('media/psg-02.webp'),
+    title: 'Parc des Princes',
+    club: 'psg',
+    year: '2021–23',
+    description: 'A photo reel: the No. 10 at home in Paris.',
+  },
+  {
+    id: 'psg-reel-paris2017',
+    kind: 'reel',
+    src: publicAsset('media/psg-05.webp'),
+    poster: publicAsset('media/psg-05.webp'),
+    title: 'The Night Barcelona Came to Paris',
+    club: 'psg',
+    year: '2017',
+    description: 'A photo reel: Parc des Princes, March 2017.',
+  },
 
-
-
-  // ---- Inter Miami ----
+  // ---- Inter Miami ----// ---- Inter Miami ----// ---- Inter Miami ----// ---- Inter Miami ----// ---- Inter Miami ----
   // Note: No Inter Miami-specific video files available. Using photo reels only.
 
 
