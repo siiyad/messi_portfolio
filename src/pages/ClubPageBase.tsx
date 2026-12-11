@@ -1,9 +1,9 @@
-import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useCallback, useMemo, useLayoutEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Crown, ArrowDown, Star, Trophy, Medal, Zap, Globe, MapPin, Calendar, Target, Video, Image, Music, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowDown, Trophy, Medal, Zap, MapPin, Calendar, Target, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useRevealOnScroll } from '@/src/lib/useReveal';
+import { useRevealOnScroll, useInViewOnce } from '@/src/lib/useReveal';
 import { publicAsset } from '@/src/lib/assets';
 import { VideoPlayer } from '@/src/components/VideoPlayer';
 import { VideoArchive } from '@/src/components/VideoArchive';
@@ -37,6 +37,18 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
   const videos = VIDEO_SOURCES.filter(v => v.club === clubId);
   const timeline = CAREER_TIMELINE.filter(t => t.club === clubId);
 
+  // Full motion toggle state
+  const [fullMotion, setFullMotion] = useState(false);
+  const prefersReducedMotion = useMemo(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, []);
+
+  // Apply full motion preference to document
+  useEffect(() => {
+    document.documentElement.dataset.fullMotion = fullMotion ? 'true' : 'false';
+  }, [fullMotion]);
+
   // Each chapter gets its own document title so the browser tab, the share
   // preview and the history entry all name the club being visited.
   useEffect(() => {
@@ -54,6 +66,7 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
   const timelineRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -91,30 +104,6 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
       haloDivRef.current.style.background = HALO_CSS(x, y);
     }
   }, [identity.colors.primary]);
-
-  // Falling crowns
-  const crowns = useMemo(() => {
-    const seededRandom = (seed: number) => {
-      const x = Math.sin(seed) * 10000;
-      return x - Math.floor(x);
-    };
-    return Array.from({ length: 10 }, (_, i) => {
-      const r1 = seededRandom(i * 1.1 + 1);
-      const r2 = seededRandom(i * 2.3 + 7);
-      const r3 = seededRandom(i * 3.7 + 13);
-      const r4 = seededRandom(i * 5.1 + 19);
-      return {
-        id: i,
-        left: r1 * 100,
-        size: 12 + r2 * 16,
-        delay: r3 * 12,
-        duration: 12 + r4 * 10,
-        opacity: 0.25 + r2 * 0.25,
-        rotate: (r3 - 0.5) * 50,
-        drift: (r1 - 0.5) * 100,
-      };
-    });
-  }, []);
 
   // Hero accent color based on club
   const accentColor = identity.colors.accent;
@@ -228,88 +217,209 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
     kickRef.current?.();
   }, []);
 
-  // Scroll reveals
-  useRevealOnScroll(achievementsRef, { selector: '[data-reveal]', stagger: 0.08 });
-  useRevealOnScroll(statsRef, { selector: '[data-reveal]', stagger: 0.09 });
-  useRevealOnScroll(timelineRef, { selector: '[data-reveal]', stagger: 0.06 });
-  useRevealOnScroll(galleryRef, { selector: '[data-reveal]', stagger: 0.07 });
-  useRevealOnScroll(videoRef, { selector: '[data-reveal]', stagger: 0.08 });
+  // Scroll reveals using IntersectionObserver (respects reduced motion)
+  useRevealOnScroll(achievementsRef, { selector: '[data-reveal]', stagger: prefersReducedMotion ? 0 : 0.08 });
+  useRevealOnScroll(statsRef, { selector: '[data-reveal]', stagger: prefersReducedMotion ? 0 : 0.09 });
+  useRevealOnScroll(timelineRef, { selector: '[data-reveal]', stagger: prefersReducedMotion ? 0 : 0.06 });
+  useRevealOnScroll(galleryRef, { selector: '[data-reveal]', stagger: prefersReducedMotion ? 0 : 0.07 });
+  useRevealOnScroll(videoRef, { selector: '[data-reveal]', stagger: prefersReducedMotion ? 0 : 0.08 });
 
-  // GSAP entrance animations for hero
-  useEffect(() => {
-    if (!isLoaded) return;
+  // GSAP ScrollTrigger cinematic animations
+  useLayoutEffect(() => {
+    if (prefersReducedMotion && !fullMotion) return;
+
     const ctx = gsap.context(() => {
-      gsap.from('.hero-title-line', {
-        y: 100,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.15,
-        ease: 'power3.out',
-      });
-      gsap.from('.hero-subtitle', {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        delay: 0.6,
-        ease: 'power3.out',
-      });
-      gsap.from('.hero-cta', {
-        y: 30,
-        opacity: 0,
-        duration: 1,
-        delay: 0.9,
-        ease: 'power3.out',
-      });
-      gsap.from('.hero-scroll-indicator', {
-        y: 20,
-        opacity: 0,
-        duration: 1,
-        delay: 1.2,
-        ease: 'power3.out',
-      });
-    }, heroRootRef);
-    return () => ctx.revert();
-  }, [isLoaded]);
-
-  // Stats count-up animation
-  useEffect(() => {
-    const section = statsRef.current;
-    if (!section) return;
-
-    const run = () => {
-      const statElements = section.querySelectorAll('[data-stat-value]');
-      statElements.forEach((el: Element, i: number) => {
-        const target = parseInt(el.getAttribute('data-stat-target') || '0', 10);
-        const suffix = el.getAttribute('data-stat-suffix') || '';
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: target,
-          duration: 1.5,
-          delay: i * 0.15,
-          ease: 'power2.out',
-          onUpdate: () => {
-            el.textContent = Math.round(obj.val).toLocaleString() + suffix;
+      // 1. Hero backdrop parallax
+      const heroBackdrop = heroRef.current?.querySelector('.hero-backdrop');
+      if (heroBackdrop) {
+        gsap.to(heroBackdrop, {
+          yPercent: 30,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1,
           },
         });
-      });
-    };
+      }
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          run();
-          io.disconnect();
+      // 2. Hero content fade/scale on scroll
+      const heroContent = heroRef.current?.querySelector('.hero-content-overlay');
+      if (heroContent) {
+        gsap.to(heroContent, {
+          opacity: 0,
+          scale: 0.95,
+          y: -50,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        });
+      }
+
+      // 3. Spotlight intensity fade
+      const maskDiv = maskDivRef.current;
+      if (maskDiv) {
+        gsap.to(maskDiv, {
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'center top',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        });
+      }
+
+      // 4. Achievements section - pin and stagger
+      if (achievementsRef.current) {
+        gsap.fromTo(
+          achievementsRef.current.querySelectorAll('[data-reveal]'),
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: achievementsRef.current,
+              start: 'top 75%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      // 5. Statistics - pin section and animate counters
+      if (statsRef.current) {
+        const statElements = statsRef.current.querySelectorAll('[data-stat-value]');
+        statElements.forEach((el: Element, i: number) => {
+          const target = parseInt(el.getAttribute('data-stat-target') || '0', 10);
+          const suffix = el.getAttribute('data-stat-suffix') || '';
+          const obj = { val: 0 };
+          
+          ScrollTrigger.create({
+            trigger: statsRef.current,
+            start: 'top 70%',
+            onEnter: () => {
+              gsap.to(obj, {
+                val: target,
+                duration: 2,
+                delay: i * 0.15,
+                ease: 'power2.out',
+                onUpdate: () => {
+                  el.textContent = Math.round(obj.val).toLocaleString() + suffix;
+                },
+              });
+            },
+            once: true,
+          });
+        });
+      }
+
+      // 6. Timeline - draw line and reveal cards
+      if (timelineRef.current) {
+        const timelineLine = timelineRef.current.querySelector('.timeline-spine');
+        if (timelineLine) {
+          gsap.fromTo(
+            timelineLine,
+            { scaleY: 0, transformOrigin: 'top center' },
+            {
+              scaleY: 1,
+              ease: 'power2.out',
+              duration: 2,
+              scrollTrigger: {
+                trigger: timelineRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
         }
-      },
-      { threshold: 0.3 }
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
 
-  // Video playback is owned by <VideoPlayer>, which pauses clips that scroll
-  // out of view. The old effect here fought with it and fought with the
-  // player's own autoplay state, so the two used to cancel each other out.
+        gsap.fromTo(
+          timelineRef.current.querySelectorAll('[data-reveal]'),
+          { x: (i: number) => i % 2 === 0 ? -60 : 60, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: timelineRef.current,
+              start: 'top 75%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      // 7. Gallery - horizontal scroll parallax
+      if (galleryRef.current) {
+        const galleryImages = galleryRef.current.querySelectorAll('[data-reveal]');
+        gsap.fromTo(
+          galleryImages,
+          { y: 80, opacity: 0, scale: 0.95 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1.2,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: galleryRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      // 8. Video section
+      if (videoRef.current) {
+        gsap.fromTo(
+          videoRef.current.querySelectorAll('[data-reveal]'),
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: videoRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
+
+      // 9. Scroll progress indicator
+      if (progressRef.current) {
+        gsap.to(progressRef.current, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.5,
+          },
+        });
+      }
+    }, heroRootRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion, fullMotion, identity.colors.primary, identity.colors.accent, applyMask]);
 
   // Smooth-scroll to the achievements section. A plain `#hash` link is not
   // used because React Router treats it as a route change instead of an
@@ -334,6 +444,14 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
         onPointerLeave={handlePointerLeave}
         style={{ background: `linear-gradient(180deg, ${primaryColor} 0%, ${secondaryColor} 100%)` }}
       >
+        {/* Scroll progress indicator */}
+        <div
+          ref={progressRef}
+          className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-300 via-amber-500 to-amber-300 origin-left z-50 pointer-events-none"
+          style={{ transform: 'scaleX(0)', transformOrigin: 'left top' }}
+          aria-hidden="true"
+        />
+
         {/* Club backdrop photo */}
         <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
           <img
@@ -343,53 +461,123 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
             height={934}
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover opacity-30 animate-hero-drift"
+            className="hero-backdrop absolute inset-0 w-full h-full object-cover opacity-30 animate-hero-drift"
           />
           {/* Dark overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85" />
         </div>
 
-        {/* Hero Atmosphere */}
+        {/* Hero Atmosphere - simplified, no excessive floating orbs */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute -top-[25%] -left-[15%] w-[75vw] h-[75vw] rounded-full bg-gradient-to-br from-white/15 via-transparent to-transparent blur-[100px] animate-orb-1" style={{ background: `radial-gradient(circle, ${primaryColor}40 0%, transparent 70%)` }} />
-          <div className="absolute -bottom-[20%] -right-[15%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-tl from-transparent via-transparent to-transparent blur-[110px] animate-orb-2" style={{ background: `radial-gradient(circle, ${accentColor}30 0%, transparent 70%)` }} />
           <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full blur-[70px] animate-sun-radiance" style={{ background: `radial-gradient(circle, ${accentColor}35 0%, ${primaryColor}15 50%, transparent 75%)` }} />
           <div className="absolute inset-0 bg-grain opacity-25 mix-blend-overlay" />
         </div>
 
-      {/* Animated Marquee */}
-      <div className="absolute inset-x-0 top-[42%] sm:top-[45%] md:top-[48%] -translate-y-1/2 z-10 pointer-events-none flex flex-col gap-2 overflow-hidden select-none">
-        <div className="overflow-hidden whitespace-nowrap opacity-40">
-          <div className="animate-marquee-reverse flex items-center gap-8 text-xs sm:text-sm font-bold tracking-[0.25em] text-white/90 uppercase font-mono" style={{ animationDuration: '35s' }}>
-            {[...Array(6)].map((_, i) => (
-              <span key={i} className="flex items-center gap-6">
-                <span>{identity.name.toUpperCase()}</span>
-                <span style={{ color: accentColor }}>★</span>
-                <span>{identity.shortName} #{identity.id === 'inter-miami' ? '10' : '10'}</span>
-                <span style={{ color: accentColor }}>★</span>
-                <span>G.O.A.T</span>
-                <span style={{ color: accentColor }}>★</span>
-                <span>RECORD BREAKER</span>
-                <span style={{ color: accentColor }}>★</span>
-                <span>LEGEND</span>
-                <span style={{ color: accentColor }}>★</span>
-              </span>
-            ))}
+      {/* Hero Content Overlay - with class for GSAP */}
+      <div className="hero-content-overlay absolute inset-0 z-30 flex flex-col items-center justify-between px-6 pb-12 pt-28 sm:pt-32">
+        <div className="w-full max-w-5xl text-center">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md mb-8 animate-text-glow">
+            <img
+              src={identity.crest}
+              alt={`${identity.name} crest`}
+              width={40}
+              height={40}
+              decoding="async"
+              className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+            />
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
+            <span className="text-[10px] tracking-[0.35em] uppercase font-bold text-white/90">
+              {identity.name} Chapter
+            </span>
+          </div>
+
+          <h1 className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.9] mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+            <span className="block overflow-hidden hero-title-line">
+              <span className="inline-block animate-title-slide-up">THE LEGACY</span>
+            </span>
+            <span className="block overflow-hidden hero-title-line">
+              <span className="inline-block animate-title-slide-up animate-title-slide-up-delay bg-gradient-to-r from-amber-300 via-amber-500 to-amber-300 bg-clip-text text-transparent bg-[length:200%_100%] animate-title-shimmer">OF {identity.shortName}</span>
+            </span>
+          </h1>
+
+          <div className="flex justify-center mb-8 hero-subtitle">
+            <div className="h-[2px] w-32 bg-gradient-to-r from-transparent via-amber-400 to-transparent animate-title-line-grow" />
+          </div>
+
+          <p className="max-w-2xl mx-auto text-white/85 text-base sm:text-lg leading-relaxed font-light hero-subtitle drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+            {identity.nickname}. Founded {identity.founded}. {identity.stadium}. The chapter continues.
+          </p>
+
+          {/* Stats preview */}
+          <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto mt-12 hero-cta">
+            <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20">
+              <p className="font-display font-black text-3xl" style={{ color: accentColor }} data-stat-value data-stat-target={totals.goals} data-stat-suffix="+">{totals.goals.toLocaleString()}+</p>
+              <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-white/60 mt-1">Goals</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20">
+              <p className="font-display font-black text-3xl" style={{ color: accentColor }} data-stat-value data-stat-target={totals.appearances} data-stat-suffix="+">{totals.appearances.toLocaleString()}+</p>
+              <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-white/60 mt-1">Appearances</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20">
+              <p className="font-display font-black text-3xl" style={{ color: accentColor }} data-stat-value data-stat-target={totals.assists} data-stat-suffix="+">{totals.assists.toLocaleString()}+</p>
+              <p className="text-[10px] tracking-[0.3em] uppercase font-bold text-white/60 mt-1">Assists</p>
+            </div>
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12 hero-cta">
+            <button
+              type="button"
+              onClick={scrollToAchievements}
+              className="group relative overflow-hidden px-8 py-4 rounded-full font-bold cursor-pointer transition-all duration-500 ease-out active:scale-[0.97] hover:scale-[1.03] bg-white"
+              style={{
+                boxShadow: `0 0 0 1px ${accentColor}99, 0 0 0 3px rgba(255,255,255,0.9), 0 0 0 4px ${accentColor}4D, 0 10px 28px -8px rgba(11,27,46,0.35), inset 0 -2px 4px rgba(11,27,46,0.06), inset 0 1px 0 rgba(255,255,255,1)`,
+              }}
+            >
+              <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-full" style={{ background: `radial-gradient(circle at 50% 50%, ${accentColor}2E 0%, transparent 70%)` }} />
+              <div className="relative z-10 flex items-center gap-2.5">
+                <img src={publicAsset('images/goat_emblem.webp')} alt="GOAT" className="w-5 h-5 object-contain group-hover:rotate-12 transition-transform duration-500" />
+                <span className="tracking-[0.22em] uppercase font-black text-[11px] font-display text-slate-900">Explore Journey</span>
+                <ArrowDown className="w-4 h-4 text-slate-900 group-hover:translate-y-1 transition-transform" />
+              </div>
+            </button>
+
+            {clubId !== 'inter-miami' && (
+              <NavLink
+                to={clubId === 'argentina' ? '/barcelona' : clubId === 'barcelona' ? '/psg' : '/inter-miami'}
+                className="group relative overflow-hidden px-8 py-4 rounded-full font-bold cursor-pointer transition-all duration-500 ease-out active:scale-[0.97] hover:scale-[1.03] bg-transparent border-2 border-white/30 hover:border-white/60 text-white"
+              >
+                <div className="relative z-10 flex items-center gap-2.5">
+                  <span className="tracking-[0.22em] uppercase font-black text-[11px] font-display">{CLUB_IDENTITIES[clubId === 'argentina' ? 'barcelona' : clubId === 'barcelona' ? 'psg' : 'inter-miami'].shortName} Chapter</span>
+                  <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
+                </div>
+              </NavLink>
+            )}
           </div>
         </div>
-        <div className="overflow-hidden whitespace-nowrap py-2 sm:py-4 opacity-30">
-          <div className="animate-marquee flex items-center" style={{ animationDuration: '45s' }}>
-            {[...Array(4)].map((_, idx) => (
-              <div key={idx} className="flex items-center shrink-0">
-                <span className="font-display font-black tracking-tighter text-white uppercase leading-none whitespace-nowrap select-none animate-text-glow" style={{ fontSize: 'clamp(4rem, 9vw, 11rem)' }}>
-                  LIONEL ANDRES MESSI
-                </span>
-                <div className="relative inline-flex items-center justify-center mx-6 sm:mx-10 md:mx-12 shrink-0">
-                  <div className="absolute inset-0 -m-4 rounded-full pointer-events-none animate-goat-glow mix-blend-screen" style={{ background: `radial-gradient(circle, ${accentColor}40 0%, ${primaryColor}15 45%, transparent 70%)` }} />
-                  <img src={publicAsset('images/goat_emblem.webp')} alt="GOAT Greatest Of All Time emblem" width={1024} height={1024} decoding="async" className="relative w-16 h-16 sm:w-22 sm:h-22 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain animate-goat-gleam select-none pointer-events-none drop-shadow-[0_0_18px_rgba(245,158,11,0.55)]" />
-                </div>
-              </div>
-            ))}
+
+        {/* Full Motion Toggle */}
+        <div className="absolute bottom-6 left-6 z-30">
+          <button
+            type="button"
+            onClick={() => setFullMotion(!fullMotion)}
+            className="group relative px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all duration-300 text-white/80 text-xs tracking-widest uppercase font-medium"
+            aria-pressed={fullMotion}
+            aria-label={fullMotion ? 'Disable enhanced motion' : 'Enable enhanced motion'}
+          >
+            <span className="flex items-center gap-2">
+              <span className={`w-2 h-2 rounded-full transition-all ${fullMotion ? 'bg-amber-400' : 'bg-white/40'}`} />
+              <span>Enhanced Motion</span>
+            </span>
+          </button>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="flex flex-col items-center gap-2 hero-scroll-indicator">
+          <span className="text-[10px] tracking-[0.4em] uppercase font-bold text-white/50">Scroll to begin</span>
+          <div className="w-1.5 h-10 relative">
+            <div className="absolute inset-0 bg-white/20 rounded-full" />
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full animate-bounce" style={{ backgroundColor: accentColor, animationDuration: '2s' }} />
           </div>
         </div>
       </div>
@@ -628,19 +816,6 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
       aria-label={`${identity.name} Statistics`}
     >
       <div className="relative w-full min-h-screen lg:h-screen flex flex-col items-center justify-center overflow-x-hidden py-20 lg:py-0" style={{ background: `linear-gradient(180deg, ${primaryColor}05 0%, white 50%, ${secondaryColor}05 100%)` }}>
-        {/* Falling Trophies */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          {Array.from({ length: 6 }).map((_, i) => {
-            const r1 = Math.abs((Math.sin(i * 1.3) * 10000) % 1);
-            const r2 = Math.abs((Math.sin(i * 2.7) * 10000) % 1);
-            return (
-              <div key={i} className="absolute top-0" style={{ left: `${5 + r1 * 90}%`, opacity: 0.1 + r2 * 0.15, animation: `crown-fall ${18 + r2 * 14}s linear ${r1 * 14}s infinite`, ['--crown-drift' as any]: `${(r1 - 0.5) * 180}px`, ['--crown-rotate' as any]: `${(r1 - 0.5) * 90}deg` }}>
-                <Trophy className="text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]" style={{ width: `${32 + r2 * 40}px`, height: `${32 + r2 * 40}px` }} />
-              </div>
-            );
-          })}
-        </div>
-
         <div className="pointer-events-none absolute inset-0 z-0">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110vw] h-[110vw] max-w-[1600px] max-h-[1600px] rounded-full blur-[130px]" style={{ background: `radial-gradient(circle, ${primaryColor}15 0%, transparent 65%)` }} />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[55vw] h-[55vw] max-w-[800px] max-h-[800px] rounded-full blur-[100px]" style={{ background: `radial-gradient(circle, ${accentColor}12 0%, transparent 65%)` }} />
@@ -726,7 +901,7 @@ export const ClubPageBase: React.FC<ClubPageBaseProps> = ({ clubId, children }) 
 
         <div className="relative">
           {/* Centre spine on desktop, a short rail on the left on phones */}
-          <div className="absolute left-[27px] sm:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-transparent via-slate-300 to-transparent" />
+          <div className="timeline-spine absolute left-[27px] sm:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-transparent via-slate-300 to-transparent" />
 
           {timeline.slice(0, 12).map((event, i) => {
             const eventColor =

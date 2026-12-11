@@ -369,28 +369,6 @@ export const Footer: React.FC = () => {
         }}
       />
 
-      {/* ===== Floating gold particles ===== */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {Array.from({ length: 22 }).map((_, i) => {
-          const r1 = Math.abs((Math.sin(i * 2.1) * 10000) % 1);
-          const r2 = Math.abs((Math.sin(i * 3.7) * 10000) % 1);
-          const r3 = Math.abs((Math.sin(i * 5.9) * 10000) % 1);
-          return (
-            <div
-              key={i}
-              className="absolute rounded-full bg-amber-700/40"
-              style={{
-                left: `${r1 * 100}%`,
-                top: `${r2 * 100}%`,
-                width: `${1 + r3 * 2.5}px`,
-                height: `${1 + r3 * 2.5}px`,
-                animation: `dust-float ${9 + r3 * 10}s ease-in-out ${r1 * 6}s infinite`,
-              }}
-            />
-          );
-        })}
-      </div>
-
       {/* ===== Gold hairline top ===== */}
       <div className="absolute top-0 left-0 right-0 h-[1px]" style={{ background: `linear-gradient(to right, transparent, ${clubIdentity.colors.accent}99, transparent)` }} />
 
@@ -443,19 +421,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* ===== Stars + Est. ===== */}
+        {/* ===== Est. ===== */}
         <div className="flex flex-col items-center gap-3 mb-16">
-          <div ref={starsRef} className="flex items-center gap-3">
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                className="cursor-default transition-all duration-300 hover:scale-[1.4] hover:rotate-[20deg] inline-block"
-                style={{ color: clubIdentity.colors.accent, textShadow: `0 0 12px ${clubIdentity.colors.accent}CC` }}
-              >
-                ★
-              </span>
-            ))}
-          </div>
           <p className="text-[10px] tracking-[0.5em] uppercase font-bold" style={{ color: ink }}>
             Est. Rosario · 1987
           </p>

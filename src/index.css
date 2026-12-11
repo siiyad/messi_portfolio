@@ -7,7 +7,7 @@
   }
 
   body {
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-body);
     background-color: #ffffff;
     color: #0f172a;
     margin: 0;
@@ -370,15 +370,6 @@
   animation: title-line-grow 1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
 }
 
-
-@import "tailwindcss";
-
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  }
-}
-
 @keyframes cardWobbleShake {
   0% {
     transform: rotate(0deg);
@@ -568,31 +559,12 @@
 /* shown immediately, and nothing that carries content is     */
 /* left hidden.                                              */
 /* ============================================================ */
+
+/* Reduced motion — respect the OS preference but keep functional UI motion.
+   Only disable infinite/looping decorative animations. Functional transitions
+   (hover, focus, reveal) remain but complete instantly. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .reveal,
-  .reveal-scale,
-  .reveal-left,
-  .reveal-line,
-  .reveal-zoom {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .reveal-line {
-    transform: scaleX(1) !important;
-  }
-
-  .animate-hero-drift,
-  .animate-reel-zoom,
+  /* Disable infinite decorative animations */
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-orb-1,
@@ -600,7 +572,79 @@
   .animate-sun-radiance,
   .animate-goat-glow,
   .animate-goat-gleam,
-  .animate-head-moving {
+  .animate-head-moving,
+  .animate-hero-drift,
+  .animate-reel-zoom,
+  .animate-light-sweep-blue,
+  .animate-celestial-pulse-gold,
+  .animate-dust-1,
+  .animate-dust-2,
+  .animate-dust-3,
+  .animate-argentina-button,
+  .animate-sheen,
+  .animate-text-glow,
+  .animate-title-shimmer {
     animation: none !important;
   }
+
+  /* Crown fall animation - disable */
+  [style*="crown-fall"] {
+    animation: none !important;
+  }
+
+  /* Make reveals instant but still visible */
+  .reveal,
+  .reveal-scale,
+  .reveal-left,
+  .reveal-line,
+  .reveal-zoom {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .reveal-line {
+    transform: scaleX(1) !important;
+  }
+
+  /* Disable scroll-behavior smooth for anchor links */
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep functional transitions but instant */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Full motion opt-in — users can enable richer animations via a data attribute */
+html[data-full-motion="true"] .animate-marquee,
+html[data-full-motion="true"] .animate-marquee-reverse,
+html[data-full-motion="true"] .animate-orb-1,
+html[data-full-motion="true"] .animate-orb-2,
+html[data-full-motion="true"] .animate-sun-radiance,
+html[data-full-motion="true"] .animate-goat-glow,
+html[data-full-motion="true"] .animate-goat-gleam,
+html[data-full-motion="true"] .animate-head-moving,
+html[data-full-motion="true"] .animate-hero-drift,
+html[data-full-motion="true"] .animate-reel-zoom,
+html[data-full-motion="true"] .animate-light-sweep-blue,
+html[data-full-motion="true"] .animate-celestial-pulse-gold,
+html[data-full-motion="true"] .animate-dust-1,
+html[data-full-motion="true"] .animate-dust-2,
+html[data-full-motion="true"] .animate-dust-3,
+html[data-full-motion="true"] .animate-argentina-button,
+html[data-full-motion="true"] .animate-sheen,
+html[data-full-motion="true"] .animate-text-glow,
+html[data-full-motion="true"] .animate-title-shimmer {
+  animation-play-state: running !important;
+}
+
+/* Falling crowns - only animate when full motion is enabled */
+html:not([data-full-motion="true"]) [style*="crown-fall"] {
+  animation: none !important;
 }

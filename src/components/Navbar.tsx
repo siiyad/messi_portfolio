@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Crown, Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { publicAsset } from '@/src/lib/assets';
 import { CLUB_IDENTITIES } from '@/src/data/messi';
 
@@ -70,41 +70,30 @@ export const Navbar: React.FC = () => {
         className="group flex items-center gap-3.5 select-none transition-transform hover:scale-105 active:scale-95 z-50"
         title="Lionel Messi #10 — Home"
       >
-        {/* Constantly Moving Animated Head Container */}
-        <div className="relative animate-head-moving">
-          {/* Subtle Golden Crown Aura */}
-          <div className="absolute -top-2 -right-1 z-10 w-4 h-4 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]">
-            <Crown className="w-4 h-4 fill-amber-300 text-amber-400" />
-          </div>
-
-          {/* Argentina Flag Golden Ring Frame */}
-          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-tr from-amber-400 via-white to-[#68a7dd] shadow-[0_0_16px_rgba(104,167,221,0.6)]">
-            <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 border border-white/60">
-              <img
-                src={publicAsset('images/messi_head_avatar.webp')}
-                alt="Moving head of Lionel Messi"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top select-none pointer-events-none"
-                width={128}
-                height={128}
-                decoding="async"
-              />
-            </div>
+        {/* Argentina Flag Golden Ring Frame */}
+        <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-tr from-amber-400 via-white to-[#68a7dd] shadow-[0_0_16px_rgba(104,167,221,0.6)]">
+          <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 border border-white/60">
+            <img
+              src={publicAsset('images/messi_head_avatar.webp')}
+              alt="Lionel Messi"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-top select-none pointer-events-none"
+              width={128}
+              height={128}
+              decoding="async"
+            />
           </div>
         </div>
 
-        {/* Text wordmark with 3 World Cup stars */}
+        {/* Text wordmark */}
         <div className="flex flex-col hidden sm:block">
-          <div className="flex items-center gap-1.5">
-            <span
-              className={`text-xl sm:text-2xl font-black tracking-tight font-display leading-none drop-shadow-sm transition-colors duration-500 ${
-                isScrolled ? 'text-slate-900 drop-shadow-none' : 'text-white'
-              }`}
-            >
-              MESSI
-            </span>
-            <span className="text-[10px] text-amber-300 tracking-widest font-black">★★★</span>
-          </div>
+          <span
+            className={`text-xl sm:text-2xl font-black tracking-tight font-display leading-none drop-shadow-sm transition-colors duration-500 ${
+              isScrolled ? 'text-slate-900 drop-shadow-none' : 'text-white'
+            }`}
+          >
+            MESSI
+          </span>
           <span
             className={`text-[10px] font-semibold tracking-widest uppercase transition-colors duration-500 ${
               isScrolled ? 'text-slate-500' : 'text-white/80'
@@ -149,10 +138,6 @@ export const Navbar: React.FC = () => {
                 <span className="relative z-10 whitespace-nowrap tracking-wide uppercase">
                   {club.label}
                 </span>
-                {/* World Cup stars for Argentina */}
-                {club.id === 'argentina' && (
-                  <span className="text-[10px] text-amber-300 tracking-widest font-black ml-1">★★★</span>
-                )}
               </NavLink>
 
               {/* Hover tooltip with club crest */}
@@ -253,9 +238,6 @@ export const Navbar: React.FC = () => {
             <span className="tracking-[0.22em] uppercase font-black text-[11px] sm:text-xs font-display text-slate-900">
               The G.O.A.T
             </span>
-
-            {/* Sol de Mayo Golden Star */}
-            <span className="text-amber-500 font-black text-[10px]">★</span>
           </div>
         </NavLink>
       </div>
@@ -306,9 +288,6 @@ export const Navbar: React.FC = () => {
                       </p>
                       <p className="text-[10px] text-slate-400">{identity.nickname}</p>
                     </div>
-                    {club.id === 'argentina' && (
-                      <span className="text-amber-400 text-xs font-black">★★★</span>
-                    )}
                   </NavLink>
                 );
               })}
@@ -326,7 +305,6 @@ export const Navbar: React.FC = () => {
                   className="w-5 h-5"
                 />
                 The G.O.A.T Legacy
-                <span className="text-amber-500">★</span>
               </NavLink>
             </div>
           </div>
