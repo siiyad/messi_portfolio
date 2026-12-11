@@ -1049,7 +1049,7 @@ export const VIDEO_SOURCES: VideoSource[] = [
     title: 'In Front of the Cameras',
     club: 'argentina',
     year: 'Archive',
-    description: 'Messi speaks to a room full of press.',
+    description: 'Messi speaks to the press during the 2022 World Cup campaign.',
     duration: 24,
     orientation: 'landscape',
   },
@@ -1058,10 +1058,10 @@ export const VIDEO_SOURCES: VideoSource[] = [
     kind: 'reel',
     src: publicAsset('media/arg-01.webp'),
     poster: publicAsset('media/arg-01.webp'),
-    title: 'Ballon d’Or in Argentina Colours',
+    title: 'Ballon d\'Or in Argentina Colours',
     club: 'argentina',
     year: '2015',
-    description: 'A photo reel: the fifth Ballon d’Or, presented in the No. 10 shirt.',
+    description: 'A photo reel: the fifth Ballon d\'Or, presented in the No. 10 shirt.',
   },
   {
     id: 'arg-reel-fans',
@@ -1116,7 +1116,7 @@ export const VIDEO_SOURCES: VideoSource[] = [
     kind: 'reel',
     src: publicAsset('media/bar-04.webp'),
     poster: publicAsset('media/bar-04.webp'),
-    title: 'Barcelona Colours, Ballon d’Or',
+    title: 'Barcelona Colours, Ballon d\'Or',
     club: 'barcelona',
     year: '2009',
     description: 'A photo reel: the No. 10 holding the golden ball in the Blaugrana shirt.',
@@ -1133,18 +1133,7 @@ export const VIDEO_SOURCES: VideoSource[] = [
   },
 
   // ---- Paris Saint-Germain ----
-  {
-    id: 'psg-media',
-    kind: 'video',
-    src: publicAsset('media/video-messi-interview.mp4'),
-    poster: publicAsset('media/poster-messi-interview.webp'),
-    title: 'In Front of the Cameras',
-    club: 'psg',
-    year: 'Archive',
-    description: 'Messi speaks to a room full of press.',
-    duration: 24,
-    orientation: 'landscape',
-  },
+  // Note: No PSG-specific video files available. Using photo reels only.
   {
     id: 'psg-reel-trio',
     kind: 'reel',
@@ -1177,18 +1166,40 @@ export const VIDEO_SOURCES: VideoSource[] = [
   },
 
   // ---- Inter Miami ----
+  // Note: No Inter Miami-specific video files available. Using photo reels only.
   {
-    id: 'mia-media',
-    kind: 'video',
-    src: publicAsset('media/video-messi-interview.mp4'),
-    poster: publicAsset('media/poster-messi-interview.webp'),
-    title: 'In Front of the Cameras',
-    club: 'inter-miami',
-    year: 'Archive',
-    description: 'Messi speaks to a room full of press.',
-    duration: 24,
-    orientation: 'landscape',
+    id: 'psg-reel-trio',
+    kind: 'reel',
+    src: publicAsset('media/psg-03.webp'),
+    poster: publicAsset('media/psg-03.webp'),
+    title: 'The Parisian Trio',
+    club: 'psg',
+    year: '2017',
+    description: 'A photo reel: Neymar, Mbappé and Messi together in navy.',
   },
+  {
+    id: 'psg-reel-parc',
+    kind: 'reel',
+    src: publicAsset('media/psg-02.webp'),
+    poster: publicAsset('media/psg-02.webp'),
+    title: 'Parc des Princes',
+    club: 'psg',
+    year: '2021–23',
+    description: 'A photo reel: the No. 10 at home in Paris.',
+  },
+  {
+    id: 'psg-reel-paris2017',
+    kind: 'reel',
+    src: publicAsset('media/psg-05.webp'),
+    poster: publicAsset('media/psg-05.webp'),
+    title: 'The Night Barcelona Came to Paris',
+    club: 'psg',
+    year: '2017',
+    description: 'A photo reel: Parc des Princes, March 2017.',
+  },
+
+  // ---- Inter Miami ----
+  // Note: No Inter Miami-specific video files available. Using photo reels only.
   {
     id: 'mia-reel-pink',
     kind: 'reel',

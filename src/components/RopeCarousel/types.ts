@@ -6,6 +6,7 @@ export interface CarouselItem {
   mediaType: 'image' | 'video';
   category?: string;
   aspectRatio?: string;
+  club?: 'argentina' | 'barcelona' | 'psg' | 'inter-miami';
 }
 
 export interface RopeConfig {

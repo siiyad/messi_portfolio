@@ -1,650 +1,347 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Mono', monospace;
+  
+  --color-gold: #d4a574;
+  --color-gold-dark: #b8956a;
+  --color-charcoal: #1a1a2e;
+  --color-slate: #6b6b80;
+  --color-slate-light: #9a9aa8;
+}
+
 @layer base {
-  :root {
-    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   body {
     font-family: var(--font-body);
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #fafafa;
+    color: var(--color-charcoal);
     margin: 0;
     padding: 0;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: #d4a574;
+    color: #1a1a2e;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4a574;
+    outline-offset: 3px;
   }
 }
 
-.font-display {
+@utility font-display {
   font-family: var(--font-display);
 }
 
-.font-body {
+@utility font-body {
   font-family: var(--font-body);
 }
 
-/* Custom spotlight mask transition.
-   `will-change` on mask-image made the compositor re-rasterise the whole
-   1680px portrait layer every frame; the mask is only updated while moving. */
-.spotlight-mask {
-  contain: paint;
+@utility font-mono {
+  font-family: var(--font-mono);
 }
 
-/* Subtle film grain texture overlay */
-.bg-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
+@utility text-balance {
+  text-wrap: balance;
 }
 
-/* Infinite Marquee Animations */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 200px;
 }
 
-@keyframes marquee-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
+@utility bg-grain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 200px;
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-  will-change: transform;
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-reverse 32s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-reverse:hover {
-  animation-play-state: paused;
-}
-
-/* Living Background Waves & Orbs */
-@keyframes orb-float-1 {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translate(60px, -40px) scale(1.15);
-    opacity: 0.95;
-  }
-}
-
-@keyframes orb-float-2 {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translate(-50px, 50px) scale(1.1);
-    opacity: 0.8;
-  }
-}
-
-@keyframes sun-radiance {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    opacity: 0.65;
-    transform: scale(1.08) rotate(3deg);
-  }
-}
-
-.animate-orb-1 {
-  animation: orb-float-1 14s ease-in-out infinite;
-}
-
-.animate-orb-2 {
-  animation: orb-float-2 18s ease-in-out infinite;
-}
-
-.animate-sun-radiance {
-  animation: sun-radiance 10s ease-in-out infinite;
-}
-
-/* Text Alive Glow
-   Animating text-shadow/letter-spacing on 11rem marquee text forced a layout +
-   full repaint every frame. The glow is now static paint and only opacity
-   (compositor-only) animates, so the pulse still reads the same. */
-@keyframes text-alive-glow {
-  0%, 100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-text-glow {
-  text-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 0 60px rgba(186, 230, 253, 0.28);
-  animation: text-alive-glow 6s ease-in-out infinite;
-}
-
-/* Subtle Goat Emblem Float — transform only, no animated filter */
-@keyframes goat-gleam {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.08) rotate(3deg);
-  }
-}
-
-.animate-goat-gleam {
-  animation: goat-gleam 4s ease-in-out infinite;
-}
-
-/* Gold halo behind the emblem: opacity/scale only, so no filter repaints */
-@keyframes goat-glow {
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(0.95);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.1);
-  }
-}
-
-.animate-goat-glow {
-  animation: goat-glow 4s ease-in-out infinite;
-}
-
-/* Constantly Moving Head Logo Animation */
-@keyframes messi-head-float {
-  0% {
-    transform: translateY(0px) rotate(0deg) scale(1);
-  }
-  25% {
-    transform: translateY(-4px) rotate(-3deg) scale(1.04);
-  }
-  50% {
-    transform: translateY(2px) rotate(2deg) scale(1.02);
-  }
-  75% {
-    transform: translateY(-3px) rotate(-1deg) scale(1.05);
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg) scale(1);
-  }
-}
-
-.animate-head-moving {
-  animation: messi-head-float 4.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Argentina Button Animation */
-@keyframes argentina-pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(251, 191, 36, 0.4), 0 0 30px rgba(104, 167, 221, 0.5);
-    border-color: rgba(251, 191, 36, 0.6);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(251, 191, 36, 0.8), 0 0 50px rgba(104, 167, 221, 0.85);
-    border-color: rgba(251, 191, 36, 1);
-  }
-}
-
-@keyframes argentina-sheen {
-  0% {
-    transform: translateX(-150%) skewX(-20deg);
-  }
-  50%, 100% {
-    transform: translateX(250%) skewX(-20deg);
-  }
-}
-
-.animate-argentina-button {
-  animation: argentina-pulse-glow 3s ease-in-out infinite;
-}
-
-.animate-sheen {
-  animation: argentina-sheen 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-/* Documentary 20 Years Cinematic Keyframes */
-@keyframes light-sweep-blue {
-  0% {
-    transform: translateX(-100%) skewX(-15deg);
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateX(200%) skewX(-15deg);
-    opacity: 0;
-  }
-}
-
-.animate-light-sweep-blue {
-  animation: light-sweep-blue 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes celestial-pulse-gold {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.65;
-    transform: scale(1.12);
-  }
-}
-
-.animate-celestial-pulse-gold {
-  animation: celestial-pulse-gold 6s ease-in-out infinite;
-}
-
-@keyframes dust-float {
-  0% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translateY(-40px) translateX(20px);
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-80px) translateX(-10px);
-    opacity: 0;
-  }
-}
-
-.animate-dust-1 {
-  animation: dust-float 8s ease-in-out infinite;
-}
-
-.animate-dust-2 {
-  animation: dust-float 12s ease-in-out infinite 2s;
-}
-
-.animate-dust-3 {
-  animation: dust-float 10s ease-in-out infinite 4s;
-}
-
-/* ============================================================ */
-/* NEW: Falling Crowns Animation                                 */
-/* ============================================================ */
-@keyframes crown-fall {
-  0% {
-    transform: translate3d(0, -15vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  95% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(var(--crown-drift, 0px), 115vh, 0) rotate(var(--crown-rotate, 20deg));
-    opacity: 0;
-  }
-}
-
-
-
-/* ============================================================ */
-/* Animated Title — "A Life in Frames"                           */
-/* ============================================================ */
-
-/* Each line slides up from below its mask */
-@keyframes title-slide-up {
-  0% {
-    transform: translateY(110%);
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.animate-title-slide-up {
-  animation: title-slide-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Second line starts 0.2s after the first */
-.animate-title-slide-up-delay {
-  animation-delay: 0.25s;
-}
-
-/* Shimmer sweep across the gradient "Frames" word */
-@keyframes title-shimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -100% center;
-  }
-}
-
-.animate-title-shimmer {
-  animation: title-slide-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both,
-             title-shimmer 4s ease-in-out 1.4s infinite;
-}
-
-/* The gold underline draws itself in after the title lands */
-@keyframes title-line-grow {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
-.animate-title-line-grow {
-  transform-origin: center;
-  animation: title-line-grow 1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
-}
-
-@keyframes cardWobbleShake {
-  0% {
-    transform: rotate(0deg);
-  }
-  10% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * 1.05));
-  }
-  22% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * -0.88));
-  }
-  36% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * 0.68));
-  }
-  50% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * -0.46));
-  }
-  64% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * 0.28));
-  }
-  78% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * -0.15));
-  }
-  90% {
-    transform: rotate(calc(var(--shake-amp, 4.5deg) * 0.08));
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes ropeGentleSway {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(2px);
-  }
-}
-
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-/* ============================================================ */
-/* Reveal on scroll — IntersectionObserver driven               */
-/* Reveals once and stays revealed. Never reverses, never gets  */
-/* stuck invisible, and always uses live geometry.               */
-/* ============================================================ */
-.reveal {
+@utility reveal {
   opacity: 0;
-  transform: translate3d(0, 42px, 0);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0s);
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.is-revealed {
+@utility reveal-revealed {
   opacity: 1;
   transform: none;
 }
 
-/* Scale + rise variant used by the archive cards */
-.reveal-scale {
-  transform: translate3d(0, 46px, 0) scale(0.94);
+@utility reveal-scale {
+  transform: scale(0.96) translateY(20px);
 }
 
-/* Horizontal variant */
-.reveal-left {
-  transform: translate3d(-46px, 0, 0);
+@utility reveal-fade {
+  opacity: 0;
 }
 
-/* Hairline that draws in from the left */
-.reveal-line {
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-line.is-revealed {
-  transform: scaleX(1);
-}
-
-/* Soft zoom used by the stat cards */
-.reveal-zoom {
-  transform: scale(0.92);
-}
-
-/* Stat card magnetic tilt — pure CSS, no JS layout thrashing.
-   The container has perspective; hover rotates on X/Y based on
-   where the pointer enters. Much cheaper than getBoundingClientRect
-   on every mousemove. */
-.stat-card-tilt {
-  perspective: 1200px;
-}
-
-.stat-card-tilt > div {
-  transform-style: preserve-3d;
-  transition:
-    transform 0.4s ease-out,
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
-}
-
-.stat-card-tilt > div:hover {
-  transform: perspective(1200px) rotateX(-4deg) rotateY(4deg) scale(1.04);
-  z-index: 10;
-}
-
-/* Variation per column so the tilt feels magnetic, not uniform */
-.stat-card-tilt > div:nth-child(odd):hover { transform: perspective(1200px) rotateX(-4deg) rotateY(4deg) scale(1.04); }
-.stat-card-tilt > div:nth-child(even):hover { transform: perspective(1200px) rotateX(-4deg) rotateY(-4deg) scale(1.04); }
-
-/* Mobile Menu Animation */
-@keyframes slide-in-right {
-  0% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* ============================================================ */
-/* Horizontal rails (video archive, chapter strips)             */
-/* ============================================================ */
-.scrollbar-hide {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-/* ============================================================ */
-/* Hero backdrop drift — a very slow push-in on the club photo  */
-/* ============================================================ */
-@keyframes hero-drift {
-  0% {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
-  }
-  100% {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
-}
-
-.animate-hero-drift {
-  animation: hero-drift 28s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* ============================================================ */
-/* Photo reel — Ken Burns style push-in on a still frame       */
-/* ============================================================ */
-@keyframes reel-zoom {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: scale(1.12) translate3d(-1.2%, -1.2%, 0);
-  }
-}
-
-.animate-reel-zoom {
-  animation: reel-zoom 18s ease-out forwards;
-  will-change: transform;
-}
-
-/* ============================================================ */
-/* Reduced motion                                            */
-/*                                                          */
-/* Everything that moves endlessly stops, every reveal is     */
-/* shown immediately, and nothing that carries content is     */
-/* left hidden.                                              */
-/* ============================================================ */
-
-/* Reduced motion — respect the OS preference but keep functional UI motion.
-   Only disable infinite/looping decorative animations. Functional transitions
-   (hover, focus, reveal) remain but complete instantly. */
 @media (prefers-reduced-motion: reduce) {
-  /* Disable infinite decorative animations */
-  .animate-marquee,
-  .animate-marquee-reverse,
-  .animate-orb-1,
-  .animate-orb-2,
-  .animate-sun-radiance,
-  .animate-goat-glow,
-  .animate-goat-gleam,
-  .animate-head-moving,
-  .animate-hero-drift,
-  .animate-reel-zoom,
-  .animate-light-sweep-blue,
-  .animate-celestial-pulse-gold,
-  .animate-dust-1,
-  .animate-dust-2,
-  .animate-dust-3,
-  .animate-argentina-button,
-  .animate-sheen,
-  .animate-text-glow,
-  .animate-title-shimmer {
-    animation: none !important;
-  }
-
-  /* Crown fall animation - disable */
-  [style*="crown-fall"] {
-    animation: none !important;
-  }
-
-  /* Make reveals instant but still visible */
   .reveal,
   .reveal-scale,
-  .reveal-left,
-  .reveal-line,
-  .reveal-zoom {
+  .reveal-fade {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
+}
 
-  .reveal-line {
-    transform: scaleX(1) !important;
+@utility hero-parallax {
+  will-change: transform;
+}
+
+@utility image-zoom {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.image-zoom:hover {
+  transform: scale(1.03);
+}
+
+@utility card-elevate {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-elevate:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px -12px rgba(26, 26, 46, 0.15);
+}
+
+@utility underline-animate {
+  position: relative;
+}
+.underline-animate::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.underline-animate:hover::after {
+  width: 100%;
+}
+
+@utility fade-in-up {
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-
-  /* Disable scroll-behavior smooth for anchor links */
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  /* Keep functional transitions but instant */
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* Full motion opt-in — users can enable richer animations via a data attribute */
-html[data-full-motion="true"] .animate-marquee,
-html[data-full-motion="true"] .animate-marquee-reverse,
-html[data-full-motion="true"] .animate-orb-1,
-html[data-full-motion="true"] .animate-orb-2,
-html[data-full-motion="true"] .animate-sun-radiance,
-html[data-full-motion="true"] .animate-goat-glow,
-html[data-full-motion="true"] .animate-goat-gleam,
-html[data-full-motion="true"] .animate-head-moving,
-html[data-full-motion="true"] .animate-hero-drift,
-html[data-full-motion="true"] .animate-reel-zoom,
-html[data-full-motion="true"] .animate-light-sweep-blue,
-html[data-full-motion="true"] .animate-celestial-pulse-gold,
-html[data-full-motion="true"] .animate-dust-1,
-html[data-full-motion="true"] .animate-dust-2,
-html[data-full-motion="true"] .animate-dust-3,
-html[data-full-motion="true"] .animate-argentina-button,
-html[data-full-motion="true"] .animate-sheen,
-html[data-full-motion="true"] .animate-text-glow,
-html[data-full-motion="true"] .animate-title-shimmer {
-  animation-play-state: running !important;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Falling crowns - only animate when full motion is enabled */
-html:not([data-full-motion="true"]) [style*="crown-fall"] {
-  animation: none !important;
+@utility animate-fade-in {
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@utility stagger-1 { animation-delay: 0.1s; }
+@utility stagger-2 { animation-delay: 0.2s; }
+@utility stagger-3 { animation-delay: 0.3s; }
+@utility stagger-4 { animation-delay: 0.4s; }
+@utility stagger-5 { animation-delay: 0.5s; }
+@utility stagger-6 { animation-delay: 0.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3 rounded-full font-semibold text-sm tracking-wide uppercase transition-all duration-300;
+    background: #1a1a2e;
+    color: #fff;
+  }
+  .btn-primary:hover {
+    @apply scale-[1.02];
+    box-shadow: 0 12px 32px -8px rgba(26, 26, 46, 0.3);
+  }
+  .btn-primary:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-8 py-3 rounded-full font-semibold text-sm tracking-wide uppercase transition-all duration-300 border-2;
+    background: transparent;
+    border-color: #1a1a2e;
+    color: #1a1a2e;
+  }
+  .btn-secondary:hover {
+    background: #1a1a2e;
+    color: #fff;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .section-header {
+    @apply text-center mb-16 lg:mb-20;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-6;
+    background: rgba(212, 165, 116, 0.15);
+    color: #d4a574;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+  }
+
+  .section-title {
+    @apply font-display font-bold tracking-tight leading-[1.1] mb-4;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: #1a1a2e;
+  }
+
+  .section-title-accent {
+    @apply bg-gradient-to-r from-[#d4a574] to-[#b8956a] bg-clip-text text-transparent;
+  }
+
+  .section-description {
+    @apply max-w-2xl mx-auto text-lg leading-relaxed;
+    color: #6b6b80;
+  }
+
+  .card {
+    @apply rounded-2xl border transition-all duration-500;
+    background: #fff;
+    border-color: rgba(26, 26, 46, 0.08);
+  }
+  .card:hover {
+    @apply shadow-xl;
+    border-color: rgba(212, 165, 116, 0.3);
+  }
+
+  .stat-number {
+    @apply font-display font-bold tabular-nums leading-none;
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: #1a1a2e;
+    line-height: 1;
+  }
+
+  .stat-label {
+    @apply text-xs font-semibold tracking-widest uppercase mt-2;
+    color: #9a9aa8;
+  }
+
+  .stat-caption {
+    @apply text-sm leading-relaxed mt-3 max-w-xs;
+    color: #6b6b80;
+  }
+
+  .timeline-line {
+    @apply absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2;
+    background: linear-gradient(to bottom, transparent, #e8e8f0, transparent);
+  }
+
+  .timeline-dot {
+    @apply absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full z-10;
+    background: #d4a574;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+  }
+
+  .video-player-wrapper {
+    @apply relative rounded-2xl overflow-hidden bg-black;
+    aspect-ratio: 16/9;
+  }
+
+  .video-player-wrapper.portrait {
+    aspect-ratio: 9/16;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    @apply relative overflow-hidden rounded-xl;
+    aspect-ratio: 4/5;
+  }
+  .gallery-item.large {
+    @apply lg:col-span-2 lg:row-span-2;
+    aspect-ratio: 1;
+  }
+  .gallery-item.wide {
+    @apply lg:col-span-2;
+    aspect-ratio: 16/9;
+  }
+  .gallery-item.tall {
+    @apply lg:row-span-2;
+    aspect-ratio: 3/4;
+  }
+
+  .gallery-image {
+    @apply w-full h-full object-cover image-zoom;
+  }
+
+  .gallery-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-500;
+  }
+  .gallery-item:hover .gallery-overlay {
+    @apply opacity-100;
+  }
+
+  .gallery-caption {
+    @apply absolute bottom-0 left-0 right-0 p-6 transform translate-y-full opacity-0 transition-all duration-500 text-left text-white;
+  }
+  .gallery-item:hover .gallery-caption {
+    @apply translate-y-0 opacity-100;
+  }
+
+  .scroll-progress {
+    @apply fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none origin-left;
+    background: linear-gradient(90deg, #d4a574, #b8956a);
+    transform: scaleX(0);
+    transform-origin: left top;
+  }
 }
