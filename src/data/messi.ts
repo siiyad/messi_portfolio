@@ -1144,59 +1144,13 @@ export const VIDEO_SOURCES: VideoSource[] = [
     year: '2017',
     description: 'A photo reel: Neymar, Mbappé and Messi together in navy.',
   },
-  {
-    id: 'psg-reel-parc',
-    kind: 'reel',
-    src: publicAsset('media/psg-02.webp'),
-    poster: publicAsset('media/psg-02.webp'),
-    title: 'Parc des Princes',
-    club: 'psg',
-    year: '2021–23',
-    description: 'A photo reel: the No. 10 at home in Paris.',
-  },
-  {
-    id: 'psg-reel-paris2017',
-    kind: 'reel',
-    src: publicAsset('media/psg-05.webp'),
-    poster: publicAsset('media/psg-05.webp'),
-    title: 'The Night Barcelona Came to Paris',
-    club: 'psg',
-    year: '2017',
-    description: 'A photo reel: Parc des Princes, March 2017.',
-  },
+
+
 
   // ---- Inter Miami ----
   // Note: No Inter Miami-specific video files available. Using photo reels only.
-  {
-    id: 'psg-reel-trio',
-    kind: 'reel',
-    src: publicAsset('media/psg-03.webp'),
-    poster: publicAsset('media/psg-03.webp'),
-    title: 'The Parisian Trio',
-    club: 'psg',
-    year: '2017',
-    description: 'A photo reel: Neymar, Mbappé and Messi together in navy.',
-  },
-  {
-    id: 'psg-reel-parc',
-    kind: 'reel',
-    src: publicAsset('media/psg-02.webp'),
-    poster: publicAsset('media/psg-02.webp'),
-    title: 'Parc des Princes',
-    club: 'psg',
-    year: '2021–23',
-    description: 'A photo reel: the No. 10 at home in Paris.',
-  },
-  {
-    id: 'psg-reel-paris2017',
-    kind: 'reel',
-    src: publicAsset('media/psg-05.webp'),
-    poster: publicAsset('media/psg-05.webp'),
-    title: 'The Night Barcelona Came to Paris',
-    club: 'psg',
-    year: '2017',
-    description: 'A photo reel: Parc des Princes, March 2017.',
-  },
+
+
 
   // ---- Inter Miami ----
   // Note: No Inter Miami-specific video files available. Using photo reels only.
