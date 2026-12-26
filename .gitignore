@@ -11,6 +11,13 @@ dist-ssr/
 .env.*
 !.env.example
 
+# Ephemeral research proposal (the accepted baseline is tracked)
+research/pending.json
+research/pending.md
+
+# Local QA screenshots and reports
+reports/
+
 # Tooling caches
 .vite/
 .cache/

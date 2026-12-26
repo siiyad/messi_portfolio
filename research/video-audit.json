@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-12-11T15:58:11.475611+00:00",
+  "totalVideos": 6,
+  "totalBytes": 21374645,
+  "assets": [
+    {
+      "file": "media/video-argentina-era.mp4",
+      "bytes": 6846306,
+      "sha256": "73ed51f9f96e3e9f21e70aebd66b83f1339507de96706625d50929cc0ba6f5f5",
+      "durationSeconds": 82.266,
+      "width": 540,
+      "height": 960,
+      "codec": "h264",
+      "frameRate": "30/1",
+      "hasAudio": false,
+      "source": "https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/vid3.mp4",
+      "licenseStatus": "project media",
+      "author": "original project library"
+    },
+    {
+      "file": "media/video-argentina-jersey.mp4",
+      "bytes": 520294,
+      "sha256": "8b1768db94d393a5cbe36bdc4a81e062ad94eec3e0d435c2161690b996af09f9",
+      "durationSeconds": 15.033,
+      "width": 540,
+      "height": 960,
+      "codec": "h264",
+      "frameRate": "30/1",
+      "hasAudio": false,
+      "source": "https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/vid1.mp4",
+      "licenseStatus": "project media",
+      "author": "original project library"
+    },
+    {
+      "file": "media/video-barcelona-chelsea.mp4",
+      "bytes": 1347282,
+      "sha256": "50308397eaf2b9ad095bd54ad16d8850b0b3b37b14203f8d282934db16ec8b63",
+      "durationSeconds": 10.666,
+      "width": 960,
+      "height": 540,
+      "codec": "h264",
+      "frameRate": "30/1",
+      "hasAudio": false,
+      "source": "https://commons.wikimedia.org/wiki/File:FC_Barcelona_-_Chelsea_FC_-_Messi_misses_a_penalty.ogv",
+      "licenseStatus": "CC BY 3.0",
+      "author": "Marc Cluet"
+    },
+    {
+      "file": "media/video-barcelona-era.mp4",
+      "bytes": 4634032,
+      "sha256": "bd30126438f45821b9ea7cc72fb33034602c6511a164f265c07e289694410c47",
+      "durationSeconds": 113.867,
+      "width": 960,
+      "height": 540,
+      "codec": "h264",
+      "frameRate": "30/1",
+      "hasAudio": false,
+      "source": "https://commons.wikimedia.org/wiki/File:Messi._Barcelona_(End_of_an_Era).webm",
+      "licenseStatus": "CC BY 3.0",
+      "author": "Omar Momani"
+    },
+    {
+      "file": "media/video-barcelona-highlights.mp4",
+      "bytes": 3231849,
+      "sha256": "1763487226a7678d4b7ab018389472f7fe1f37de527efaeaa3b55b1c335deb69",
+      "durationSeconds": 31.567,
+      "width": 540,
+      "height": 960,
+      "codec": "h264",
+      "frameRate": "30/1",
+      "hasAudio": false,
+      "source": "https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/vid2.mp4",
+      "licenseStatus": "project media",
+      "author": "original project library"
+    },
+    {
+      "file": "media/video-messi-interview.mp4",
+      "bytes": 4794882,
+      "sha256": "f22c4015b8a28ad8d436450456f28072376a1bfbe5348ee64e13afbb4b9ec91a",
+      "durationSeconds": 23.966,
+      "width": 1100,
+      "height": 618,
+      "codec": "h264",
+      "frameRate": "30/1",
+      "hasAudio": false,
+      "source": "https://pub-e7569c5a864248bbbb54a97b92d506f2.r2.dev/ssstwitter.com_1791472171699.mp4",
+      "licenseStatus": "project media",
+      "author": "original project library"
+    }
+  ]
+}

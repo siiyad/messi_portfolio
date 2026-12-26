@@ -1,10 +1,5 @@
-import React from 'react';
-import { ClubPageBase } from './ClubPageBase';
+import { ChapterPage } from './ChapterPage';
 
-export const InterMiamiPage: React.FC = () => {
-  return (
-    <ClubPageBase clubId="inter-miami">
-      {/* Inter Miami-specific additional content can go here */}
-    </ClubPageBase>
-  );
-};
+export function InterMiamiPage() {
+  return <ChapterPage id="inter-miami" />;
+}
