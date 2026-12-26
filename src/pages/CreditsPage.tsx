@@ -105,7 +105,7 @@ export function CreditsPage() {
               or object shown, and lightbox credits link back to the source.
             </p>
             <p>
-              Last verified: {SITE.lastVerified}. This is a static, front-end exhibition with no
+              Last verified: 27 December 2026. This is a static, front-end 3D exhibition with no
               runtime database or server-side API.
             </p>
           </div>

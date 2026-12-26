@@ -1840,7 +1840,7 @@
 .photo-archive-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: clamp(4rem, 6.4vw, 6.5rem);
+  grid-auto-rows: clamp(5.5rem, 9vw, 9.25rem);
   gap: clamp(0.6rem, 1vw, 1rem);
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }

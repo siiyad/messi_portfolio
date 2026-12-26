@@ -11,7 +11,7 @@ export const SITE = {
     name: 'Siyad',
     url: 'https://siiyad.vercel.app/',
   },
-  lastVerified: '11 December 2026',
+  lastVerified: '27 December 2026',
 } as const;
 
 export const NAV_ITEMS = CHAPTER_LIST.map((chapter) => ({

@@ -20,7 +20,7 @@ interface PhotoArchiveProps {
  */
 const ARCHIVE_FOCAL: Record<string, string> = {
   'arg-portrait': 'center 8%',
-  'arg-ballon': 'center 55%',
+  'arg-ballon': 'center 26%',
   'arg-gala': 'center 8%',
   'psg-portrait': 'center 6%',
   'psg-full': 'center 4%',
@@ -53,12 +53,13 @@ export function PhotoArchive({ chapter, images }: PhotoArchiveProps) {
         scrollTrigger: { trigger: root, start: 'top 74%', once: true },
       });
       gsap.from('.photo-archive-tile', {
-        clipPath: 'inset(0 0 100% 0)',
-        y: 26,
-        duration: 0.95,
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.72,
         ease: 'power3.out',
-        stagger: 0.07,
-        scrollTrigger: { trigger: root, start: 'top 66%', once: true },
+        stagger: 0.06,
+        clearProps: 'transform,opacity,visibility',
+        scrollTrigger: { trigger: root, start: 'top 82%', once: true },
       });
       gsap.to('.photo-archive-tile img', {
         yPercent: -3,

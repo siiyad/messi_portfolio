@@ -99,13 +99,13 @@ export const VIDEOS: readonly VideoAsset[] = [
     },
   },
   {
-    id: 'bar-highlights',
-    chapter: 'barcelona',
+    id: 'arg-2026-highlights',
+    chapter: 'argentina',
     src: publicAsset('media/video-barcelona-highlights.mp4'),
     poster: publicAsset('media/poster-barcelona-highlights.webp'),
-    title: 'Barcelona in Motion',
+    title: 'Argentina, 2026 Away Kit',
     description:
-      'An archive montage of Barcelona attacks, finishes and celebrations in the No. 10 shirt.',
+      'Match action corrected to Argentina after frame-by-frame audit (dark navy 2026 away kit with World Cup 2026 training bibs and Argentina squadmates). Legacy filename preserved for SHA-256 audit continuity.',
     duration: 31.567,
     width: 540,
     height: 960,

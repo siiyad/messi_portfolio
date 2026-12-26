@@ -409,14 +409,14 @@ export const CHAPTERS: Record<ChapterId, Chapter> = {
     },
     feature: {
       kind: 'video',
-      videoId: 'bar-highlights',
-      label: 'The Barcelona Reel',
-      title: 'The game, as he saw it.',
+      videoId: 'bar-chelsea',
+      label: 'Camp Nou, 2012',
+      title: 'A European night from the stands.',
       body: [
-        'A montage of carries, finishes and celebrations in the Blaugrana shirt. No commentary, no music, no interruption — just the movement that made the era.',
-        'The clip is silent archive footage. The stories around it are in the timeline below.',
+        'Wide stadium-view archive footage from Barcelona v Chelsea in the 2012 UEFA Champions League semi-final at Camp Nou (CC BY 3.0, Marc Cluet).',
+        'Following our frame-by-frame media audit, a misassigned clip showing Argentina’s 2026 navy kit was moved back to the Argentina chapter so Barcelona holds only verified Barcelona footage.',
       ],
-      note: 'Silent footage · 0:32 · Original project archive',
+      note: 'Silent footage · 0:11 · CC BY 3.0 · Marc Cluet',
     },
     honours: {
       label: 'The Honours',

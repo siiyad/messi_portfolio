@@ -5,7 +5,6 @@ import { getVideo, getVideosByChapter } from '../data/media/videos';
 import { getChapter, getChapterByPath } from '../data/chapters';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../lib/usePageMeta';
-import { ChapterHero } from '../components/ChapterHero';
 import { ChapterIntro } from '../components/ChapterIntro';
 import { IconicMoment } from '../components/IconicMoment';
 import { MilestoneRail } from '../components/MilestoneRail';
@@ -86,9 +85,12 @@ export function ChapterPage({ id }: ChapterPageProps) {
   } as CSSProperties;
 
   return (
-    <div className="chapter" data-chapter={chapter.id} style={chapterStyle}>
-      <ChapterHero chapter={chapter} />
-
+    <div
+      id="chapter-narrative"
+      className="chapter"
+      data-chapter={chapter.id}
+      style={chapterStyle}
+    >
       {sequence.map((key) => {
         switch (key) {
           case 'intro':
