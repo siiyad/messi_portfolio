@@ -131,7 +131,14 @@ function SinglePortal({
       {/* Authentic club photograph inside the portal doorway */}
       <mesh position={[0, 0.32 + frameH / 2, 0.155]}>
         <planeGeometry args={[frameW - 0.06, frameH - 0.08]} />
-        <meshStandardMaterial map={texture} roughness={0.55} metalness={0.05} />
+        <meshStandardMaterial
+          map={texture}
+          emissiveMap={texture}
+          emissive="#ffffff"
+          emissiveIntensity={0.28}
+          roughness={0.5}
+          metalness={0.04}
+        />
       </mesh>
 
       {/* Custom GLSL energy-gate shimmer overlay */}

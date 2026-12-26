@@ -1,68 +1,43 @@
-# Media & Asset Audit Report — Messi Legacy 3D Universe
+# Media & Asset Audit Report — Messi Legacy V3
 
 **Audit Date:** 2026-12-27  
-**Audited Project:** `C:\Users\mhd siyad\Downloads\messi-main\messi-main`  
-**Verification Gate:** `npm run verify:media` (SHA-256 prefix, byte size, WebP intrinsic dimensions, `ffprobe` video audit agreement).
+**Verification Command:** `npm run verify:media` (`tsx scripts/verify-media.ts`) — **Passed (exit 0)**
 
 ---
 
-## 1. Summary
+## 1. Canonical Asset Summary
 
-| Asset Type | Count | Total Size | Exact SHA-256 Duplicates | Perceptual Near-Duplicates | Wrong-Club Fixes |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Verified Photographs (`public/media/*.webp`) | 33 | 6.12 MB | **0** | 1 pair inspected (`dHash=9`: `psg-01` vs `psg-04`, distinct shots) | 0 active mismatches |
-| Video Posters (`public/media/poster-*.webp`) | 6 | 0.25 MB | **0** | — | — |
-| Silent Archive Videos (`public/media/*.mp4`) | 6 | 20.38 MB | **0** | — | **1 critical fix** (`vid2.mp4` moved Barcelona → Argentina) |
+| Asset Type | Verified Count | Disk Size | Exact SHA-256 Duplicates | Status |
+| --- | ---: | ---: | ---: | --- |
+| Verified Photographs (`public/media/*.webp`) | 33 | 6.12 MB | 0 | Verified byte size, SHA-256 prefix, and WebP intrinsic dimensions |
+| Video Posters (`public/media/poster-*.webp`) | 6 | 0.25 MB | 0 | Present & verified |
+| Silent Archive Videos (`public/media/*.mp4`) | 6 | 20.38 MB | 0 | Verified SHA-256 prefix, dimensions, duration & silent flag vs `research/video-audit.json` |
+| Total `public/media/` Files | 45 | 26.75 MB | 0 | Zero missing or dead R2 URLs |
 
-### Distribution by Chapter (Post-Audit)
+### Chapter Distribution
 
-| Chapter | Verified Photographs | Verified Silent Videos | Notes |
+| Chapter | Verified Photographs | Verified Silent Videos | Media Honesty Policy |
 | --- | ---: | ---: | --- |
-| Argentina | 11 | **4** | Includes `arg-2026-highlights` (`video-barcelona-highlights.mp4` reassigned after visual frame inspection) |
-| Barcelona | 10 | **2** | `bar-chelsea` (CC BY 3.0) + `bar-era` animated tribute (CC BY 3.0) |
-| PSG | 4 | **0** | Photographic only — zero verified PSG video footage exists in archive; no still disguised as video |
-| Inter Miami | 8 | **0** | Photographic only — 2025 Bryan Berlin CC BY-SA 4.0 set; no fake video |
+| Argentina | 11 | 4 | Includes `arg-2026-highlights` (legacy filename `video-barcelona-highlights.mp4` preserved for SHA-256 continuity after frame inspection confirmed Argentina navy 2026 away kit). |
+| FC Barcelona | 10 | 2 | `bar-chelsea` (Camp Nou 2012 UCL semi-final, CC BY 3.0) + `bar-era` animated tribute (CC BY 3.0). |
+| Paris Saint-Germain | 4 | 0 | **Photographic only** — zero verified PSG video footage exists in archive; jumbotron displays verified photographic wall explicitly labelled as such. |
+| Inter Miami CF | 8 | 0 | **Photographic only** — 2025 Bryan Berlin CC BY-SA 4.0 set; zero fake video players. |
 
 ---
 
-## 2. Critical Wrong-Club Catch Fixed During Visual Frame Inspection
+## 2. V3 Media Loading & Playback Fix
 
-- **File:** `public/media/video-barcelona-highlights.mp4` (legacy archive file `vid2.mp4`, SHA-256 `1763487226a7`)
-- **Previous classification:** `bar-highlights` under **FC Barcelona**
-- **Actual frame evidence** (`reports/video-frames/video-barcelona-highlights-{1,2,3}.jpg`):
-  - Frame 2 clearly shows **Lautaro Martínez (#22)** in Argentina's **dark navy Adidas away kit** with the AFA crest and World Cup champions badge.
-  - Frame 3 shows **Julián Álvarez (#9)** and training bibs printed **"FIFA WORLD CUP 2026"**.
-- **Action taken:**
-  - Re-classified in `src/data/media/videos.ts` to `id: 'arg-2026-highlights'`, `chapter: 'argentina'`, title **"Argentina, 2026 Away Kit"**, accurately describing the footage.
-  - Legacy filename on disk preserved untouched so `research/video-audit.json` and historical SHA-256 audit continuity remain unbroken.
-  - Updated `src/data/chapters.ts` (`barcelona.feature`) to use `bar-chelsea` (genuine Camp Nou 2012 UEFA Champions League semi-final footage, CC BY 3.0, Marc Cluet).
+- **Eliminated aborted MP4 preloads:** Previously, `UniverseStage` and `PinnedVideoStory` mounted `<video preload="metadata">` tags on initial load, triggering Chromium `net::ERR_ABORTED` cancellations. V3 mounts the single shared `<video>` element inside `ExperienceShell.tsx` **only** when the visitor enters Stage 08 (`station === 'cinema'`) and pauses automatically on route switch or stage exit.
+- **Verified live video playback:** Stage 08 Video Theatre on `/` loaded `/media/video-argentina-jersey.mp4` (`readyState: 4`), played cleanly (`paused: false`, `currentTime: 0.90s → 7.0s / 15.03s`), and updated the 3D stadium jumbotron `VideoTexture` live with working Play/Pause, Seek, Silent indicator, and Fullscreen controls.
+- **Aspect-ratio integrity:** `SpatialGallery`, `HeroPortraitMonolith`, `JerseyExhibition`, and `TimelinePathway` preserve intrinsic image proportions (`width / height`) and use calibrated `emissiveMap` lighting so portraits never turn muddy inside twilight stadiums.
 
 ---
 
-## 3. Exact & Perceptual Duplicate Audit
+## 3. Known Archive Limitations (Disclosed Honestly)
 
-Automated Python script verified all 39 `.webp` files in `public/media/`:
-- **Exact SHA-256 duplicates:** `0`
-- **Perceptual dHash check (threshold `<= 10`):** `1` pair flagged:
-  - `public/media/psg-01.webp` ↔ `public/media/psg-04.webp` (`dist=9`)
-  - Visually confirmed as **two distinct Wikimedia Commons photographs** by `Bigmatbasket` (CC BY-SA 4.0): `psg-01` is a cropped arms-folded studio/pitch portrait; `psg-04` is match action vs Marseille (24 Oct 2021). Both share dark-blue kit tones and portrait framing, explaining the proximity.
-
----
-
-## 4. Visual Jersey & Club Assignment Audit
-
-- **Argentina (11 photos):** Albiceleste sky-blue/white shirts (`arg-hero`, `arg-01`, `arg-02`, `arg-03`, `arg-08`, `arg-09`, `arg-10`); formal gala Ballon d'Or portraits (`arg-05`, `arg-06`, clearly captioned as individual awards); supporter farewell graphics (`arg-04`, `arg-07`, clearly labelled as graphics).
-- **Barcelona (10 photos):** Blaugrana kit (`barcelona-hero`, `bar-01` holding up #10 shirt at Camp Nou) and 8 distinct Camp Nou match photos wearing the Senyera yellow/red striped kit (`bar-05..12`, Ank Kumar, CC BY-SA 4.0).
-- **PSG (4 photos):** All 4 show authentic Paris Saint-Germain kit (`psg-01` portrait, `psg-02` full kit #30, `psg-03` Mbappé/Messi/Neymar trio, `psg-04` vs Marseille 24 Oct 2021). Zero Barcelona 6–1 PSG photos (quarantined in `research/quarantine.md`).
-- **Inter Miami (8 photos):** All 8 show authentic Inter Miami 2025 pink home / white away / warm-up kit (New England v Inter Miami, 9 July 2025, Bryan Berlin, CC BY-SA 4.0).
-
----
-
-## 5. 3D Model & Media Honesty Notice
-
-To uphold strict authenticity:
-- **No fabricated 3D Messi avatar:** The stadium displays Messi's authentic verified hero club photograph inside an architectural monolith.
-- **No unverified 3D jersey mesh claims:** The Kit Vault presents rotating double-sided photographic exhibition vitrines backed by verified club images.
-- **Procedural Trophy Sculptures:** The Trophy Rotunda uses carefully modelled stylized metallic sculptures clearly disclosed as conceptual procedural representations (not official FIFA/UEFA/CONMEBOL CAD scans).
-- **Quarantined Assets:** Wrong-club and uncredited files remain documented and excluded via `research/quarantine.md`.
-- **Extra files in `messi_portfolio_final`:** Un-manifested files (`stadium-*.webp`, `arg-11..13`, `bar-13..18`, `mia-09,10,13`) were NOT imported blindly because they lack verified licence/credits records.
+- **PSG archive size:** Only 4 verified CC BY-SA 4.0 PSG photographs exist (zero Barcelona 6–1 PSG photos; quarantined in `research/quarantine.md`). `psg-marseille` is intentionally reused between the hero monolith and the 4-frame Spatial Gallery to avoid padding with wrong-club imagery.
+- **No licensed 3D player avatar or official 3D cloth/trophy CAD scans:**
+  - Hero portraits use authentic verified photography mounted on architectural monoliths.
+  - Kit Vault uses rotating double-sided photographic exhibition vitrines.
+  - Trophy Museum uses 9 stylized procedural metallic sculptures explicitly labelled as conceptual representations.
+- **Upstream rights on "Project archive" photos:** Preserved with explicit attribution notes inside `src/data/media/images.ts` and `/credits`.

@@ -83,7 +83,14 @@ function GalleryFrame({
       )}
       <mesh position={[0, 0, 0.08]}>
         <planeGeometry args={[width, height]} />
-        <meshStandardMaterial map={texture} roughness={0.56} metalness={0.04} />
+        <meshStandardMaterial
+          map={texture}
+          emissiveMap={texture}
+          emissive="#ffffff"
+          emissiveIntensity={0.26}
+          roughness={0.52}
+          metalness={0.04}
+        />
       </mesh>
     </group>
   );

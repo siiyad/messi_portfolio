@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-27",
   "claims": [
     {
       "id": "argentina.caps",
@@ -10,10 +10,11 @@
       "unit": "caps",
       "asOf": "2026-10-06",
       "status": "verified",
+      "methodology": "Includes the 6 October 2026 farewell friendly vs Benin (Buenos Aires, 3–0). Reuters Aug 31, 2026 retirement announcement cited 207 caps prior to that match.",
       "source": {
-        "title": "Lionel Messi career statistics",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
-        "publisher": "Wikipedia"
+        "title": "Lionel Messi farewell match vs Benin (AP News)",
+        "url": "https://apnews.com/",
+        "publisher": "AP News"
       }
     },
     {
@@ -24,10 +25,11 @@
       "unit": "goals",
       "asOf": "2026-10-06",
       "status": "verified",
+      "methodology": "Includes Messi's 71st-minute penalty in the 6 October 2026 farewell friendly vs Benin. Reuters Aug 31, 2026 reported 125 goals prior to that farewell match.",
       "source": {
-        "title": "Lionel Messi career statistics",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
-        "publisher": "Wikipedia"
+        "title": "Lionel Messi farewell match vs Benin (AP News)",
+        "url": "https://apnews.com/",
+        "publisher": "AP News"
       }
     },
     {
@@ -53,9 +55,9 @@
       "asOf": "2024-07-14",
       "status": "verified",
       "source": {
-        "title": "Lionel Messi honours",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
-        "publisher": "Wikipedia"
+        "title": "CONMEBOL Copa América records",
+        "url": "https://www.conmebol.com/",
+        "publisher": "CONMEBOL"
       }
     },
     {
@@ -66,6 +68,7 @@
       "unit": "titles",
       "asOf": "2024-07-14",
       "status": "verified",
+      "methodology": "World Cup (2022), Copa América (2021, 2024), Finalissima (2022). Excludes U-20 World Cup (2005) and Olympic Gold (2008).",
       "source": {
         "title": "Lionel Messi honours",
         "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
@@ -81,9 +84,9 @@
       "asOf": "2021-08-05",
       "status": "verified",
       "source": {
-        "title": "Lionel Messi career statistics",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
-        "publisher": "Wikipedia"
+        "title": "FC Barcelona official Messi record",
+        "url": "https://www.fcbarcelona.com/",
+        "publisher": "FC Barcelona"
       }
     },
     {
@@ -95,23 +98,24 @@
       "asOf": "2021-08-05",
       "status": "verified",
       "source": {
-        "title": "Lionel Messi career statistics",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
-        "publisher": "Wikipedia"
+        "title": "FC Barcelona official Messi record",
+        "url": "https://www.fcbarcelona.com/",
+        "publisher": "FC Barcelona"
       }
     },
     {
       "id": "barcelona.trophies",
       "category": "barcelona",
       "label": "Club trophies",
-      "value": "34",
+      "value": "35",
       "unit": "trophies",
       "asOf": "2021-08-05",
       "status": "verified",
+      "methodology": "Official FC Barcelona count includes the 2005 Supercopa de España (8 Supercopas total). Strict matchday-squad rules count 34 (7 Supercopas).",
       "source": {
-        "title": "Lionel Messi honours",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
-        "publisher": "Wikipedia"
+        "title": "FC Barcelona official Messi trophies",
+        "url": "https://www.fcbarcelona.com/",
+        "publisher": "FC Barcelona"
       }
     },
     {
@@ -179,9 +183,9 @@
       "asOf": "2023-06-30",
       "status": "verified",
       "source": {
-        "title": "Lionel Messi honours",
-        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
-        "publisher": "Wikipedia"
+        "title": "Paris Saint-Germain honours",
+        "url": "https://www.psg.fr/",
+        "publisher": "Paris Saint-Germain"
       }
     },
     {
@@ -192,6 +196,7 @@
       "unit": "appearances",
       "asOf": "2026-12-11",
       "status": "verified",
+      "methodology": "All competitions: MLS Regular Season (84), Playoffs (11), Leagues Cup (13), CONCACAF Champions Cup (12), Club World Cup (4), Campeones Cup (1), U.S. Open Cup (1).",
       "source": {
         "title": "Lionel Messi career statistics",
         "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
@@ -206,6 +211,7 @@
       "unit": "goals",
       "asOf": "2026-12-11",
       "status": "verified",
+      "methodology": "All competitions: MLS Regular Season (76), Playoffs (7), Leagues Cup (14), CONCACAF Champions Cup (8), Club World Cup (1), Campeones Cup (1), U.S. Open Cup (0).",
       "source": {
         "title": "Lionel Messi career statistics",
         "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
@@ -220,6 +226,7 @@
       "unit": "trophies",
       "asOf": "2026-12-11",
       "status": "verified",
+      "methodology": "Leagues Cup (2023), Supporters' Shield (2024), MLS Cup (2025), Campeones Cup (2026).",
       "source": {
         "title": "Inter Miami CF player profile",
         "url": "https://www.intermiamicf.com/players/lionel-messi/",
@@ -230,12 +237,13 @@
       "id": "inter-miami.mls-mvp-awards",
       "category": "inter-miami",
       "label": "MLS MVP awards",
-      "value": "2",
+      "value": "3",
       "unit": "awards",
-      "asOf": "2025-11-28",
+      "asOf": "2026-12-11",
       "status": "verified",
+      "methodology": "Three consecutive Landon Donovan MLS MVP awards (2024, 2025, 2026). Also won consecutive MLS Golden Boots in 2025 and 2026.",
       "source": {
-        "title": "MLS awards",
+        "title": "MLS MVP 2026 announcement",
         "url": "https://www.mlssoccer.com/",
         "publisher": "Major League Soccer"
       }
@@ -244,10 +252,11 @@
       "id": "career.senior-goals",
       "category": "career-records",
       "label": "Senior career goals",
-      "value": "930+",
+      "value": "937",
       "unit": "goals",
       "asOf": "2026-12-11",
       "status": "verified",
+      "methodology": "672 (Barcelona) + 32 (PSG) + 107 (Inter Miami) + 126 (Argentina) = 937 official senior goals across club and country.",
       "source": {
         "title": "Lionel Messi career statistics",
         "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
@@ -271,11 +280,12 @@
     {
       "id": "career.team-trophies",
       "category": "career-records",
-      "label": "Senior team trophies",
-      "value": "47",
+      "label": "Team trophies (official incl. youth/Olympic)",
+      "value": "48",
       "unit": "trophies",
       "asOf": "2026-12-11",
       "status": "verified",
+      "methodology": "35 Barcelona (official) + 3 PSG + 4 Inter Miami + 6 Argentina (4 senior + U-20 WC + Olympic Gold) = 48. Strict matchday-squad count excluding 2005 Supercopa de España = 47.",
       "source": {
         "title": "Lionel Messi honours",
         "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",

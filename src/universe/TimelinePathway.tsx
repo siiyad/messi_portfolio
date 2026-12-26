@@ -92,7 +92,14 @@ function TimelineArch({
       </mesh>
       <mesh position={[0, 1.95, 0.05]}>
         <planeGeometry args={[frameW, frameH]} />
-        <meshStandardMaterial map={photoTex} roughness={0.58} metalness={0.05} />
+        <meshStandardMaterial
+          map={photoTex}
+          emissiveMap={photoTex}
+          emissive="#ffffff"
+          emissiveIntensity={isActive ? 0.38 : 0.2}
+          roughness={0.54}
+          metalness={0.04}
+        />
       </mesh>
     </group>
   );

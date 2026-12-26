@@ -35,7 +35,7 @@ export interface PageMeta {
  */
 export function usePageMeta({ title, description, path, image }: PageMeta) {
   useEffect(() => {
-    const canonicalUrl = new URL(path, 'https://siiyad-messi.vercel.app').toString();
+    const canonicalUrl = new URL(path, 'https://messi-main.vercel.app').toString();
     document.title = title;
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', title);
@@ -48,10 +48,5 @@ export function usePageMeta({ title, description, path, image }: PageMeta) {
       setMeta('name', 'twitter:image', image);
     }
     setCanonical(canonicalUrl);
-
-    return () => {
-      setMeta('name', 'description', '');
-      setMeta('property', 'og:url', '');
-    };
   }, [title, description, path, image]);
 }

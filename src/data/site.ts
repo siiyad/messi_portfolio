@@ -1,12 +1,12 @@
 import { CHAPTER_LIST } from './chapters';
 
 export const SITE = {
-  name: 'Messi Legacy V2',
+  name: 'Messi Legacy V3',
   shortName: 'Messi Legacy',
-  tagline: 'A documentary exhibition in four chapters.',
+  tagline: 'An immersive 3D football universe in four chapters.',
   description:
-    'An editorial, interactive exhibition tracing Lionel Messi’s Argentina, Barcelona, Paris and Miami chapters through verified photographs, footage and career records.',
-  url: 'https://siiyad-messi.vercel.app/',
+    'A continuous 3D exhibition tracing Lionel Messi’s Argentina, Barcelona, Paris and Inter Miami worlds through verified photographs, silent archive footage and career records.',
+  url: 'https://messi-main.vercel.app/',
   creator: {
     name: 'Siyad',
     url: 'https://siiyad.vercel.app/',

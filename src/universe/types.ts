@@ -3,20 +3,66 @@ import type { ChapterId } from '../data/media/images';
 export type StationId =
   | 'stadium'
   | 'ball'
-  | 'portals'
-  | 'jerseys'
   | 'trophies'
-  | 'timeline'
+  | 'jerseys'
+  | 'cinema'
   | 'gallery'
-  | 'cinema';
+  | 'timeline'
+  | 'portals';
+
+export type StoryStageId =
+  | 'entrance'
+  | 'reveal'
+  | 'moment'
+  | 'career'
+  | 'ball'
+  | 'trophies'
+  | 'jerseys'
+  | 'cinema'
+  | 'gallery'
+  | 'timeline'
+  | 'portals';
 
 export type QualityTier = 'desktop' | 'tablet' | 'mobile' | 'fallback';
 
 export type QualityPreference = 'auto' | 'high' | 'balanced' | 'lite' | 'fallback';
 
+export type WebGLDiagnosticStatus =
+  | 'loading'
+  | 'active'
+  | 'low-performance'
+  | 'fallback'
+  | 'webgl-unavailable'
+  | 'error';
+
+export interface WebGLDiagnostics {
+  status: WebGLDiagnosticStatus;
+  reason: string;
+  tier: QualityTier;
+  webglVersion: string;
+  rendererName: string;
+  maxTextureSize: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  canvasMounted: boolean;
+  fpsEstimate: number;
+  cameraPosition: [number, number, number];
+  cameraTarget: [number, number, number];
+  activeChapter: ChapterId;
+  activeStage: StoryStageId;
+  activeStation: StationId;
+  contextLost: boolean;
+  errorMessage: string | null;
+  texturesReady: boolean;
+}
+
 export interface DeviceProfile {
   tier: QualityTier;
   webglSupported: boolean;
+  webglVersion: string;
+  rendererName: string;
+  maxTextureSize: number;
+  isSoftwareRenderer: boolean;
   dpr: [number, number];
   shadows: boolean;
   shadowMapSize: number;
@@ -89,6 +135,7 @@ export interface WorldConfig {
   pitchRoughness: number;
   wetPitch: boolean;
   camera: Record<StationId, CameraPreset>;
+  storyCameras: Record<'entrance' | 'reveal' | 'moment' | 'career', CameraPreset>;
 }
 
 export type TrophyCategory = 'international' | 'club' | 'individual';
@@ -96,8 +143,11 @@ export type TrophyCategory = 'international' | 'club' | 'individual';
 export type TrophySculptureKind =
   | 'world-cup'
   | 'copa-america'
+  | 'finalissima'
+  | 'olympic-gold'
   | 'champions-league'
   | 'la-liga'
+  | 'mls-cup'
   | 'ballon-dor'
   | 'golden-shoe';
 
@@ -153,4 +203,13 @@ export interface StationMeta {
   shortLabel: string;
   description: string;
   shortcut: string;
+}
+
+export interface StoryStageMeta {
+  id: StoryStageId;
+  index: string;
+  label: string;
+  shortLabel: string;
+  station: StationId;
+  description: string;
 }

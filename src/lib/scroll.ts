@@ -14,15 +14,19 @@ export function scrollToTop(immediate = true): void {
   window.scrollTo({ top: 0, left: 0, behavior: immediate ? 'auto' : 'smooth' });
 }
 
+export function scrollToElement(target: HTMLElement, offset = 0, immediate = false): void {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(target, { offset, immediate, force: true });
+    return;
+  }
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+  window.scrollTo({ top, behavior: immediate ? 'auto' : 'smooth' });
+}
+
 export function scrollToHash(hash: string): void {
   const id = hash.replace(/^#/, '');
   if (!id) return;
   const target = document.getElementById(id);
   if (!target) return;
-  if (lenisInstance) {
-    lenisInstance.scrollTo(target, { offset: -88, force: true });
-    return;
-  }
-  const top = target.getBoundingClientRect().top + window.scrollY - 88;
-  window.scrollTo({ top, behavior: 'smooth' });
+  scrollToElement(target, -88);
 }
