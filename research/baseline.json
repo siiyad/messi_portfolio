@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11",
+  "claims": [
+    {
+      "id": "argentina.caps",
+      "category": "argentina",
+      "label": "Senior caps",
+      "value": "208",
+      "unit": "caps",
+      "asOf": "2026-10-06",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "argentina.goals",
+      "category": "argentina",
+      "label": "Senior goals",
+      "value": "126",
+      "unit": "goals",
+      "asOf": "2026-10-06",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "argentina.world-cup-titles",
+      "category": "argentina",
+      "label": "World Cup titles",
+      "value": "1",
+      "unit": "titles",
+      "asOf": "2022-12-18",
+      "status": "verified",
+      "source": {
+        "title": "FIFA World Cup Qatar 2022",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/qatar2022",
+        "publisher": "FIFA"
+      }
+    },
+    {
+      "id": "argentina.copa-america-titles",
+      "category": "argentina",
+      "label": "Copa America titles",
+      "value": "2",
+      "unit": "titles",
+      "asOf": "2024-07-14",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi honours",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "argentina.senior-titles",
+      "category": "argentina",
+      "label": "Senior international titles",
+      "value": "4",
+      "unit": "titles",
+      "asOf": "2024-07-14",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi honours",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "barcelona.appearances",
+      "category": "barcelona",
+      "label": "Club appearances",
+      "value": "778",
+      "unit": "appearances",
+      "asOf": "2021-08-05",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "barcelona.goals",
+      "category": "barcelona",
+      "label": "Club goals",
+      "value": "672",
+      "unit": "goals",
+      "asOf": "2021-08-05",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "barcelona.trophies",
+      "category": "barcelona",
+      "label": "Club trophies",
+      "value": "34",
+      "unit": "trophies",
+      "asOf": "2021-08-05",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi honours",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "barcelona.champions-leagues",
+      "category": "barcelona",
+      "label": "Champions League titles",
+      "value": "4",
+      "unit": "titles",
+      "asOf": "2015-06-06",
+      "status": "verified",
+      "source": {
+        "title": "UEFA Champions League history",
+        "url": "https://www.uefa.com/uefachampionsleague/",
+        "publisher": "UEFA"
+      }
+    },
+    {
+      "id": "psg.appearances",
+      "category": "psg",
+      "label": "Club appearances",
+      "value": "75",
+      "unit": "appearances",
+      "asOf": "2023-06-30",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "psg.goals",
+      "category": "psg",
+      "label": "Club goals",
+      "value": "32",
+      "unit": "goals",
+      "asOf": "2023-06-30",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "psg.ligue-1-titles",
+      "category": "psg",
+      "label": "Ligue 1 titles",
+      "value": "2",
+      "unit": "titles",
+      "asOf": "2023-06-03",
+      "status": "verified",
+      "source": {
+        "title": "Ligue 1 honours",
+        "url": "https://www.ligue1.com/",
+        "publisher": "Ligue 1"
+      }
+    },
+    {
+      "id": "psg.trophies",
+      "category": "psg",
+      "label": "Club trophies",
+      "value": "3",
+      "unit": "trophies",
+      "asOf": "2023-06-30",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi honours",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "inter-miami.appearances",
+      "category": "inter-miami",
+      "label": "Club appearances",
+      "value": "126",
+      "unit": "appearances",
+      "asOf": "2026-12-11",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "inter-miami.goals",
+      "category": "inter-miami",
+      "label": "Club goals",
+      "value": "107",
+      "unit": "goals",
+      "asOf": "2026-12-11",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "inter-miami.trophies",
+      "category": "inter-miami",
+      "label": "Club trophies",
+      "value": "4",
+      "unit": "trophies",
+      "asOf": "2026-12-11",
+      "status": "verified",
+      "source": {
+        "title": "Inter Miami CF player profile",
+        "url": "https://www.intermiamicf.com/players/lionel-messi/",
+        "publisher": "Inter Miami CF"
+      }
+    },
+    {
+      "id": "inter-miami.mls-mvp-awards",
+      "category": "inter-miami",
+      "label": "MLS MVP awards",
+      "value": "2",
+      "unit": "awards",
+      "asOf": "2025-11-28",
+      "status": "verified",
+      "source": {
+        "title": "MLS awards",
+        "url": "https://www.mlssoccer.com/",
+        "publisher": "Major League Soccer"
+      }
+    },
+    {
+      "id": "career.senior-goals",
+      "category": "career-records",
+      "label": "Senior career goals",
+      "value": "930+",
+      "unit": "goals",
+      "asOf": "2026-12-11",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "career.assists",
+      "category": "career-records",
+      "label": "Senior career assists",
+      "value": "420+",
+      "unit": "assists",
+      "asOf": "2026-12-11",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi career statistics",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Career_statistics",
+        "publisher": "Wikipedia"
+      }
+    },
+    {
+      "id": "career.team-trophies",
+      "category": "career-records",
+      "label": "Senior team trophies",
+      "value": "47",
+      "unit": "trophies",
+      "asOf": "2026-12-11",
+      "status": "verified",
+      "source": {
+        "title": "Lionel Messi honours",
+        "url": "https://en.wikipedia.org/wiki/Lionel_Messi#Honours",
+        "publisher": "Wikipedia"
+      }
+    }
+  ]
+}

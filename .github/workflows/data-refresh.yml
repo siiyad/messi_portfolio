@@ -1,0 +1,107 @@
+name: Messi research refresh
+
+on:
+  schedule:
+    # Every Monday at 02:00 UTC. No-op when the baseline is current.
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'Category to research'
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - argentina
+          - barcelona
+          - psg
+          - inter-miami
+          - career-records
+          - football-news
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: messi-research-refresh
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-2.5-flash
+      RESEARCH_CATEGORY: ${{ inputs.category || 'all' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Research Messi facts (CLI only)
+        run: npm run research:messi -- --category="$RESEARCH_CATEGORY"
+
+      - name: Detect accepted changes
+        id: diff
+        run: |
+          if git diff --quiet -- research/baseline.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Baseline is current; no pull request will be opened."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- research/baseline.json
+          fi
+
+      - name: Upload review proposal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: messi-research-proposal
+          path: |
+            research/pending.json
+            research/pending.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Publish proposal branch
+        if: steps.diff.outputs.changed == 'true'
+        id: publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="research/messi-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git add research/baseline.json
+          git commit -m "research: propose Messi fact updates"
+          git push origin "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Open pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --title "research: Messi fact review — $(date -u +%Y-%m-%d)" \
+            --body-file research/pending.md \
+            --base "${{ github.event.repository.default_branch }}" \
+            --head "${{ steps.publish.outputs.branch }}"
+
+      - name: Report unverified proposals
+        if: steps.diff.outputs.changed != 'true'
+        run: |
+          if grep -Eq '\| (conflict|review|missing) \|' research/pending.md; then
+            echo "::warning::Research returned unverified or missing claims. See the uploaded proposal artifact."
+          fi

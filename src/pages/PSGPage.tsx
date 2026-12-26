@@ -1,10 +1,5 @@
-import React from 'react';
-import { ClubPageBase } from './ClubPageBase';
+import { ChapterPage } from './ChapterPage';
 
-export const PSGPage: React.FC = () => {
-  return (
-    <ClubPageBase clubId="psg">
-      {/* PSG-specific additional content can go here */}
-    </ClubPageBase>
-  );
-};
+export function PSGPage() {
+  return <ChapterPage id="psg" />;
+}

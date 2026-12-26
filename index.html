@@ -3,25 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lionel Messi — The Legacy</title>
-    <meta name="description" content="An immersive interactive journey through Lionel Messi's complete football legacy. Explore his Argentina, Barcelona, PSG, and Inter Miami careers with cinematic 3D presentations, verified achievements, and historical statistics." />
-    <meta property="og:title" content="Lionel Messi — The Legacy" />
-    <meta property="og:description" content="Experience the complete football journey of Lionel Andrés Messi. From Rosario to World Cup glory." />
+    <title>Messi Legacy V2 — A documentary exhibition in four chapters</title>
+    <meta
+      name="description"
+      content="An editorial, interactive exhibition tracing Lionel Messi's Argentina, Barcelona, Paris and Miami chapters through verified photographs, archive footage and career records."
+    />
+    <meta name="author" content="Siyad" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#16130f" />
+    <link rel="canonical" href="https://siiyad-messi.vercel.app/" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/hero_portrait.webp" />
+    <meta property="og:site_name" content="Messi Legacy V2" />
+    <meta property="og:title" content="Messi Legacy V2 — A documentary exhibition in four chapters" />
+    <meta
+      property="og:description"
+      content="Argentina, Barcelona, Paris and Miami: the Messi story told through verified photographs, silent archive footage and the record book."
+    />
+    <meta property="og:url" content="https://siiyad-messi.vercel.app/" />
+    <meta property="og:image" content="https://siiyad-messi.vercel.app/media/arg-08.webp" />
+    <meta
+      property="og:image:alt"
+      content="Argentina supporters and Lionel Messi at the 2022 World Cup in Qatar."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lionel Messi — The Legacy" />
-    <meta name="twitter:description" content="An immersive interactive journey through Lionel Messi's complete football legacy." />
-    <meta name="twitter:image" content="/images/hero_portrait.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/webp" href="/images/goat_emblem.webp" />
-    <link rel="apple-touch-icon" href="/images/goat_emblem.webp" />
+    <meta name="twitter:title" content="Messi Legacy V2 — A documentary exhibition in four chapters" />
+    <meta
+      name="twitter:description"
+      content="Argentina, Barcelona, Paris and Miami: the Messi story told through verified photographs, silent archive footage and the record book."
+    />
+    <meta name="twitter:image" content="https://siiyad-messi.vercel.app/media/arg-08.webp" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/instrument-serif-regular-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/instrument-serif-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/dm-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
-  <body class="bg-[#ffffff] text-neutral-900 overflow-x-hidden selection:bg-neutral-900 selection:text-sky-200">
+  <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        Messi Legacy V2 is an interactive exhibition. Please enable JavaScript to view it.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

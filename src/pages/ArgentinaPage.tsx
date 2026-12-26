@@ -1,10 +1,5 @@
-import React from 'react';
-import { ClubPageBase } from './ClubPageBase';
+import { ChapterPage } from './ChapterPage';
 
-export const ArgentinaPage: React.FC = () => {
-  return (
-    <ClubPageBase clubId="argentina">
-      {/* Argentina-specific additional content can go here */}
-    </ClubPageBase>
-  );
-};
+export function ArgentinaPage() {
+  return <ChapterPage id="argentina" />;
+}
