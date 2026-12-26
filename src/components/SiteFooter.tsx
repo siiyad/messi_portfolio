@@ -12,8 +12,8 @@ export function SiteFooter() {
               <span>An exhibition in four chapters</span>
             </p>
             <p className="footer-tagline">
-              A documentary-grade study of a career told through verified photographs, archive
-              footage and the record book. No invented statistics, no substituted players.
+              An immersive 3D exhibition built from verified photographs, silent archive footage
+              and reconciled career records. No invented statistics, no substituted players.
             </p>
           </div>
 

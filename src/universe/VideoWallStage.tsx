@@ -57,7 +57,14 @@ function PhotoWallFallback({
         return (
           <mesh key={photo.id} position={[x, 0, 0]}>
             <planeGeometry args={[w, h]} />
-            <meshStandardMaterial map={textures[idx]} roughness={0.55} metalness={0.05} />
+            <meshStandardMaterial
+              map={textures[idx]}
+              emissiveMap={textures[idx]}
+              emissive="#ffffff"
+              emissiveIntensity={0.26}
+              roughness={0.5}
+              metalness={0.04}
+            />
           </mesh>
         );
       })}

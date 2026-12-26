@@ -1,56 +1,58 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SiteNav } from './components/SiteNav';
 import { SiteFooter } from './components/SiteFooter';
-import { PageTransition } from './components/PageTransition';
-import { getChapterByPath } from './data/chapters';
+import { getChapter, getChapterByPath } from './data/chapters';
+import { getImage } from './data/media/images';
+import { SITE } from './data/site';
+import { scrollToTop } from './lib/scroll';
+import { usePageMeta } from './lib/usePageMeta';
 import { useSmoothScroll } from './lib/useSmoothScroll';
+import { UniverseProvider } from './universe/UniverseContext';
 
-const UniverseStage = lazy(() =>
-  import('./universe/UniverseStage').then((module) => ({ default: module.UniverseStage }))
+const ExperienceShell = lazy(() =>
+  import('./universe/ExperienceShell').then((module) => ({ default: module.ExperienceShell }))
 );
 
-const ArgentinaPage = lazy(() =>
-  import('./pages/ArgentinaPage').then((module) => ({ default: module.ArgentinaPage }))
-);
-const BarcelonaPage = lazy(() =>
-  import('./pages/BarcelonaPage').then((module) => ({ default: module.BarcelonaPage }))
-);
-const PSGPage = lazy(() =>
-  import('./pages/PSGPage').then((module) => ({ default: module.PSGPage }))
-);
-const InterMiamiPage = lazy(() =>
-  import('./pages/InterMiamiPage').then((module) => ({ default: module.InterMiamiPage }))
-);
 const CreditsPage = lazy(() =>
   import('./pages/CreditsPage').then((module) => ({ default: module.CreditsPage }))
 );
 
-function PageLoader() {
-  return (
-    <div className="page-loader" role="status" aria-label="Loading chapter">
-      <span aria-hidden="true" />
-    </div>
-  );
+function ChapterMetaSync() {
+  const location = useLocation();
+  const chapter = getChapterByPath(location.pathname);
+  const heroImage = getImage(chapter.hero.imageId);
+  const onCredits = location.pathname.startsWith('/credits');
+
+  usePageMeta({
+    title: onCredits ? 'Credits & sources — Messi Legacy V3' : chapter.metaTitle,
+    description: onCredits
+      ? 'Provenance, licences, sources and editorial method for Messi Legacy V3.'
+      : chapter.metaDescription,
+    path: onCredits ? '/credits' : chapter.route,
+    image: heroImage ? new URL(heroImage.src, SITE.url).toString() : undefined,
+  });
+
+  useEffect(() => {
+    scrollToTop(true);
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 380);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [location.pathname]);
+
+  return null;
 }
 
-function AppRoutes() {
-  const location = useLocation();
-
+function PageLoader() {
   return (
-    <PageTransition>
-      <Suspense fallback={<PageLoader />}>
-        <Routes location={location}>
-          <Route path="/" element={<ArgentinaPage />} />
-          <Route path="/argentina" element={<ArgentinaPage />} />
-          <Route path="/barcelona" element={<BarcelonaPage />} />
-          <Route path="/psg" element={<PSGPage />} />
-          <Route path="/inter-miami" element={<InterMiamiPage />} />
-          <Route path="/credits" element={<CreditsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Suspense>
-    </PageTransition>
+    <div className="universe-boot-loader" role="status" aria-label="Preparing 3D stadium world">
+      <span className="universe-badge-dot" aria-hidden="true" />
+      <span>Entering the stadium…</span>
+    </div>
   );
 }
 
@@ -59,39 +61,44 @@ function Shell() {
   const location = useLocation();
   const onCredits = location.pathname.startsWith('/credits');
   const activeChapter = getChapterByPath(location.pathname).id;
+  // Ensure chapter record is resolved cleanly for meta & accessibility
+  getChapter(activeChapter);
 
   return (
-    <>
+    <UniverseProvider chapter={activeChapter}>
+      <ChapterMetaSync />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <SiteNav />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="universe-main">
         {!onCredits && (
-          <Suspense
-            fallback={
-              <section className="universe-stage universe-stage--fallback" aria-label="Loading 3D stadium">
-                <div className="universe-fallback-inner container">
-                  <p className="universe-kicker">Preparing 3D arena…</p>
-                </div>
-              </section>
-            }
-          >
-            <UniverseStage chapter={activeChapter} />
+          <Suspense fallback={<PageLoader />}>
+            <ExperienceShell />
           </Suspense>
         )}
-        <AppRoutes />
+        <Routes>
+          <Route path="/" element={null} />
+          <Route path="/argentina" element={null} />
+          <Route path="/barcelona" element={null} />
+          <Route path="/psg" element={null} />
+          <Route path="/inter-miami" element={null} />
+          <Route
+            path="/credits"
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <CreditsPage />
+              </Suspense>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
       <SiteFooter />
-    </>
+    </UniverseProvider>
   );
 }
 
-/**
- * Keep routing inside the deploy base. On Vercel this is "/"; the GitHub
- * Pages workflow builds with BASE_PATH=/messi_portfolio/, so React Router
- * needs the same prefix or every link would escape the project site.
- */
 const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
 export default function App() {

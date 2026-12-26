@@ -44,6 +44,28 @@ export default defineConfig(() => {
         '@': fileURLToPath(new URL('./', import.meta.url)),
       },
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-three',
+                test: /node_modules[\\/]three[\\/]/,
+              },
+              {
+                name: 'vendor-r3f',
+                test: /node_modules[\\/]@react-three[\\/]/,
+              },
+              {
+                name: 'vendor-motion',
+                test: /node_modules[\\/](gsap|lenis)[\\/]/,
+              },
+            ],
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

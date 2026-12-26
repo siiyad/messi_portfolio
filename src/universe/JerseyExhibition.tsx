@@ -14,10 +14,6 @@ interface JerseyExhibitionProps {
   onSelect: (exhibit: JerseyExhibit, pos: [number, number, number]) => void;
 }
 
-/**
- * Museum Kit Vault displaying verified club photography on sculpted double-sided
- * vitrines (front + back views). Never pretends to be an unverified 3D garment scan.
- */
 function applyCoverFit(
   tex: THREE.Texture,
   imgW: number,
@@ -58,17 +54,14 @@ function JerseyVitrine({
 }) {
   const frontAsset = getImage(exhibit.primaryImageId);
   const backAsset = getImage(exhibit.secondaryImageId);
-  const [rawFrontTex, rawBackTex] = useTexture([
-    frontAsset?.src ?? '',
-    backAsset?.src ?? '',
-  ]);
+  const [rawFrontTex, rawBackTex] = useTexture([frontAsset?.src ?? '', backAsset?.src ?? '']);
   const frontTex = useMemo(() => rawFrontTex.clone(), [rawFrontTex]);
   const backTex = useMemo(() => rawBackTex.clone(), [rawBackTex]);
   const bladeRef = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
 
-  const frameH = 4.5;
-  const frameW = 2.9;
+  const frameH = 4.6;
+  const frameW = 2.95;
 
   useEffect(() => {
     frontTex.colorSpace = THREE.SRGBColorSpace;
@@ -92,7 +85,7 @@ function JerseyVitrine({
     const dt = Math.min(delta, 0.05);
     const targetRotY =
       (selected && flipped ? Math.PI : 0) +
-      (reducedMotion || selected ? 0 : Math.sin(state.clock.elapsedTime * 0.4 + position[0]) * 0.08);
+      (reducedMotion || selected ? 0 : Math.sin(state.clock.elapsedTime * 0.42 + position[0]) * 0.09);
     bladeRef.current.rotation.y += (targetRotY - bladeRef.current.rotation.y) * Math.min(1, dt * 5.2);
   });
 
@@ -113,60 +106,57 @@ function JerseyVitrine({
         onSelect();
       }}
     >
-      {/* Plinth pedestal */}
       <mesh position={[0, 0.25, 0]} receiveShadow castShadow>
-        <boxGeometry args={[3.4, 0.5, 1.5]} />
-        <meshStandardMaterial color="#11141b" roughness={0.36} metalness={0.5} />
+        <boxGeometry args={[3.45, 0.5, 1.5]} />
+        <meshStandardMaterial color="#11141b" roughness={0.34} metalness={0.5} />
       </mesh>
       <mesh position={[0, 0.51, 0.72]}>
-        <boxGeometry args={[3.2, 0.05, 0.06]} />
+        <boxGeometry args={[3.25, 0.055, 0.06]} />
         <meshStandardMaterial
           color={exhibit.colors[0]}
           emissive={exhibit.colors[0]}
-          emissiveIntensity={selected || hovered ? 2.2 : 0.9}
+          emissiveIntensity={selected || hovered ? 2.2 : 0.95}
           toneMapped={false}
         />
       </mesh>
 
-      {/* Rotating double-sided photographic kit vitrine */}
       <group ref={bladeRef} position={[0, 0.52 + frameH / 2, 0]}>
         <mesh castShadow>
           <boxGeometry args={[frameW + 0.16, frameH + 0.16, 0.16]} />
-          <meshStandardMaterial
-            color={selected ? '#262b38' : '#181c26'}
-            metalness={0.78}
-            roughness={0.28}
-          />
+          <meshStandardMaterial color={selected ? '#262b38' : '#181c26'} metalness={0.78} roughness={0.28} />
         </mesh>
 
-        {/* Front face (verified primary photograph) */}
+        {/* Crisp luminous photographic kit faces */}
         <mesh position={[0, 0, 0.09]}>
           <planeGeometry args={[frameW, frameH]} />
-          <meshStandardMaterial map={frontTex} roughness={0.52} metalness={0.05} />
+          <meshStandardMaterial
+            map={frontTex}
+            emissiveMap={frontTex}
+            emissive="#ffffff"
+            emissiveIntensity={0.24}
+            roughness={0.5}
+            metalness={0.04}
+          />
         </mesh>
-
-        {/* Back face (verified secondary / back-number photograph) */}
         <mesh position={[0, 0, -0.09]} rotation={[0, Math.PI, 0]}>
           <planeGeometry args={[frameW, frameH]} />
-          <meshStandardMaterial map={backTex} roughness={0.52} metalness={0.05} />
+          <meshStandardMaterial
+            map={backTex}
+            emissiveMap={backTex}
+            emissive="#ffffff"
+            emissiveIntensity={0.24}
+            roughness={0.5}
+            metalness={0.04}
+          />
         </mesh>
 
-        {/* Subtle club stripe trim on sides */}
         <mesh position={[-frameW / 2 - 0.085, 0, 0]}>
-          <boxGeometry args={[0.03, frameH + 0.14, 0.18]} />
-          <meshStandardMaterial
-            color={exhibit.colors[2]}
-            emissive={exhibit.colors[0]}
-            emissiveIntensity={selected || hovered ? 0.9 : 0.25}
-          />
+          <boxGeometry args={[0.035, frameH + 0.14, 0.18]} />
+          <meshStandardMaterial color={exhibit.colors[2]} emissive={exhibit.colors[0]} emissiveIntensity={selected || hovered ? 1.1 : 0.3} />
         </mesh>
         <mesh position={[frameW / 2 + 0.085, 0, 0]}>
-          <boxGeometry args={[0.03, frameH + 0.14, 0.18]} />
-          <meshStandardMaterial
-            color={exhibit.colors[2]}
-            emissive={exhibit.colors[0]}
-            emissiveIntensity={selected || hovered ? 0.9 : 0.25}
-          />
+          <boxGeometry args={[0.035, frameH + 0.14, 0.18]} />
+          <meshStandardMaterial color={exhibit.colors[2]} emissive={exhibit.colors[0]} emissiveIntensity={selected || hovered ? 1.1 : 0.3} />
         </mesh>
       </group>
     </group>
@@ -183,10 +173,10 @@ export function JerseyExhibition({
   useEffect(() => () => floorTex.dispose(), [floorTex]);
 
   const positions: Array<[number, number, number]> = [
-    [-5.7, 0, -1.2],
-    [-1.9, 0, -2.1],
-    [1.9, 0, -2.1],
-    [5.7, 0, -1.2],
+    [-5.8, 0, -1.2],
+    [-1.95, 0, -2.1],
+    [1.95, 0, -2.1],
+    [5.8, 0, -1.2],
   ];
 
   return (

@@ -6,9 +6,9 @@ import { usePageMeta } from '../lib/usePageMeta';
 
 export function CreditsPage() {
   usePageMeta({
-    title: 'Credits & sources — Messi Legacy V2',
+    title: 'Credits & sources — Messi Legacy V3',
     description:
-      'Provenance, licences, sources and editorial method for Messi Legacy V2, an independent documentary exhibition.',
+      'Provenance, licences, sources and editorial method for Messi Legacy V3, an independent 3D documentary exhibition.',
     path: '/credits',
   });
 
@@ -18,9 +18,9 @@ export function CreditsPage() {
         <span className="eyebrow">Reference · Colophon</span>
         <h1>Credits &amp; sources.</h1>
         <p className="credits-intro">
-          Messi Legacy V2 is an independent, front-end-only exhibition. It uses verified
-          photographs, silent archive footage and a small set of published career records. Where
-          provenance is incomplete, the limitation is stated rather than hidden.
+          Messi Legacy V3 is an independent, front-end-only 3D exhibition. It uses verified
+          photographs, silent archive footage and reconciled published career records. Where
+          provenance or licensed footage is unavailable, the limitation is stated explicitly.
         </p>
 
         <section className="credits-section" id="licences" aria-labelledby="licences-title">
@@ -94,10 +94,12 @@ export function CreditsPage() {
           <h2 id="method-title">Editorial method</h2>
           <div className="credits-prose">
             <p>
-              Career facts were checked against the published record and official competition
-              sources in December 2026. The Argentina chapter closes with the 2026 World Cup final,
-              the national retirement announced on 31 August 2026, and the farewell friendly
-              against Benin in Buenos Aires on 6 October 2026.
+              Career facts were reconciled against official competition sources and press archives
+              on 27 December 2026: Argentina concluded on 6 October 2026 vs Benin with 208 caps and
+              126 goals (Reuters’ 31 August announcement reported 207 caps and 125 goals prior to
+              that farewell match); FC Barcelona honours count 35 official trophies (34 excluding
+              the 2005 Supercopa de España squad title); Inter Miami includes the 2026 Campeones Cup,
+              2026 MLS Golden Boot and third consecutive MLS MVP (2024–2026).
             </p>
             <p>
               The archive deliberately does not invent imagery. Where the record has no verified

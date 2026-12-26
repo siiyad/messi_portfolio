@@ -2,10 +2,10 @@ import type { ChapterId } from '../data/media/images';
 import type { JerseyExhibit, TimelineStop, TrophyExhibit } from './types';
 
 /**
- * Curated 3D trophy exhibition.
- * Sculptures are stylized procedural representations — NEVER claimed as
- * official FIFA/UEFA/CONMEBOL licensed CAD models.
- * Awards are strictly separated into International, Club and Individual.
+ * Curated 3D trophy exhibition — 9 stylized procedural metallic sculptures
+ * organized into International (4), Club (3) and Individual (2).
+ * Explicitly disclosed as conceptual procedural representations — NOT official
+ * FIFA/UEFA/CONMEBOL/MLS licensed CAD scans.
  */
 export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
   {
@@ -24,8 +24,8 @@ export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
     metalAccent: '#256b4d',
     metalness: 0.92,
     roughness: 0.22,
-    angle: -0.95,
-    radius: 5.8,
+    angle: -1.16,
+    radius: 7.4,
   },
   {
     id: 'copa-america',
@@ -43,8 +43,46 @@ export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
     metalAccent: '#6b4d32',
     metalness: 0.94,
     roughness: 0.18,
-    angle: -0.57,
-    radius: 5.8,
+    angle: -0.87,
+    radius: 7.4,
+  },
+  {
+    id: 'finalissima',
+    kind: 'finalissima',
+    name: 'Finalissima',
+    category: 'international',
+    chapter: 'argentina',
+    countLabel: '×1',
+    years: '2022',
+    competition: 'CONMEBOL–UEFA Cup of Champions · Wembley',
+    summary:
+      'Player of the Match in Argentina’s 3–0 victory over European champions Italy at Wembley Stadium (1 June 2022).',
+    verifiedSource: 'https://www.uefa.com/',
+    metalColor: '#e0e6ec',
+    metalAccent: '#3f7fae',
+    metalness: 0.94,
+    roughness: 0.19,
+    angle: -0.58,
+    radius: 7.4,
+  },
+  {
+    id: 'olympic-gold',
+    kind: 'olympic-gold',
+    name: 'Olympic Gold',
+    category: 'international',
+    chapter: 'argentina',
+    countLabel: '×1',
+    years: '2008',
+    competition: 'Beijing Olympic Games · U-23',
+    summary:
+      'Won Olympic football gold with Argentina in Beijing (23 August 2008), assisting Ángel Di María’s winner in the final against Nigeria.',
+    verifiedSource: 'https://www.olympics.com/',
+    metalColor: '#e2bd56',
+    metalAccent: '#75b3d7',
+    metalness: 0.95,
+    roughness: 0.2,
+    angle: -0.29,
+    radius: 7.4,
   },
   {
     id: 'champions-league',
@@ -62,8 +100,8 @@ export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
     metalAccent: '#8e96a1',
     metalness: 0.95,
     roughness: 0.16,
-    angle: -0.19,
-    radius: 5.8,
+    angle: 0.0,
+    radius: 7.4,
   },
   {
     id: 'la-liga',
@@ -75,14 +113,33 @@ export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
     years: '2004–05 to 2018–19',
     competition: 'Spanish First Division · FC Barcelona',
     summary:
-      'Ten Spanish league championships over seventeen first-team seasons, including the record-setting 474 career La Liga goals.',
+      'Ten Spanish league championships over seventeen first-team seasons, including an all-time record 474 La Liga goals.',
     verifiedSource: 'https://www.fcbarcelona.com/',
     metalColor: '#cbd2d9',
     metalAccent: '#14418a',
     metalness: 0.92,
     roughness: 0.2,
-    angle: 0.19,
-    radius: 5.8,
+    angle: 0.29,
+    radius: 7.4,
+  },
+  {
+    id: 'mls-cup',
+    kind: 'mls-cup',
+    name: 'MLS Cup',
+    category: 'club',
+    chapter: 'inter-miami',
+    countLabel: '×1',
+    years: '2025',
+    competition: 'Major League Soccer · Inter Miami CF',
+    summary:
+      'Two assists and MLS Cup MVP honours in Inter Miami’s 3–1 final triumph over Vancouver Whitecaps (6 Dec 2025).',
+    verifiedSource: 'https://www.mlssoccer.com/',
+    metalColor: '#d8dee6',
+    metalAccent: '#e56c96',
+    metalness: 0.94,
+    roughness: 0.19,
+    angle: 0.58,
+    radius: 7.4,
   },
   {
     id: 'ballon-dor',
@@ -94,14 +151,14 @@ export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
     years: '2009–2012 · 2015 · 2019 · 2021 · 2023',
     competition: 'France Football · Individual Honour',
     summary:
-      'All-time record eight Ballons d’Or spanning three clubs (Barcelona, PSG, Inter Miami) and an international world title.',
+      'All-time record eight Ballons d’Or spanning three clubs (Barcelona, PSG, Inter Miami) and a World Cup triumph.',
     verifiedSource: 'https://www.francefootball.fr/',
     metalColor: '#e2ba52',
     metalAccent: '#524938',
     metalness: 0.94,
     roughness: 0.2,
-    angle: 0.57,
-    radius: 5.8,
+    angle: 0.87,
+    radius: 7.4,
   },
   {
     id: 'golden-shoe',
@@ -113,14 +170,14 @@ export const TROPHY_EXHIBITS: readonly TrophyExhibit[] = [
     years: '2010 · 2012 · 2013 · 2017 · 2018 · 2019',
     competition: 'ESM · Europe’s Top League Scorer',
     summary:
-      'Record six European Golden Shoes, highlighted by 50 La Liga goals in the 2011–12 campaign (91 across the calendar year 2012).',
+      'Record six European Golden Shoes, highlighted by 50 La Liga goals in 2011–12 (91 official goals in calendar year 2012).',
     verifiedSource: 'https://en.wikipedia.org/wiki/European_Golden_Shoe',
     metalColor: '#dca941',
     metalAccent: '#232328',
     metalness: 0.95,
     roughness: 0.18,
-    angle: 0.95,
-    radius: 5.8,
+    angle: 1.16,
+    radius: 7.4,
   },
 ];
 
@@ -141,7 +198,7 @@ export const JERSEY_EXHIBITS: readonly JerseyExhibit[] = [
     secondaryCaption: 'Matchday raised-arms framing — sky blue and white stripes.',
     colors: ['#75b3d7', '#f6f3ed', '#d6a64c'],
     presentationNote:
-      'Photographic exhibition vitrine — real verified imagery mounted on a sculpted museum blade (not claimed as an official 3D cloth scan).',
+      'Photographic exhibition vitrine — verified imagery mounted on a rotating display blade (not an official 3D cloth scan).',
     verifiedSource: 'https://www.afa.com.ar/',
   },
   {
@@ -171,7 +228,7 @@ export const JERSEY_EXHIBITS: readonly JerseyExhibit[] = [
     secondaryCaption: 'Full kit stance on the pitch, Bigmatbasket CC BY-SA 4.0.',
     colors: ['#162850', '#c82038', '#f2f5fa'],
     presentationNote:
-      'Photographic exhibition vitrine displaying verified Wikimedia Commons PSG photography (no wrong-club Barcelona photos).',
+      'Photographic exhibition vitrine displaying verified Wikimedia Commons PSG photography (zero wrong-club photos).',
     verifiedSource: 'https://commons.wikimedia.org/wiki/File:Lionel_Messi_PSG_(cropped).jpg',
   },
   {
@@ -193,7 +250,7 @@ export const JERSEY_EXHIBITS: readonly JerseyExhibit[] = [
 
 /**
  * 10 curated chronological stops across Messi’s career.
- * Every stop uses a DISTINCT verified imageId — zero recycled photos across stops!
+ * Every stop uses a DISTINCT verified imageId — zero recycled photos across stops.
  */
 export const TIMELINE_STOPS: readonly TimelineStop[] = [
   {
@@ -300,26 +357,27 @@ export const TIMELINE_STOPS: readonly TimelineStop[] = [
     chapter: 'inter-miami',
     category: 'trophy',
     summary:
-      'Wins the 2025 MLS Golden Boot, leads Miami to a 3–1 MLS Cup victory, and becomes the first consecutive MLS MVP.',
+      '2025 MLS Golden Boot (29G, 19A), 3–1 MLS Cup win, and consecutive MLS MVP honours.',
     imageId: 'mia-wave',
     statHighlight: '29G · 19A (2025)',
   },
   {
     id: 'tl-2026',
     year: '2026',
-    title: 'Buenos Aires Farewell & Nu Stadium',
+    title: 'Buenos Aires Farewell & 3rd MVP',
     location: 'Buenos Aires / Miami',
     chapter: 'argentina',
     category: 'farewell',
     summary:
-      'Reaches the 2026 World Cup final, bids farewell to Argentina in October (208 caps, 126 goals), and continues in MLS at Nu Stadium.',
+      'Final Argentina appearance vs Benin on 6 Oct 2026 (208 caps, 126 goals) plus a historic third consecutive MLS MVP (26G, 17A) and Campeones Cup.',
     imageId: 'arg-mexico',
     statHighlight: '208 caps · 126 goals',
   },
 ];
 
 /**
- * Spatial Photo Gallery image lists — strictly unique per chapter (no hero duplication).
+ * Spatial Photo Gallery image lists — strictly unique per chapter where archive allows.
+ * PSG holds 4 verified CC BY-SA 4.0 frames; never padded with wrong-club images.
  */
 export const SPATIAL_GALLERY_IDS: Record<ChapterId, string[]> = {
   argentina: [
@@ -339,7 +397,6 @@ export const SPATIAL_GALLERY_IDS: Record<ChapterId, string[]> = {
     'bar-camp-nou-6',
     'bar-camp-nou-8',
   ],
-  // PSG has 4 verified CC BY-SA 4.0 images in the archive; never pad with wrong-club photos.
   psg: ['psg-portrait', 'psg-full', 'psg-trio', 'psg-marseille'],
   'inter-miami': [
     'mia-pre',
@@ -361,7 +418,7 @@ export const EXTRA_HONOURS_BREAKDOWN = {
     'FIFA World Youth Championship ×1 (2005)',
   ],
   club: [
-    'FC Barcelona: 34 trophies (10 La Liga, 4 UCL, 7 Copa del Rey, 7 Supercopa, 3 UEFA Super Cup, 3 Club World Cup)',
+    'FC Barcelona: 35 official trophies (34 matchday; 10 La Liga, 4 UCL, 7 Copa del Rey, 8 Supercopa incl. 2005 squad, 3 UEFA Super Cup, 3 Club World Cup)',
     'Paris Saint-Germain: 3 trophies (2 Ligue 1, 1 Trophée des Champions)',
     'Inter Miami CF: 4 trophies (Leagues Cup 2023, Supporters’ Shield 2024, MLS Cup 2025, Campeones Cup 2026)',
   ],
@@ -369,6 +426,7 @@ export const EXTRA_HONOURS_BREAKDOWN = {
     'Ballon d’Or ×8 (2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023)',
     'European Golden Shoe ×6 (2010, 2012, 2013, 2017, 2018, 2019)',
     'FIFA World Cup Golden Ball ×2 (2014, 2022)',
-    'MLS Most Valuable Player ×2 (2024, 2025)',
+    'Landon Donovan MLS MVP ×3 (2024, 2025, 2026)',
+    'MLS Golden Boot ×2 (2025, 2026)',
   ],
 } as const;

@@ -88,7 +88,7 @@ export function FootballArtifact({
       }
     }
 
-    const basePos: [number, number, number] = isBallStation ? [0, 1.38, 0] : [3.2, 1.55, 5.2];
+    const basePos: [number, number, number] = isBallStation ? [0.35, 1.32, 0] : [-0.65, 1.34, 6.2];
     const floatY = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.4) * 0.09;
     const hoverLift = hovered ? 0.14 : 0;
     groupRef.current.position.lerp(
@@ -131,7 +131,7 @@ export function FootballArtifact({
 
   return (
     <group>
-      <group ref={groupRef} position={[3.2, 1.55, 5.2]}>
+      <group ref={groupRef} position={[-0.65, 1.34, 6.2]}>
         <mesh
           ref={ballRef}
           castShadow
@@ -184,7 +184,7 @@ export function FootballArtifact({
 
       {/* Grounded exhibition pedestal ring on Ball station */}
       {isBallStation && (
-        <group position={[0, 0.06, 0]}>
+        <group position={[0.35, 0.06, 0]}>
           <mesh receiveShadow>
             <cylinderGeometry args={[2.1, 2.35, 0.14, 48]} />
             <meshStandardMaterial color="#10131a" roughness={0.35} metalness={0.45} />

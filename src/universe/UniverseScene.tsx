@@ -1,13 +1,15 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
 import type { ChapterId, ImageAsset } from '../data/media/images';
 import type { VideoAsset } from '../data/media/videos';
+import type { LiveTelemetry } from './UniverseContext';
 import type {
   DeviceProfile,
   JerseyExhibit,
   StationId,
+  StoryStageId,
   TimelineStop,
+  TrophyCategory,
   TrophyExhibit,
   WorldConfig,
 } from './types';
@@ -27,6 +29,7 @@ interface UniverseSceneProps {
   chapter: ChapterId;
   config: WorldConfig;
   profile: DeviceProfile;
+  stage: StoryStageId;
   station: StationId;
   introToken: number;
   focusOverride: CameraFocusOverride | null;
@@ -35,10 +38,14 @@ interface UniverseSceneProps {
   selectedJerseyId: string | null;
   jerseyFlipped: boolean;
   selectedTrophyId: string | null;
+  trophyCategory: TrophyCategory | 'all';
   timelineIndex: number;
   selectedGalleryImageId: string | null;
   activeVideo: VideoAsset | null;
   videoEl: HTMLVideoElement | null;
+  timelineScrollProgressRef: React.MutableRefObject<number>;
+  telemetryRef: React.MutableRefObject<LiveTelemetry>;
+  onTexturesReady: () => void;
   onIntroComplete: () => void;
   onBallSelect: () => void;
   onPortalSelect: (chapter: ChapterId, pos: [number, number, number]) => void;
@@ -86,6 +93,7 @@ export function UniverseScene({
   chapter,
   config,
   profile,
+  stage,
   station,
   introToken,
   focusOverride,
@@ -94,10 +102,14 @@ export function UniverseScene({
   selectedJerseyId,
   jerseyFlipped,
   selectedTrophyId,
+  trophyCategory,
   timelineIndex,
   selectedGalleryImageId,
   activeVideo,
   videoEl,
+  timelineScrollProgressRef,
+  telemetryRef,
+  onTexturesReady,
   onIntroComplete,
   onBallSelect,
   onPortalSelect,
@@ -120,15 +132,15 @@ export function UniverseScene({
 
       <SkyDome config={config} reducedMotion={reducedMotion} />
 
-      {/* Controlled Stadium + Museum Lighting Rig */}
-      <ambientLight intensity={isExhibition ? 0.58 : config.ambientIntensity} />
+      {/* Calibrated Stadium + Museum Lighting Rig */}
+      <ambientLight intensity={isExhibition ? 0.62 : config.ambientIntensity} />
       <hemisphereLight
-        args={[config.hemiSky, config.hemiGround, isExhibition ? 0.9 : config.hemiIntensity]}
+        args={[config.hemiSky, config.hemiGround, isExhibition ? 0.94 : config.hemiIntensity]}
       />
       <directionalLight
         position={config.sunPosition}
         color={config.sunColor}
-        intensity={isExhibition ? 1.85 : config.keyIntensity}
+        intensity={isExhibition ? 1.9 : config.keyIntensity}
         castShadow={profile.shadows}
         shadow-mapSize={[profile.shadowMapSize || 512, profile.shadowMapSize || 512]}
         shadow-camera-left={-38}
@@ -139,24 +151,12 @@ export function UniverseScene({
         shadow-camera-far={130}
         shadow-bias={-0.0005}
       />
-      <directionalLight
-        position={[-22, 16, 26]}
-        color={config.rimColor}
-        intensity={config.rimIntensity}
-      />
+      <directionalLight position={[-22, 16, 26]} color={config.rimColor} intensity={config.rimIntensity} />
 
-      {/* Focused museum key light when inside close exhibition rooms */}
       {(isExhibition || station === 'ball') && (
-        <pointLight
-          position={[0, 9.5, 6]}
-          intensity={26}
-          distance={34}
-          decay={1.6}
-          color="#fff7e8"
-        />
+        <pointLight position={[0, 10.5, 6.5]} intensity={32} distance={38} decay={1.55} color="#fff7e8" />
       )}
 
-      {/* Subtle stadium atmosphere motes */}
       {!reducedMotion && (
         <AtmosphereParticles
           count={profile.particleCount}
@@ -165,84 +165,98 @@ export function UniverseScene({
         />
       )}
 
-      <Suspense fallback={null}>
-        <StadiumWorld
-          config={config}
-          profile={profile}
-          station={station}
-          reducedMotion={reducedMotion}
-        />
+      {/* Always mounted immediately sostadium never flashes blank during texture loads */}
+      <StadiumWorld
+        config={config}
+        profile={profile}
+        station={station}
+        reducedMotion={reducedMotion}
+        onHeroReady={onTexturesReady}
+      />
 
-        <FootballArtifact
-          config={config}
-          station={station}
-          reducedMotion={reducedMotion}
-          kickNonce={kickNonce}
-          onSelect={onBallSelect}
-        />
+      <FootballArtifact
+        config={config}
+        station={station}
+        reducedMotion={reducedMotion}
+        kickNonce={kickNonce}
+        onSelect={onBallSelect}
+      />
 
-        {station === 'portals' && (
+      {station === 'portals' && (
+        <Suspense fallback={null}>
           <ChapterPortals
             activeChapter={chapter}
             reducedMotion={reducedMotion}
             onSelectChapter={onPortalSelect}
           />
-        )}
+        </Suspense>
+      )}
 
-        {station === 'jerseys' && (
+      {station === 'jerseys' && (
+        <Suspense fallback={null}>
           <JerseyExhibition
             selectedId={selectedJerseyId}
             flipped={jerseyFlipped}
             reducedMotion={reducedMotion}
             onSelect={onJerseySelect}
           />
-        )}
+        </Suspense>
+      )}
 
-        {station === 'trophies' && (
-          <TrophyMuseum
-            selectedId={selectedTrophyId}
-            reducedMotion={reducedMotion}
-            accentColor={config.palette.accent}
-            onSelect={onTrophySelect}
-          />
-        )}
+      {station === 'trophies' && (
+        <TrophyMuseum
+          selectedId={selectedTrophyId}
+          categoryFilter={trophyCategory}
+          reducedMotion={reducedMotion}
+          accentColor={config.palette.accent}
+          onSelect={onTrophySelect}
+        />
+      )}
 
-        {station === 'timeline' && (
+      {station === 'timeline' && (
+        <Suspense fallback={null}>
           <TimelinePathway
             activeIndex={timelineIndex}
             accentColor={config.palette.primary}
             onSelectStop={onTimelineSelect}
           />
-        )}
+        </Suspense>
+      )}
 
-        {station === 'gallery' && (
+      {station === 'gallery' && (
+        <Suspense fallback={null}>
           <SpatialGallery
             chapter={chapter}
             accentColor={config.palette.primary}
             selectedImageId={selectedGalleryImageId}
             onSelectImage={onGallerySelect}
           />
-        )}
+        </Suspense>
+      )}
 
-        {station === 'cinema' && (
+      {station === 'cinema' && (
+        <Suspense fallback={null}>
           <VideoWallStage
             chapter={chapter}
             video={activeVideo}
             videoEl={videoEl}
             accentColor={config.palette.primary}
           />
-        )}
-      </Suspense>
+        </Suspense>
+      )}
 
       <CameraController
         chapter={chapter}
         config={config}
+        stage={stage}
         station={station}
         introToken={introToken}
         focusOverride={focusOverride}
         reducedMotion={reducedMotion}
-        onIntroComplete={onIntroComplete}
         orbitDragEnabled={station !== 'ball'}
+        timelineScrollProgressRef={timelineScrollProgressRef}
+        telemetryRef={telemetryRef}
+        onIntroComplete={onIntroComplete}
       />
     </>
   );
